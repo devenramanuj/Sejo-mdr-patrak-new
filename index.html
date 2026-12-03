@@ -259,7 +259,8 @@ input, textarea, button, a{
 /* ============================================================
    CONFIG (ટેસ્ટિંગ માટે ખાલી રાખેલ છે - લાઈવ વખતે URL મૂકવી)
 ============================================================ */
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQcMw-ylPsKqJE9bLYxRrpcbKmPlpcwZLID9PlYBdFzjmiN8vfHWm-MGP6PXXZ_hJLRg/exec";
+
 const ADMIN_PASSWORD  = "Dev@1";
 
 /* ============================================================
@@ -1936,7 +1937,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.3.0';
+const CURRENT_VERSION='3.3.1';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
