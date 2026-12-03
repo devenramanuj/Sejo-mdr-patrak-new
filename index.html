@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="My Daily Report" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f2442' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-weight='bold'>🌾</text></svg>" />
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline=%27middle%27%20fill=%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline='middle'%20fill=%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
 <title>Sajo MDR System</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -27,11 +27,30 @@ body{
   font-display:swap
 }
 .container{max-width:1200px;margin:0 auto;padding:10px}
-.header{background:linear-gradient(135deg,#0f2442,#1a3c5e);color:#fff;padding:5px 6px;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.header h1{font-size:12px;text-align:center;margin-bottom:1px;font-weight:700}
-.nav{display:flex;gap:0px;justify-content:center;flex-wrap:wrap;line-height:1}
-.nav button{background:transparent;color:#cfd8e3;border:none;padding:2px 4px;font-size:8px;font-family:inherit;cursor:pointer;border-bottom:1px solid transparent;font-weight:600;line-height:1;margin:0;min-height:auto}
-.nav button.active{color:#f39c12;border-bottom-color:#f39c12}
+.header{background:linear-gradient(135deg,#0f2442,#1a3c5e);color:#fff;padding:8px 8px 6px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.header h1{font-size:16px;text-align:center;margin-bottom:2px;font-weight:700}
+.nav{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding-top:4px}
+.nav button{
+  background:rgba(255,255,255,.1);
+  color:#e2e8f0;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;
+  padding:6px 9px;
+  font-size:12px;
+  font-family:inherit;
+  cursor:pointer;
+  font-weight:700;
+  line-height:1.2;
+  margin:0;
+  min-height:auto;
+  transition:all .15s;
+}
+.nav button.active{
+  background:#f39c12;
+  color:#0f2442;
+  border-color:#f39c12;
+  box-shadow:0 2px 6px rgba(243,156,18,.4);
+}
 .card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #d1dce8;overflow:hidden}
 .section-head{background:linear-gradient(135deg,#1a3c5e,#2563a8);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .section-body{padding:12px}
@@ -99,7 +118,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .btn-import{background:#0891b2}
 .badge{padding:3px 8px;border-radius:12px;font-size:10px;font-weight:700;display:inline-block}
 .footer{text-align:center;padding:12px;color:#64748b;font-size:11px}
-.logout-btn{background:rgba(204,61,61,.85);color:#fff;border:none;padding:3px 8px;border-radius:4px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.logout-btn{background:rgba(204,61,61,.9);color:#fff;border:none;padding:5px 10px !important;border-radius:6px;font-family:inherit;font-size:11px !important;font-weight:700;cursor:pointer;white-space:nowrap;min-height:auto !important;min-width:auto !important;transition:background .15s}
 .logout-btn:hover{background:#cc3d3d}
 .header-center-info{font-size:9px;color:#a0b4c8;text-align:center;margin-bottom:2px}
 .sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9;transition:all .3s;cursor:pointer}
@@ -175,8 +194,9 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .con-table tr.con-avg td{background:#f0fdf4 !important;font-weight:700;color:#166534}
 .con-table tr.con-avg td.con-c1{background:#f0fdf4 !important;color:#166534}
 @media (max-width:600px){
-  .header h1{font-size:11px}
-  .nav button{padding:2px 3px;font-size:7px}
+  .header h1{font-size:15px}
+  .nav{gap:4px}
+  .nav button{padding:6px 8px;font-size:11.5px}
   .inv-grid{grid-template-columns:repeat(2,1fr)}
   .cal-cell{min-height:42px;font-size:10px}
   .cal-cell .n{font-size:12px}
@@ -184,7 +204,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.nav button), input[type="button"], input[type="submit"]{
+  button:not(.nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -205,7 +225,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 }
 @media (max-height:600px) and (orientation:landscape){
   .header h1{font-size:14px}
-  .nav button{padding:4px 6px;font-size:10px}
+  .nav button{padding:5px 8px;font-size:11px}
   .container{padding:6px}
   .card{margin-bottom:8px}
   .section-head{padding:8px 10px;font-size:12px}
@@ -232,7 +252,7 @@ input, textarea, button, a{
     <h1 style="font-size:16px;margin:0;flex:1;text-align:center">🌾 My Daily Report</h1>
     <button class="logout-btn" id="btnLogoutHeader" style="display:none">🚪 Logout</button>
   </div>
-  <div id="centerInfoBar" style="display:none;text-align:center;font-size:11px;color:#a0b4c8;margin-bottom:4px"></div>
+  <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0;margin-bottom:4px"></div>
   <div class="nav" id="nav" style="display:none;">
     <button data-tab="0" class="active">📦 ઈન્વેન્ટરી</button>
     <button data-tab="1">📅 કેલેન્ડર</button>
@@ -257,10 +277,9 @@ input, textarea, button, a{
 
 <script>
 /* ============================================================
-   CONFIG (ટેસ્ટિંગ માટે ખાલી રાખેલ છે - લાઈવ વખતે URL મૂકવી)
+   CONFIG
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQcMw-ylPsKqJE9bLYxRrpcbKmPlpcwZLID9PlYBdFzjmiN8vfHWm-MGP6PXXZ_hJLRg/exec";
-
 const ADMIN_PASSWORD  = "Dev@1";
 
 /* ============================================================
@@ -986,8 +1005,6 @@ const fmt = (n,d=0) => (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d);
 
 /* ============================================================
    BILL CALCULATION HELPER (પરિપત્ર નિયમ નં. 7 મુજબ 2 અલગ બિલ)
-   - બિલ ૧ (SNA સ્પર્શ - ₹5.10): દળામણ/શાક/ગોળ (₹2.19) + ફળ (₹2.00 સોમ-ગુરુ) + તલ (₹0.91)
-   - બિલ ૨ (સ્ટેટ ટોપઅપ - ₹3.40): તુવેરદાળ / ચણા / ચણાની દાળ, મગ (₹3.40)
 ============================================================ */
 function calcMonthBills(y, m, ben, curMU){
   let fruitBenCount = 0;
@@ -1937,7 +1954,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.3.1';
+const CURRENT_VERSION='3.3.2';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
