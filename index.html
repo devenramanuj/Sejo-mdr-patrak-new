@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f2442" />
+<meta name="description" content="My Daily Report - Anganwadi Food Tracking App" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="My Daily Report" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f2442' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-weight='bold'>🌾</text></svg>" />
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline=%27middle%27%20fill=%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
+<title>Sajo MDR System</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Noto Sans Gujarati',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:#f0f4f8;color:#1a2535;line-height:1.4;
+  font-display:swap
+}
+.container{max-width:1200px;margin:0 auto;padding:10px}
+.header{background:linear-gradient(135deg,#0f2442,#1a3c5e);color:#fff;padding:5px 6px;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.header h1{font-size:12px;text-align:center;margin-bottom:1px;font-weight:700}
+.nav{display:flex;gap:0px;justify-content:center;flex-wrap:wrap;line-height:1}
+.nav button{background:transparent;color:#cfd8e3;border:none;padding:2px 4px;font-size:8px;font-family:inherit;cursor:pointer;border-bottom:1px solid transparent;font-weight:600;line-height:1;margin:0;min-height:auto}
+.nav button.active{color:#f39c12;border-bottom-color:#f39c12}
+.card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #d1dce8;overflow:hidden}
+.section-head{background:linear-gradient(135deg,#1a3c5e,#2563a8);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.section-body{padding:12px}
+.skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px;height:120px;margin:12px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.inv-card{border:1px solid #d1dce8;border-radius:10px;padding:10px;background:#fafcff}
+.inv-title{font-weight:700;font-size:13px;margin-bottom:6px;padding:4px 8px;border-radius:14px;display:inline-block}
+.inv-row{display:flex;justify-content:space-between;align-items:center;margin:4px 0;font-size:12px}
+.inv-row label{color:#475569;font-weight:600}
+.inv-row input{width:75px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;text-align:right;font-size:12px}
+.inv-stat{font-size:11px;color:#64748b;margin-top:6px;padding-top:6px;border-top:1px dashed #d1dce8}
+.inv-stat b{color:#2563a8}
+.cal-head{display:flex;justify-content:space-between;align-items:center;padding:8px;gap:6px}
+.cal-head button{background:#2563a8;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700}
+.cal-head h3{font-size:15px;font-weight:700;color:#1a3c5e}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px;box-sizing:border-box;width:100%}
+.cal-day-head{text-align:center;font-weight:700;font-size:11px;padding:5px 1px;background:#1a3c5e;color:#fff;border-radius:4px;box-sizing:border-box;overflow:hidden}
+.cal-day-head.sun{background:#cc3d3d}
+.cal-cell{aspect-ratio:1;border:1px solid #d1dce8;border-radius:6px;padding:2px;cursor:pointer;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:11px;transition:all .15s;min-height:44px;position:relative;box-sizing:border-box;overflow:hidden}
+.cal-cell:hover{background:#e0f2fe;border-color:#2563a8}
+.cal-cell.empty{background:transparent;border:none;cursor:default}
+.cal-cell.today{background:#fef3c7;border-color:#f59e0b;border-width:2px}
+.cal-cell .d{font-weight:700;font-size:12px;color:#1a3c5e}
+.cal-cell.sunday .d{color:#cc3d3d}
+.cal-cell .n{font-weight:800;font-size:14px;color:#1b8f57;margin-top:2px}
+.cal-cell .n.zero{color:#cbd5e1;font-size:10px}
+.cal-totals{display:flex;justify-content:space-around;background:#eef5fb;padding:8px;flex-wrap:wrap;gap:6px;border-top:1px solid #d1dce8}
+.cal-totals div{font-size:12px;text-align:center}
+.cal-totals b{color:#2563a8;display:block;font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:500;padding:14px}
+.modal{background:#fff;border-radius:14px;padding:18px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.modal h3{margin-bottom:8px;color:#1a3c5e;font-size:16px}
+.modal p{font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5}
+.modal input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:18px;text-align:center;font-weight:700;margin-bottom:12px}
+.modal input:focus{outline:none;border-color:#2563a8}
+.modal-btns{display:flex;gap:8px}
+.modal-btns button{flex:1;padding:10px;border:none;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.btn-save{background:#1b8f57;color:#fff}
+.btn-cancel{background:#e2e8f0;color:#475569}
+.btn-clear{background:#cc3d3d;color:#fff}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:11px}
+th{background:#1a3c5e;color:#fff;padding:8px 6px;text-align:center;border:1px solid rgba(255,255,255,.15);font-weight:700;font-size:11px;white-space:nowrap;position:sticky;top:0;z-index:2}
+td{padding:6px;text-align:center;border:1px solid #d1dce8;background:#fff;white-space:nowrap}
+tr:nth-child(even) td{background:#f8fafc}
+.sticky-c1{position:sticky;left:0;z-index:3;box-shadow:none;width:32px;min-width:32px;max-width:32px}
+.sticky-c2{position:sticky;left:32px;z-index:3;white-space:nowrap;width:auto;padding-left:6px;padding-right:6px}
+.sticky-c3{position:sticky;left:calc(32px + var(--c2w, 52px));z-index:3;width:32px;min-width:32px;max-width:32px;box-shadow:2px 0 4px rgba(0,0,0,.08)}
+th.sticky-c1,th.sticky-c2,th.sticky-c3{z-index:5;background:#1a3c5e}
+td.sticky-c1,td.sticky-c2,td.sticky-c3{background:#fff}
+tr:nth-child(even) td.sticky-c1,tr:nth-child(even) td.sticky-c2,tr:nth-child(even) td.sticky-c3{background:#f8fafc}
+tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
+tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{background:#fff0f0 !important;color:#991b1b;font-weight:700}
+.total-row td{background:#fef3c7 !important;font-weight:800;color:#92400e;border-top:2px solid #f59e0b}
+.total-row td.sticky-c1,.total-row td.sticky-c2,.total-row td.sticky-c3{background:#fef3c7 !important;color:#92400e}
+.report-tabs{display:flex;gap:6px;padding:8px;background:#eef5fb;border-bottom:1px solid #d1dce8}
+.report-tabs button{flex:1;padding:8px;border:none;background:#fff;color:#475569;border-radius:6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px;border:1px solid #d1dce8}
+.report-tabs button.active{background:#2563a8;color:#fff;border-color:#2563a8}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#f8fafc;border-top:1px solid #d1dce8}
+.actions button{padding:7px 12px;border:none;border-radius:6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:12px;color:#fff}
+.btn-print{background:#475569}
+.btn-share{background:#1b8f57}
+.btn-export{background:#7c3aed}
+.btn-import{background:#0891b2}
+.badge{padding:3px 8px;border-radius:12px;font-size:10px;font-weight:700;display:inline-block}
+.footer{text-align:center;padding:12px;color:#64748b;font-size:11px}
+.logout-btn{background:rgba(204,61,61,.85);color:#fff;border:none;padding:3px 8px;border-radius:4px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.logout-btn:hover{background:#cc3d3d}
+.header-center-info{font-size:9px;color:#a0b4c8;text-align:center;margin-bottom:2px}
+.sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9;transition:all .3s;cursor:pointer}
+.sync-status.syncing{color:#2563a8;background:#dbeafe}
+.sync-status.error{color:#cc3d3d;background:#fee2e2}
+.setup-box{max-width:400px;margin:50px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
+.setup-box h2{color:#1a3c5e;margin-bottom:15px;font-size:18px}
+.setup-box input{width:100%;padding:10px;font-size:16px;text-align:center;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:15px;font-family:inherit;font-weight:700}
+.setup-box button{background:#2563a8;color:#fff;border:none;padding:10px 20px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
+.rule-chip{display:inline-block;background:#eef5fb;border:1px solid #bfd7f5;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:#1a3c5e;margin:2px}
+.admin-gate{display:flex;align-items:center;justify-content:center;padding:40px 16px}
+.admin-gate-box{text-align:center;max-width:280px;width:100%}
+.admin-gate-box h2{color:#5b21b6;font-size:16px;margin-bottom:6px}
+.admin-gate-box p{color:#64748b;font-size:12px;margin-bottom:14px}
+.admin-pwd-input{width:100%;padding:10px;border:2px solid #d1dce8;border-radius:8px;font-size:18px;text-align:center;font-family:inherit;letter-spacing:4px;margin-bottom:8px;transition:border-color .2s}
+.admin-pwd-input:focus{outline:none;border-color:#7c3aed}
+.admin-pwd-btn{width:100%;padding:10px;background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.admin-err{color:#cc3d3d;font-size:12px;min-height:16px;margin-bottom:10px}
+.log-filter{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#f8fafc;border-bottom:1px solid #d1dce8;align-items:center}
+.log-filter input,.log-filter select{padding:6px 10px;border:1px solid #d1dce8;border-radius:6px;font-family:inherit;font-size:12px;background:#fff;flex:1;min-width:80px}
+.log-filter button{padding:6px 12px;border:none;border-radius:6px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#fff;background:#2563a8;white-space:nowrap}
+.log-filter button.btn-refresh{background:#1b8f57}
+.log-table-wrap{overflow-x:auto;max-height:480px;overflow-y:auto}
+.log-table{width:100%;border-collapse:collapse;font-size:11px}
+.log-table th{background:#1a3c5e;color:#fff;padding:8px 6px;text-align:left;position:sticky;top:0;z-index:2;white-space:nowrap}
+.log-table td{padding:7px 6px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.log-table tr:hover td{background:#f0f7ff}
+.log-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.log-NEW{background:#dcfce7;color:#166534}
+.log-SAVE{background:#dbeafe;color:#1e40af}
+.log-LOGIN{background:#fef9c3;color:#713f12}
+.log-LOGOUT{background:#fee2e2;color:#991b1b}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:10px}
+.stat-card{background:#f8fafc;border:1px solid #d1dce8;border-radius:8px;padding:10px;text-align:center}
+.stat-card .s-num{font-size:22px;font-weight:800;color:#5b21b6}
+.stat-card .s-lbl{font-size:11px;color:#64748b;margin-top:2px}
+.tab-content{content-visibility:auto;contain-intrinsic-size:0 500px}
+.zoom-toolbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f0f7ff;border-bottom:1px solid #d1dce8;flex-wrap:wrap}
+.zoom-toolbar label{font-size:12px;font-weight:700;color:#1a3c5e;white-space:nowrap}
+.zoom-slider{flex:1;min-width:100px;max-width:220px;accent-color:#2563a8;cursor:pointer;height:4px}
+.zoom-pct{font-size:12px;font-weight:800;color:#2563a8;min-width:38px;text-align:right}
+.zoom-btn{background:#2563a8;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:700;cursor:pointer;line-height:1;flex-shrink:0}
+.zoom-btn:active{background:#1a3c5e}
+.zoom-reset{background:#e2e8f0;color:#475569;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
+.zoomable-outer{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
+.zoomable-inner{display:block;min-width:100%;zoom:1}
+@media print{
+  .header,.actions,.nav,.report-tabs,.cal-head button,.sync-status{display:none !important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #000}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr.sun-row td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.admin-tabs{display:flex;gap:0;border-bottom:2px solid #d1dce8}
+.admin-tab-btn{flex:1;padding:10px;border:none;background:#f8fafc;color:#475569;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.admin-tab-btn.active{background:#fff;color:#5b21b6;border-bottom-color:#5b21b6}
+.con-toolbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f8fafc;border-bottom:1px solid #d1dce8;flex-wrap:wrap}
+.con-toolbar select{padding:6px 10px;border:1px solid #d1dce8;border-radius:6px;font-family:inherit;font-size:12px;background:#fff}
+.con-toolbar button{padding:7px 14px;border:none;border-radius:6px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#fff;background:#5b21b6}
+.con-toolbar button.btn-export-con{background:#1b8f57}
+.con-loading{text-align:center;padding:30px;color:#5b21b6;font-size:14px;font-weight:700}
+.con-error{text-align:center;padding:20px;color:#cc3d3d;font-size:13px}
+.con-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
+.con-table{width:100%;border-collapse:collapse;font-size:11px}
+.con-table th{background:#3b0764;color:#fff;padding:8px 6px;text-align:center;white-space:nowrap;position:sticky;top:0;z-index:2;border:1px solid rgba(255,255,255,.15)}
+.con-table th.con-c1{position:sticky;left:0;z-index:5;background:#3b0764;min-width:90px;text-align:left}
+.con-table td{padding:6px;text-align:center;border:1px solid #e2e8f0;white-space:nowrap}
+.con-table td.con-c1{position:sticky;left:0;z-index:3;background:#fff;font-weight:700;text-align:left;min-width:90px;box-shadow:2px 0 4px rgba(0,0,0,.06)}
+.con-table tr:nth-child(even) td{background:#f8fafc}
+.con-table tr:nth-child(even) td.con-c1{background:#f8fafc}
+.con-table tr.con-total td{background:#fef3c7 !important;font-weight:800;color:#92400e;border-top:2px solid #f59e0b}
+.con-table tr.con-total td.con-c1{background:#fef3c7 !important;color:#92400e}
+.con-table tr.con-avg td{background:#f0fdf4 !important;font-weight:700;color:#166534}
+.con-table tr.con-avg td.con-c1{background:#f0fdf4 !important;color:#166534}
+@media (max-width:600px){
+  .header h1{font-size:11px}
+  .nav button{padding:2px 3px;font-size:7px}
+  .inv-grid{grid-template-columns:repeat(2,1fr)}
+  .cal-cell{min-height:42px;font-size:10px}
+  .cal-cell .n{font-size:12px}
+  table{font-size:10px}
+  th,td{padding:5px 4px}
+}
+@media (hover:none) and (pointer:coarse){
+  button:not(.nav button), input[type="button"], input[type="submit"]{
+    padding: 12px 16px !important;
+    font-size: 16px !important;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 8px;
+  }
+  .cal-cell{
+    min-height: 48px;
+  }
+  .modal input{
+    padding: 14px !important;
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  input, button, select, textarea{
+    font-size: 16px;
+  }
+}
+@media (max-height:600px) and (orientation:landscape){
+  .header h1{font-size:14px}
+  .nav button{padding:4px 6px;font-size:10px}
+  .container{padding:6px}
+  .card{margin-bottom:8px}
+  .section-head{padding:8px 10px;font-size:12px}
+  .section-body{padding:8px}
+  table{font-size:9px}
+  th,td{padding:3px 2px}
+}
+*{
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, button, a{
+  -webkit-user-select: text;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.5.0/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.5.0/vfs_fonts.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+    <h1 style="font-size:16px;margin:0;flex:1;text-align:center">🌾 My Daily Report</h1>
+    <button class="logout-btn" id="btnLogoutHeader" style="display:none">🚪 Logout</button>
+  </div>
+  <div id="centerInfoBar" style="display:none;text-align:center;font-size:11px;color:#a0b4c8;margin-bottom:4px"></div>
+  <div class="nav" id="nav" style="display:none;">
+    <button data-tab="0" class="active">📦 ઈન્વેન્ટરી</button>
+    <button data-tab="1">📅 કેલેન્ડર</button>
+    <button data-tab="2">📊 ડેશ</button>
+    <button data-tab="3">📋 રિપોર્ટ</button>
+    <button data-tab="5">🧾 બિલ</button>
+    <button data-tab="4">🛡️ Admin</button>
+  </div>
+</div>
+
+<div id="syncStatus" class="sync-status" style="display:none;cursor:pointer" onclick="if(centerCode && syncQueue.length > 0) processSyncQueue()">
+  ☁️ <span id="syncStatusText">ક્લાઉડ સાથે સિંક થયેલ છે</span> 🔄 
+  <span id="queueCount" style="display:none;margin-left:6px;background:rgba(0,0,0,.2);padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700">📤 <span id="queueNum">0</span> pending</span>
+</div>
+
+<div id="app">
+  <div class="skeleton"></div>
+  <div class="skeleton" style="height:200px;margin-top:0"></div>
+</div>
+
+<div class="footer">My Daily Report © 2026 | Cloud: Google Drive | Devendra Ramanuj 9276505035</div>
+
+<script>
+/* ============================================================
+   CONFIG (ટેસ્ટિંગ માટે ખાલી રાખેલ છે - લાઈવ વખતે URL મૂકવી)
+============================================================ */
+const APPS_SCRIPT_URL = "";
+const ADMIN_PASSWORD  = "Dev@1";
+
+/* ============================================================
+   CONSTANTS (જૂની ૬ વસ્તુઓ + માત્ર 'મગ' = કુલ ૭ વસ્તુઓ)
+============================================================ */
+const ITEMS = Object.freeze([
+  {id:"ghau",    name:"ઘઉં",     emoji:"🌾", bg:"#fff3cd", color:"#856404"},
+  {id:"chokha",  name:"ચોખા",    emoji:"🍚", bg:"#d1e7dd", color:"#0a3622"},
+  {id:"mug",     name:"મગ",      emoji:"🫛", bg:"#dcfce7", color:"#166534"},
+  {id:"tel",     name:"તેલ",     emoji:"🫙", bg:"#ffe0b2", color:"#e65100"},
+  {id:"chana",   name:"ચણા",     emoji:"🫘", bg:"#e8d5f5", color:"#5b21b6"},
+  {id:"dal",     name:"દાળ",     emoji:"🥣", bg:"#fce4ec", color:"#880e4f"},
+  {id:"chanadal",name:"ચણાદાળ", emoji:"🟡", bg:"#e0f2fe", color:"#01579b"}
+]);
+const DAYS_SHORT  = ["ર","સો","મં","બુ","ગુ","શુ","શ"];
+const DAYS_TBL    = ["રવિ","સોમ","મંગળ","બુધ","ગુ","શુ","શ"];
+const DAYS_FULL   = ["રવિવાર","સોમવાર","મંગળવાર","બુધવાર","ગુરુવાર","શુક્રવાર","શનિવાર"];
+const MONTHS_FULL = ["જાન્યુઆરી","ફેબ્રુઆરી","માર્ચ","એપ્રિલ","મે","જૂન","જુલાઈ","ઓગસ્ટ","સપ્ટેમ્બર","ઓક્ટોબર","નવેમ્બર","ડિસેમ્બર"];
+const DEFAULT_INV = {
+  ghau:{o:500,r:200},
+  chokha:{o:300,r:100},
+  mug:{o:80,r:30},
+  tel:{o:50,r:20},
+  chana:{o:80,r:30},
+  dal:{o:80,r:30},
+  chanadal:{o:80,r:30}
+};
+
+function normalizeInv(invObj){
+  const out = {};
+  ITEMS.forEach(it => {
+    const src = (invObj && invObj[it.id]) ? invObj[it.id] : DEFAULT_INV[it.id];
+    out[it.id] = { o: Number(src?.o) || 0, r: Number(src?.r) || 0 };
+  });
+  return out;
+}
+
+/* ============================================================
+   STATE
+============================================================ */
+const SAJO_CREDS = {
+  'આકરૂ': {},
+  'ધંધુકા': {},
+  'વાગડ': {},
+  'હડાળા': {}
+};
+
+const SAJO_LIST = Object.keys(SAJO_CREDS);
+function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
+
+function hashString(str){
+  let hash = 0;
+  for(let i=0;i<str.length;i++){
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+function toBase36(num, len){
+  let s = num.toString(36).toUpperCase();
+  while(s.length < len) s = "0" + s;
+  return s.slice(-len);
+}
+function generateCenterCode(sajo, name){
+  const prefix = sajoPrefix(sajo);
+  const cleanName = String(name||"").trim().replace(/\s+/g," ");
+  const h = hashString(sajo + "|" + cleanName);
+  return prefix + "-" + toBase36(h, 4);
+}
+const PREFIX_TO_SAJO = {};
+SAJO_LIST.forEach(s => { PREFIX_TO_SAJO[sajoPrefix(s)] = s; });
+function getCenterSajo(c){
+  if(!c) return "અન્ય";
+  if(c.sajoName && SAJO_LIST.includes(c.sajoName)) return c.sajoName;
+  const code = String(c.centerCode || "");
+  const prefix = code.split("-")[0];
+  return PREFIX_TO_SAJO[prefix] || "અન્ય";
+}
+
+let currentSajo = localStorage.getItem('current_sajo') || 'આકરૂ';
+let centerCode = localStorage.getItem("anganwadi_center_code") || "";
+let state = {
+  inv: normalizeInv(DEFAULT_INV),
+  ben: {},
+  tab:0,
+  calY: new Date().getFullYear(),
+  calM: new Date().getMonth(),
+  modal:null, modalVal:"", rptTab:"daily",
+  adminUnlocked:false, logData:[], logFilter:{center:"",action:"",date:""},
+  adminTab:"logs",
+  con:{ loading:false, error:"", centers:[],
+        selY:new Date().getFullYear(), selM:new Date().getMonth(), selSajo:"all" }
+};
+
+/* ============================================================
+   OFFLINE-FIRST SYNC QUEUE
+============================================================ */
+let syncQueue = [];
+let isSyncing = false;
+let isOnline = navigator.onLine;
+
+window.addEventListener('online', () => {
+  isOnline = true;
+  setStatus("🟢 Network OK — Syncing...", "#1b8f57");
+  processSyncQueue();
+});
+
+window.addEventListener('offline', () => {
+  isOnline = false;
+  setStatus("🔴 Offline — Local save માત્ર", "#e67e22");
+});
+
+function addToSyncQueue(data){
+  syncQueue.push({
+    action: 'save',
+    data: data,
+    centerCode: centerCode,
+    timestamp: Date.now(),
+    retries: 0
+  });
+  localStorage.setItem("sync_queue_" + centerCode, JSON.stringify(syncQueue));
+}
+
+async function cloudSaveWithRetry(data, retries = 3){
+  if(!_hasURL) return false;
+  for(let attempt = 1; attempt <= retries; attempt++){
+    try{
+      setStatus(`⏳ Cloud save (${attempt}/${retries})...`, "#2563a8");
+      const ctrl = new AbortController();
+      const tid = setTimeout(()=>ctrl.abort(), 8000);
+      
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({
+          action: "SAVE",
+          centerCode: centerCode,
+          sajoName: currentSajo,
+          inv: data.inv,
+          ben: data.ben
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tid);
+      
+      const result = await res.json();
+      if(result.success || result.status === "ok"){
+        setStatus(`✅ Cloud saved — ${new Date().toLocaleTimeString('gu-IN')}`, "#1b8f57");
+        sendLog("SAVE", `ક્લાઉડ સેવ successful`);
+        return true;
+      } else {
+        throw new Error(result.message || result.msg || "Save failed");
+      }
+    } catch(e){
+      console.log(`Attempt ${attempt} failed:`, e.message);
+      if(attempt === retries){
+        addToSyncQueue(data);
+        setStatus(`📤 Queued for sync (${syncQueue.length} pending)`, "#f59e0b");
+        return false;
+      }
+      await new Promise(r => setTimeout(r, 1000 * attempt));
+    }
+  }
+}
+
+async function processSyncQueue(){
+  if(!_hasURL || isSyncing || !isOnline || syncQueue.length === 0) return;
+  
+  isSyncing = true;
+  let successCount = 0;
+  let failedCount = 0;
+  
+  for(let i = 0; i < syncQueue.length; i++){
+    const item = syncQueue[i];
+    if(item.action === 'save'){
+      const result = await cloudSaveWithRetry(item.data, 2);
+      if(result){
+        successCount++;
+        syncQueue.splice(i, 1);
+        i--;
+      } else {
+        failedCount++;
+      }
+      await new Promise(r => setTimeout(r, 500));
+    }
+  }
+  
+  if(syncQueue.length > 0){
+    localStorage.setItem("sync_queue_" + centerCode, JSON.stringify(syncQueue));
+  } else {
+    localStorage.removeItem("sync_queue_" + centerCode);
+  }
+  
+  isSyncing = false;
+  
+  if(successCount > 0){
+    setStatus(`✅ ${successCount} synced | ${failedCount} pending`, "#1b8f57");
+  }
+  updateSyncStatus();
+}
+
+function loadSyncQueue(){
+  const raw = localStorage.getItem("sync_queue_" + centerCode);
+  if(raw){
+    try{
+      syncQueue = JSON.parse(raw);
+      if(syncQueue.length > 0 && isOnline && _hasURL){
+        setTimeout(processSyncQueue, 1000);
+      }
+    } catch(_){}
+  }
+}
+
+let _saveTimer = null;
+function scheduleSave(){ 
+  clearTimeout(_saveTimer); 
+  _saveTimer = setTimeout(saveState, 800); 
+}
+
+/* ============================================================
+   STATUS BAR
+============================================================ */
+function updateSyncStatus(){
+  const qCountEl = document.getElementById("queueCount");
+  const qNumEl = document.getElementById("queueNum");
+  const statusText = document.getElementById("syncStatusText");
+  
+  if(syncQueue.length > 0 && _hasURL){
+    if(qCountEl) qCountEl.style.display = "inline-block";
+    if(qNumEl) qNumEl.textContent = syncQueue.length;
+    if(statusText) statusText.textContent = "Syncing pending...";
+  } else {
+    if(qCountEl) qCountEl.style.display = "none";
+  }
+}
+
+function setStatus(msg, color="#1b8f57"){
+  const s = document.getElementById("syncStatus");
+  if(!s) return;
+  s.style.display  = "block";
+  const textEl = document.getElementById("syncStatusText");
+  if(textEl) textEl.textContent = msg;
+  s.style.background = color === "#1b8f57" ? "#e8f5e9" : (color === "#cc3d3d" ? "#fee2e2" : (color === "#f59e0b" ? "#fef3c7" : "#dbeafe"));
+  s.style.color    = color;
+  updateSyncStatus();
+}
+
+/* ============================================================
+   CLOUD — load & save
+============================================================ */
+const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
+
+function bootApp(){
+  if(!centerCode){ render(); return; }
+  loadLocalFallback();
+  loadSyncQueue();
+  showNav();
+  showHeaderInfo();
+  render();
+  setTimeout(()=>{
+    if(!_hasURL){
+      setStatus("🧪 Test / Offline Mode — Local save માત્ર", "#e67e22");
+      return;
+    }
+    if(isOnline) {
+      processSyncQueue(); 
+      syncCloud();        
+    } else {
+      setStatus("🔴 Offline — Local save માત્ર", "#e67e22");
+    }
+  }, 200);
+}
+
+function loadLocalFallback(){
+  const raw = localStorage.getItem("mdr_offline_" + centerCode);
+  if(!raw) return;
+  try{
+    const d = JSON.parse(raw);
+    if(d.inv) state.inv = normalizeInv(d.inv);
+    if(d.ben) state.ben = d.ben;
+  }catch(_){}
+}
+
+async function syncCloud(){
+  if(!_hasURL){ setStatus("🧪 Test / Offline Mode — Local save માત્ર","#e67e22"); return; }
+  if(!isOnline) { setStatus("🔴 Offline — Local માત્ર", "#e67e22"); return; }
+  
+  setStatus("⏳ Background sync...","#2563a8");
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?centerCode=${encodeURIComponent(centerCode)}`,{signal:ctrl.signal});
+    clearTimeout(tid);
+    
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    
+    if(data && data.status !== "new_user" && data.status !== "error"){
+      if(data.inv) state.inv = normalizeInv(data.inv);
+      if(data.ben) state.ben = data.ben;
+      localStorage.setItem("mdr_offline_" + centerCode, JSON.stringify({inv:state.inv, ben:state.ben}));
+      setStatus(`☁️ Synced — ${centerCode}`);
+      render();
+    } else if(data.status === "new_user"){
+      setStatus(`🆕 નવું કેન્દ્ર: ${centerCode}`);
+      sendLog("NEW", `નવી આંગણ: ${centerCode}`);
+    } else {
+      throw new Error(data.msg || "unknown");
+    }
+  }catch(e){
+    const msg = e.name === "AbortError" ? "Timeout (12s)" : e.message;
+    setStatus(`⚠️ Sync fail | ${msg}`, "#e67e22");
+  }
+}
+
+async function saveState(){
+  if(!centerCode) return;
+  
+  const dataToSave = {inv: state.inv, ben: state.ben, timestamp: new Date().toISOString()};
+  localStorage.setItem("mdr_offline_" + centerCode, JSON.stringify(dataToSave));
+  
+  if(!_hasURL){ 
+    setStatus(`💾 Local save OK — ${new Date().toLocaleTimeString('gu-IN')}`, "#1b8f57"); 
+    return; 
+  }
+  
+  if(!isOnline){
+    addToSyncQueue(dataToSave);
+    setStatus("📤 Queued (Offline) — Local save OK", "#f59e0b");
+    return;
+  }
+
+  setStatus("⏳ ક્લાઉડ save...","#2563a8");
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    
+    const res  = await fetch(APPS_SCRIPT_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({
+        action: "SAVE",
+        centerCode: centerCode,
+        sajoName: currentSajo,
+        inv: state.inv, 
+        ben: state.ben
+      }),
+      signal: ctrl.signal
+    });
+    
+    clearTimeout(tid);
+    const result = await res.json();
+    
+    if(result.success || result.status === "ok"){
+      setStatus(`✅ Cloud saved — ${new Date().toLocaleTimeString('gu-IN')}`);
+      sendLog("SAVE", `ડેટા save — ${centerCode}`);
+    } else {
+      addToSyncQueue(dataToSave);
+      setStatus(`⚠️ Cloud error: ${result.message||result.msg||"?"} | Queued`,"#f59e0b");
+    }
+  }catch(e){
+    const msg = e.name === "AbortError" ? "Timeout" : e.message;
+    addToSyncQueue(dataToSave);
+    setStatus(`⚠️ Cloud fail: ${msg} | Queued (${syncQueue.length})`,"#f59e0b");
+  }
+}
+
+async function loadCloudData(){ await syncCloud(); }
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function showNav(){
+  document.getElementById("nav").style.display = "flex";
+  document.getElementById("syncStatus").style.display = "block";
+}
+function showHeaderInfo(){
+  const bar = document.getElementById("centerInfoBar");
+  const btn = document.getElementById("btnLogoutHeader");
+  if(bar && centerCode){ bar.style.display="block"; bar.innerHTML=`🏢 કેન્દ્ર: <b style="color:#f39c12">${centerCode}</b>`; }
+  if(btn) btn.style.display = "block";
+}
+
+async function sendLog(action, details){
+  if(!_hasURL || !centerCode) return;
+  try{
+    await fetch(APPS_SCRIPT_URL,{
+      method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"LOG",centerCode,logAction:action,logDetails:details,timestamp:new Date().toISOString()})
+    });
+  }catch(_){}
+}
+async function fetchLogs(){
+  if(!_hasURL){ setStatus("🧪 Offline Test Mode — Logs ઉપલબ્ધ નથી","#e67e22"); render(); return; }
+  setStatus("⏳ Logs...","#2563a8");
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "GET_CENTERS",
+        centerCode: centerCode,
+        sajoName: currentSajo
+      })
+    });
+    const data = await res.json();
+    state.logData = data.data || [];
+    setStatus(`✅ ${state.logData.length} centers`);
+  } catch(err) {
+    console.error('Log fetch error:', err);
+    state.logData = [];
+    setStatus("❌ Log fetch નિષ્ફળ","#cc3d3d");
+  }
+  render();
+}
+
+async function fetchAllCenters(){
+  if(!_hasURL){ state.con.error = "Offline Test Mode માં Cloud URL સેટ નથી."; render(); return; }
+  state.con.loading = true; state.con.error = "";
+  render();
+  setStatus("⏳ બધા centers લોડ...","#2563a8");
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 20000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`,{signal:ctrl.signal});
+    clearTimeout(tid);
+    const data = await res.json();
+    if(data.status==="ok"){
+      state.con.centers = data.centers || [];
+      setStatus(`✅ ${state.con.centers.length} centers loaded`);
+    } else { throw new Error(data.msg||"unknown"); }
+  }catch(e){
+    state.con.error = e.name==="AbortError"?"Timeout (20s)":e.message;
+    setStatus("❌ Consolidation fail","#cc3d3d");
+  }
+  state.con.loading = false; render();
+}
+
+function buildConsolidationHTML(){
+  const con = state.con;
+
+  const filteredCenters = con.selSajo === "all"
+    ? con.centers
+    : con.centers.filter(c => getCenterSajo(c) === con.selSajo);
+
+  const sajoOpts = "<option value='all'" + (con.selSajo==='all'?" selected":"") + ">🌐 ઓવરઓલ (બધા સેજા)</option>"
+    + SAJO_LIST.map(s =>
+        "<option value='" + s + "'" + (s===con.selSajo?" selected":"") + ">" + s + "</option>"
+      ).join("");
+
+  const yOpts = [con.selY-1, con.selY, con.selY+1].map(y =>
+    "<option value='" + y + "'" + (y===con.selY?" selected":"") + ">" + y + "</option>"
+  ).join("");
+  const mOpts = MONTHS_FULL.map((m,i) =>
+    "<option value='" + i + "'" + (i===con.selM?" selected":"") + ">" + m + "</option>"
+  ).join("");
+
+  const toolbar = "<div class='con-toolbar'>"
+    + "<select id='conSelSajo'>" + sajoOpts + "</select>"
+    + "<select id='conSelY'>" + yOpts + "</select>"
+    + "<select id='conSelM'>" + mOpts + "</select>"
+    + "<button id='btnFetchCenters'>🔄 Refresh</button>"
+    + "<button class='btn-export-con' id='btnExportCon'>📥 CSV</button>"
+    + "<span style='font-size:11px;color:#64748b'>" + filteredCenters.length + " / " + con.centers.length + " centers</span>"
+    + "</div>";
+
+  if(con.loading) return toolbar
+    + "<div class='con-loading'>⏳ ડેટા લોડ થઈ રહ્યો છે...</div>";
+
+  if(con.error) return toolbar
+    + "<div class='con-error'>❌ " + con.error
+    + "<br><button onclick='fetchAllCenters()' style='margin-top:10px;padding:6px 14px;background:#5b21b6;color:#fff;border:none;border-radius:6px;font-family:inherit;font-weight:700;cursor:pointer'>ફરી try કરો</button></div>";
+
+  if(!con.centers.length) return toolbar
+    + "<div class='con-loading' style='color:#64748b'>📭 કોઈ center data નથી"
+    + "<br><button onclick='fetchAllCenters()' style='margin-top:10px;padding:6px 14px;background:#5b21b6;color:#fff;border:none;border-radius:6px;font-family:inherit;font-weight:700;cursor:pointer'>Load Centers</button></div>";
+
+  if(!filteredCenters.length) return toolbar
+    + "<div class='con-loading' style='color:#64748b'>📭 આ સેજા (" + con.selSajo + ") માટે કોઈ કેન્દ્ર data નથી</div>";
+
+  const rows = filteredCenters.map(c => {
+    const mu  = calcMonthUsage(con.selY, con.selM, c.ben || {});
+    const inv = normalizeInv(c.inv || {});
+    const closing = {};
+    ITEMS.forEach(it => {
+      const iv      = inv[it.id] || {o:0, r:0};
+      const opening = (iv.o || 0) + (iv.r || 0);
+      closing[it.id] = opening - (mu[it.id] || 0) / 1000;
+    });
+    return { code: c.centerCode, sajo: getCenterSajo(c), mu, closing };
+  }).sort((a,b) => b.mu.totalN - a.mu.totalN);
+
+  const grand = { totalN:0, days:0 };
+  ITEMS.forEach(it => {
+    grand[it.id]          = 0;
+    grand[it.id+"M"]      = 0;
+    grand[it.id+"A"]      = 0;
+    grand[it.id+"closing"]= 0;
+  });
+  rows.forEach(r => {
+    grand.totalN += r.mu.totalN;
+    grand.days   += r.mu.days;
+    ITEMS.forEach(it => {
+      grand[it.id]           += r.mu[it.id]     || 0;
+      grand[it.id+"M"]       += r.mu[it.id+"M"] || 0;
+      grand[it.id+"A"]       += r.mu[it.id+"A"] || 0;
+      grand[it.id+"closing"] += r.closing[it.id]|| 0;
+    });
+  });
+
+  const invHeads = ITEMS.map(it =>
+    "<th colspan='4' style='background:" + it.color + "'>" + it.emoji + " " + it.name + "</th>"
+  ).join("");
+  const subHeads = ITEMS.map(() =>
+    "<th>સ.વ.(g)</th><th>બ.વ.(g)</th><th>કુળ(g)</th>"
+    + "<th style='color:#86efac'>બ.સિ.(kg)</th>"
+  ).join("");
+
+  const dataRows = rows.map((r,i) => {
+    const cols = ITEMS.map(it =>
+      "<td>" + (r.mu[it.id+"M"]||0) + "</td>"
+      + "<td>" + (r.mu[it.id+"A"]||0) + "</td>"
+      + "<td style='font-weight:700;color:" + (r.mu[it.id] ? "#e67e22" : "#cbd5e1") + "'>"
+        + (r.mu[it.id]||0) + "</td>"
+      + "<td style='font-weight:700;color:#1b8f57'>" + fmt(r.closing[it.id],3) + "</td>"
+    ).join("");
+    const sajoBadge = con.selSajo === "all"
+      ? " <span style='background:#ede9fe;color:#5b21b6;border-radius:8px;padding:1px 5px;font-size:9px;margin-left:4px;font-weight:700'>" + r.sajo + "</span>"
+      : "";
+    return "<tr>"
+      + "<td class='con-c1'>"
+      + "<span style='background:#ede9fe;color:#5b21b6;border-radius:10px;padding:1px 6px;font-size:10px;margin-right:4px'>" + (i+1) + "</span>"
+      + r.code + sajoBadge + "</td>"
+      + "<td style='font-weight:700;color:#2563a8'>" + r.mu.days + "</td>"
+      + "<td style='font-weight:700;color:#1b8f57'>" + r.mu.totalN + "</td>"
+      + "<td style='color:#64748b'>" + (r.mu.days ? fmt(r.mu.totalN/r.mu.days,1) : "—") + "</td>"
+      + cols + "</tr>";
+  }).join("");
+
+  const n = rows.length || 1;
+  const grandCols = ITEMS.map(it =>
+    "<td>" + grand[it.id+"M"] + "</td>"
+    + "<td>" + grand[it.id+"A"] + "</td>"
+    + "<td style='font-weight:800'>" + grand[it.id] + "</td>"
+    + "<td style='font-weight:800;color:#1b8f57'>" + fmt(grand[it.id+"closing"],3) + "</td>"
+  ).join("");
+  const totalLabel = con.selSajo === "all" ? ("Grand Total") : ("Total — " + con.selSajo);
+  const totalRow = "<tr class='con-total'>"
+    + "<td class='con-c1'>🔢 " + totalLabel + " (" + rows.length + " કેન્દ્ર)</td>"
+    + "<td>" + grand.days + "</td><td>" + grand.totalN + "</td><td>—</td>"
+    + grandCols + "</tr>";
+
+  const avgCols = ITEMS.map(it =>
+    "<td>" + fmt(grand[it.id+"M"]/n,0) + "</td>"
+    + "<td>" + fmt(grand[it.id+"A"]/n,0) + "</td>"
+    + "<td>" + fmt(grand[it.id]/n,0) + "</td>"
+    + "<td style='color:#1b8f57'>" + fmt(grand[it.id+"closing"]/n,3) + "</td>"
+  ).join("");
+  const avgRow = "<tr class='con-avg'>"
+    + "<td class='con-c1'>📊 સરેરાશ / center</td>"
+    + "<td>" + fmt(grand.days/n,1) + "</td><td>" + fmt(grand.totalN/n,1) + "</td><td>—</td>"
+    + avgCols + "</tr>";
+
+  return toolbar
+    + "<div class='con-table-wrap' style='max-height:520px'>"
+    + "<table class='con-table'><thead>"
+    + "<tr><th class='con-c1' rowspan='2'>🏢 કેન્દ્ર</th>"
+    + "<th rowspan='2'>દિ.</th><th rowspan='2'>કુળ લ.</th>"
+    + "<th rowspan='2'>સ./દિ.</th>"
+    + invHeads + "</tr>"
+    + "<tr>" + subHeads + "</tr>"
+    + "</thead>"
+    + "<tbody>" + dataRows + totalRow + avgRow + "</tbody>"
+    + "</table></div>";
+}
+
+function exportConsolidationCSV(){
+  const con = state.con;
+  const filteredCenters = con.selSajo === "all"
+    ? con.centers
+    : con.centers.filter(c => getCenterSajo(c) === con.selSajo);
+  if(!filteredCenters.length){ alert("Data નથી"); return; }
+  let csv = "સેજો,કેન્દ્ર,દિ.,કુળ લ.,સ./દિ.";
+  ITEMS.forEach(it => {
+    csv += "," + it.name + " સ.વ.(g)," + it.name + " બ.વ.(g)," + it.name + " કુળ(g)," + it.name + " બ.સિ.(kg)";
+  });
+  csv += "\n";
+  filteredCenters.forEach(c => {
+    const mu  = calcMonthUsage(con.selY, con.selM, c.ben || {});
+    const inv = normalizeInv(c.inv || {});
+    csv += getCenterSajo(c) + "," + c.centerCode + "," + mu.days + "," + mu.totalN + "," + (mu.days ? fmt(mu.totalN/mu.days,1) : "0");
+    ITEMS.forEach(it => {
+      const iv      = inv[it.id] || {o:0, r:0};
+      const opening = (iv.o||0) + (iv.r||0);
+      const closing = opening - (mu[it.id]||0)/1000;
+      csv += "," + (mu[it.id+"M"]||0) + "," + (mu[it.id+"A"]||0) + "," + (mu[it.id]||0) + "," + fmt(closing,3);
+    });
+    csv += "\n";
+  });
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8"});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement("a");
+  a.href     = url;
+  a.download = "consolidation-" + (con.selSajo==="all"?"overall":con.selSajo) + "-" + MONTHS_FULL[con.selM] + "-" + con.selY + ".csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ============================================================
+   USAGE RULES (પરિપત્ર તા. 23/11/2026 મુજબ - ૭ વસ્તુઓ)
+============================================================ */
+function calcUsage(dow, n){
+  n = Number(n) || 0;
+  const u = {};
+  ITEMS.forEach(it=>{ u[it.id]=0; u[it.id+"M"]=0; u[it.id+"A"]=0; u[it.id+"nM"]=0; u[it.id+"nA"]=0; });
+  if(!n || dow === 0) return u;
+
+  // 1. સોમવાર: સ. વેજીટેબલ મુઠીયા+ફળ (ઘઉં 30g + તેલ 5g) | બ. મિક્સ દાળ, ભાત, શાક (ચોખા 50g + મગ 10g + દાળ(તુવેર) 15g + તેલ 7g)
+  if(dow === 1){
+    u.ghauM   = 30*n; u.ghaunM   = n;
+    u.telM    = 5*n;  u.telnM    = n;
+
+    u.chokhaA = 50*n; u.chokhanA = n;
+    u.mugA    = 10*n; u.mugnA    = n;
+    u.dalA    = 15*n; u.dalnA    = n;
+    u.telA    = 7*n;  u.telnA    = n;
+  }
+
+  // 2. મંગળવાર: સ. બેસનના ચિલ્લા (ચણાદાળ લોટ 30g + તેલ 5g) | બ. વેજીટેબલ દાળ ઢોકળી (ઘઉં 50g + દાળ(તુવેર) 20g + તેલ 5g)
+  if(dow === 2){
+    u.chanadalM = 30*n; u.chanadalnM = n;
+    u.telM      = 5*n;  u.telnM      = n;
+
+    u.ghauA = 50*n; u.ghaunA = n;
+    u.dalA  = 20*n; u.dalnA  = n;
+    u.telA  = 5*n;  u.telnA  = n;
+  }
+
+  // 3. બુધવાર: સ. મીઠા પુડલા/કંસાર + મગ મસાલા (ઘઉં 30g + મગ 10g + તેલ 5g) | બ. વેજીટેબલ ચણા પુલાવ (ચોખા 50g + ચણા 20g + તેલ 7g)
+  if(dow === 3){
+    u.ghauM   = 30*n; u.ghaunM   = n;
+    u.mugM    = 10*n; u.mugnM    = n;
+    u.telM    = 5*n;  u.telnM    = n;
+
+    u.chokhaA = 50*n; u.chokhanA = n;
+    u.chanaA  = 20*n; u.chananA  = n;
+    u.telA    = 7*n;  u.telnA    = n;
+  }
+
+  // 4. ગુરુવાર: સ. વેજીટેબલ ઢોકળા/હાંડવો+ફળ (ચોખા 30g + ચણાદાળ લોટ 10g + તેલ 5g) | બ. લચકા મગ અને આલુ-પરાઠા (ઘઉં 50g + મગ 15g + તેલ 7g)
+  if(dow === 4){
+    u.chokhaM   = 30*n; u.chokhanM   = n;
+    u.chanadalM = 10*n; u.chanadalnM = n;
+    u.telM      = 5*n;  u.telnM      = n;
+
+    u.ghauA = 50*n; u.ghaunA = n;
+    u.mugA  = 15*n; u.mugnA  = n;
+    u.telA  = 7*n;  u.telnA  = n;
+  }
+
+  // 5. શુક્રવાર: સ. પરાઠા અને ગ્રેવીવાળા ચણા (ઘઉં 30g + ચણા 10g + તેલ 5g) | બ. વેજીટેબલ ખીચડી (ચોખા 50g + દાળ(તુવેર) 20g + તેલ 7g)
+  if(dow === 5){
+    u.ghauM  = 30*n; u.ghaunM  = n;
+    u.chanaM = 10*n; u.chananM = n;
+    u.telM   = 5*n;  u.telnM   = n;
+
+    u.chokhaA = 50*n; u.chokhanA = n;
+    u.dalA    = 20*n; u.dalnA    = n;
+    u.telA    = 7*n;  u.telnA    = n;
+  }
+
+  // 6. શનિવાર: સ. મગ મસાલા અને સુખડી (ઘઉં 30g + મગ 10g + તેલ 5g) | બ. દૂધી-ભાજીના થેપલા અને ગ્રેવીવાળા ચણા (ઘઉં 50g + ચણા 20g + તેલ 8g)
+  if(dow === 6){
+    u.ghauM  = 30*n; u.ghaunM  = n;
+    u.mugM   = 10*n; u.mugnM   = n;
+    u.telM   = 5*n;  u.telnM   = n;
+
+    u.ghauA  = 50*n; u.ghaunA  = n;
+    u.chanaA = 20*n; u.chananA = n;
+    u.telA   = 8*n;  u.telnA   = n;
+  }
+
+  ITEMS.forEach(it=>{ u[it.id] = u[it.id+"M"] + u[it.id+"A"]; });
+  return u;
+}
+const morU = (id,u) => u[id+"M"] || 0;
+const aftU = (id,u) => u[id+"A"] || 0;
+
+function dayHint(d){
+  const h=[
+    "🔴 રવિ — રજા (સ+બ બંધ)",
+    "સ:ઘઉ30+તે5 (+ફળ) | બ:ચો50+મગ10+દા15+તે7",
+    "સ:ચદ30+તે5 | બ:ઘઉ50+દા20+તે5",
+    "સ:ઘઉ30+મગ10+તે5 | બ:ચો50+ચ20+તે7",
+    "સ:ચો30+ચદ10+તે5 (+ફળ) | બ:ઘઉ50+મગ15+તે7",
+    "સ:ઘઉ30+ચ10+તે5 | બ:ચો50+દા20+તે7",
+    "સ:ઘઉ30+મગ10+તે5 | બ:ઘઉ50+ચ20+તે8"
+  ];
+  return h[d] || "";
+}
+const dkf = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+let _muCache = null, _muCacheKey = "";
+function calcMonthUsage(y,m,ben){
+  const key = `${y}-${m}-${JSON.stringify(ben)}`;
+  if(_muCache && _muCacheKey === key) return _muCache;
+  const total = {totalN:0,days:0};
+  ITEMS.forEach(it=>{ total[it.id]=0;total[it.id+"M"]=0;total[it.id+"A"]=0;total[it.id+"nM"]=0;total[it.id+"nA"]=0; });
+  const dim = new Date(y,m+1,0).getDate();
+  for(let d=1;d<=dim;d++){
+    const n = Number(ben[dkf(y,m,d)] || 0);
+    if(!n) continue;
+    const u = calcUsage(new Date(y,m,d).getDay(), n);
+    ITEMS.forEach(it=>{ total[it.id]+=u[it.id];total[it.id+"M"]+=u[it.id+"M"];total[it.id+"A"]+=u[it.id+"A"];total[it.id+"nM"]+=u[it.id+"nM"];total[it.id+"nA"]+=u[it.id+"nA"]; });
+    total.totalN += n; total.days++;
+  }
+  _muCache = total; _muCacheKey = key;
+  return total;
+}
+function invalidateCache(){ _muCache = null; _muCacheKey = ""; }
+
+const fmt = (n,d=0) => (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d);
+
+/* ============================================================
+   BILL CALCULATION HELPER (પરિપત્ર નિયમ નં. 7 મુજબ 2 અલગ બિલ)
+   - બિલ ૧ (SNA સ્પર્શ - ₹5.10): દળામણ/શાક/ગોળ (₹2.19) + ફળ (₹2.00 સોમ-ગુરુ) + તલ (₹0.91)
+   - બિલ ૨ (સ્ટેટ ટોપઅપ - ₹3.40): તુવેરદાળ / ચણા / ચણાની દાળ, મગ (₹3.40)
+============================================================ */
+function calcMonthBills(y, m, ben, curMU){
+  let fruitBenCount = 0;
+  const dim = new Date(y, m+1, 0).getDate();
+  for(let d=1; d<=dim; d++){
+    const k = dkf(y, m, d);
+    const n = Number(ben[k] || 0);
+    const dow = new Date(y, m, d).getDay();
+    if(dow === 1 || dow === 4) fruitBenCount += n; // સોમવાર અને ગુરુવાર ફળ
+  }
+
+  return [
+    {
+      group: "SNA",
+      name: "🥬 ૧. દળામણ, વાહતૂક, શાકભાજી, મસાલા અને ગોળ",
+      desc: "સ. ₹0.88 + બ. ₹1.31",
+      qty: curMU.totalN,
+      rate: 2.19,
+      total: curMU.totalN * 2.19,
+      note: `${curMU.totalN} લાભાર્થી × ₹2.19 (સવાર: ₹${fmt(curMU.totalN*0.88,2)} + બપોર: ₹${fmt(curMU.totalN*1.31,2)})`
+    },
+    {
+      group: "SNA",
+      name: "🍎 ૨. ફળ બિલ (અઠવાડિયામાં ૨ દિવસ)",
+      desc: "સોમવાર અને ગુરુવાર (સ. ₹2.00)",
+      qty: fruitBenCount,
+      rate: 2.00,
+      total: fruitBenCount * 2.00,
+      note: `${fruitBenCount} લાભાર્થી × ₹2.00 (માસિક ૮ દિવસ મુજબ)`
+    },
+    {
+      group: "SNA",
+      name: "⚪ ૩. તલ બિલ",
+      desc: "સ. ₹0.91 + બ. ₹0.00",
+      qty: curMU.totalN,
+      rate: 0.91,
+      total: curMU.totalN * 0.91,
+      note: `${curMU.totalN} લાભાર્થી × ₹0.91`
+    },
+    {
+      group: "STATE",
+      name: "🫘 ૪. તુવેરદાળ / ચણા / ચણાની દાળ, મગ (સ્ટેટ ટોપઅપ)",
+      desc: "સ. ₹1.17 + બ. ₹2.23",
+      qty: curMU.totalN,
+      rate: 3.40,
+      total: curMU.totalN * 3.40,
+      note: `${curMU.totalN} લાભાર્થી × ₹3.40 (સવાર: ₹${fmt(curMU.totalN*1.17,2)} + બપોર: ₹${fmt(curMU.totalN*2.23,2)})`
+    }
+  ];
+}
+
+/* ============================================================
+   RENDER — PAGES
+============================================================ */
+function renderSetupPage(){
+  const sajoOptions = Object.keys(SAJO_CREDS).map(s => `<option value="${s}" ${s === currentSajo ? 'selected' : ''}>${s}</option>`).join('');
+  return `<div class="setup-box">
+    <h2>🌾 Sajo MDR System</h2>
+    <p style="font-size:11px;color:#64748b;margin-bottom:12px">સેજો અને કેન્દ્રનું નામ લખો</p>
+    
+    <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">📍 સેજો</label>
+    <select id="sajoInput" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:11px;margin-bottom:12px">
+      ${sajoOptions}
+    </select>
+    
+    <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">🏢 કેન્દ્રનું નામ</label>
+    <input type="text" id="centerNameInput" placeholder="દા.ત. પંચમહાલ આંગણવાડી" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:11px;box-sizing:border-box;margin-bottom:12px">
+    
+    <button id="btnStart" style="width:100%;padding:10px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:11px;cursor:pointer">🚀 શરૂ કરો</button>
+  </div>`;
+}
+
+function renderInventoryPage(curMU){
+  const cards = ITEMS.map(it=>{
+    const iv = state.inv[it.id] || {o:0, r:0};
+    const opening = iv.o + iv.r;
+    const used    = (curMU[it.id] || 0) / 1000;
+    const closing = opening - used;
+    return `<div class="inv-card">
+      <div class="inv-title" style="background:${it.bg};color:${it.color}">${it.emoji} ${it.name}</div>
+      <div class="inv-row"><label>ઊઘડતી (kg):</label><input type="number" step="0.001" data-inv="${it.id}" data-field="o" value="${iv.o}"></div>
+      <div class="inv-row"><label>આવક (kg):</label><input type="number" step="0.001" data-inv="${it.id}" data-field="r" value="${iv.r}"></div>
+      <div class="inv-stat">કુલ ઊઘડતી: <b>${fmt(opening,3)}</b> kg<br>વપરાશ: <b style="color:#e67e22">${fmt(used,3)}</b> kg<br>બંધ સિલક: <b style="color:#1b8f57">${fmt(closing,3)}</b> kg</div>
+    </div>`;
+  }).join("");
+  return `<div class="container tab-content">
+    <div class="card">
+      <div class="section-head">📦 ઈન્વેન્ટરી — પત્રક-૪ (${MONTHS_FULL[state.calM]} ${state.calY})
+        <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">કોડ: ${centerCode}</span>
+      </div>
+      <div class="section-body"><div class="inv-grid">${cards}</div></div>
+    </div>
+    <div class="card">
+      <div class="section-head" style="font-size:12px">📋 ભોજન નિયમ (પરિપત્ર તા. ૨૩/૧૧/૨૦૨૬ — અમલ ૧/૧૨/૨૦૨૬ થી)</div>
+      <div class="section-body" style="font-size:11px;line-height:2">
+        <b>સવાર:</b> ઘઉં 30g (સો/બુ/શુ/શ) | ચોખા 30g+ચદ 10g (ગુ) | ચદ 30g (મં) | મગ 10g (બુ/શ) | ચણા 10g (શુ) | તેલ 5g<br>
+        <b>બપોર:</b> ઘઉં/ચોખા 50g | દાળ 15-20g | મગ 10-15g | ચણા 20g | તેલ 5-8g | 🔴 રવિ: બધું બંધ<br>
+        <span class="rule-chip">સો: સ.ઘઉ30+તે5 (+ફળ) | બ.ચો50+મગ10+દા15+તે7</span>
+        <span class="rule-chip">મં: સ.ચદ30+તે5 | બ.ઘઉ50+દા20+તે5</span>
+        <span class="rule-chip">બુ: સ.ઘઉ30+મગ10+તે5 | બ.ચો50+ચ20+તે7</span>
+        <span class="rule-chip">ગુ: સ.ચો30+ચદ10+તે5 (+ફળ) | બ.ઘઉ50+મગ15+તે7</span>
+        <span class="rule-chip">શુ: સ.ઘઉ30+ચ10+તે5 | બ.ચો50+દા20+તે7</span>
+        <span class="rule-chip">શ: સ.ઘઉ30+મગ10+તે5 | બ.ઘઉ50+ચ20+તે8</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCalendarPage(){
+  const y=state.calY, m=state.calM;
+  const first=new Date(y,m,1).getDay();
+  const dim=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  let cells="", monthN=0, monthD=0;
+  for(let i=0;i<first;i++) cells+=`<div class="cal-cell empty"></div>`;
+  for(let d=1;d<=dim;d++){
+    const k=dkf(y,m,d);
+    const n=Number(state.ben[k]||0);
+    const dow=new Date(y,m,d).getDay();
+    const isToday=(d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear());
+    if(n>0){monthN+=n;monthD++;}
+    cells+=`<div class="cal-cell ${dow===0?'sunday':''} ${isToday?'today':''}" data-day="${d}">
+      <div class="d">${d}</div>
+      <div class="n ${n===0?'zero':''}">${n>0?n:'—'}</div>
+    </div>`;
+  }
+  const heads = DAYS_SHORT.map((d,i)=>`<div class="cal-day-head ${i===0?'sun':''}">${d}</div>`).join("");
+  return `<div class="container tab-content">
+    <div class="card">
+      <div class="section-head">📅 કેલેન્ડર</div>
+      <div class="cal-head">
+        <button id="prevM">‹</button>
+        <h3>${MONTHS_FULL[m]} ${y}</h3>
+        <button id="nextM">›</button>
+      </div>
+      <div class="cal-grid">${heads}${cells}</div>
+      <div class="cal-totals">
+        <div>કુલ દિવસ<b>${monthD}</b></div>
+        <div>કુલ લાભાર્થી<b>${monthN}</b></div>
+        <div>સરેરાશ/દિ.<b>${monthD?fmt(monthN/monthD,1):0}</b></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderDashboardPage(curMU){
+  const bills = calcMonthBills(state.calY, state.calM, state.ben, curMU);
+  const snaTotal   = bills.filter(b=>b.group==="SNA").reduce((s,b)=>s+b.total,0);
+  const stateTotal = bills.filter(b=>b.group==="STATE").reduce((s,b)=>s+b.total,0);
+  const totalBills = snaTotal + stateTotal;
+  const attendance = curMU.days > 0 ? Math.round((curMU.totalN / (curMU.days * 25)) * 100) : 0;
+  
+  return `<div class="container tab-content">
+    <div class="card">
+      <div class="section-head" style="background:linear-gradient(135deg,#1e40af,#2563a8)">📊 ડેશબોર્ડ — ${MONTHS_FULL[state.calM]} ${state.calY}</div>
+      <div style="padding:12px">
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px">
+          <div style="padding:12px;background:linear-gradient(135deg,#e0f2fe,#cffafe);border-radius:8px;border-left:4px solid #0284c7">
+            <div style="font-size:10px;color:#0369a1;font-weight:700">🗓️ કાર્ય દિવસ</div>
+            <div style="font-size:24px;font-weight:900;color:#0c4a6e;margin-top:2px">${curMU.days}</div>
+          </div>
+          <div style="padding:12px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:8px;border-left:4px solid #f59e0b">
+            <div style="font-size:10px;color:#b45309;font-weight:700">👥 કુલ લાભાર્થી</div>
+            <div style="font-size:24px;font-weight:900;color:#78350f;margin-top:2px">${curMU.totalN}</div>
+          </div>
+          <div style="padding:12px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:8px;border-left:4px solid #3b82f6">
+            <div style="font-size:10px;color:#1e40af;font-weight:700">📈 સરેરાશ/દિ.</div>
+            <div style="font-size:24px;font-weight:900;color:#0c2340;margin-top:2px">${curMU.days ? fmt(curMU.totalN/curMU.days, 1) : '0'}</div>
+          </div>
+          <div style="padding:12px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:8px;border-left:4px solid #4caf50">
+            <div style="font-size:10px;color:#1b5e20;font-weight:700">✅ હાજરી %</div>
+            <div style="font-size:24px;font-weight:900;color:#003d00;margin-top:2px">${attendance}%</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="padding:10px;background:#ecfdf5;border-radius:8px;border:1.5px solid #10b981">
+            <div style="font-size:10px;color:#047857;font-weight:700">🏛️ બિલ-૧: SNA સ્પર્શ (₹5.10)</div>
+            <div style="font-size:20px;font-weight:900;color:#065f46;margin-top:2px">₹${fmt(snaTotal, 2)}</div>
+          </div>
+          <div style="padding:10px;background:#f5f3ff;border-radius:8px;border:1.5px solid #8b5cf6">
+            <div style="font-size:10px;color:#5b21b6;font-weight:700">🏦 બિલ-૨: સ્ટેટ ટોપઅપ (₹3.40)</div>
+            <div style="font-size:20px;font-weight:900;color:#4c1d95;margin-top:2px">₹${fmt(stateTotal, 2)}</div>
+          </div>
+        </div>
+        <div style="padding:12px;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-radius:8px;border:2px solid #ef4444;margin-bottom:12px">
+          <div style="font-size:11px;color:#991b1b;font-weight:700">💰 કુલ સ્થાનિક ખર્ચ બિલ રકમ (₹5.10 + ₹3.40)</div>
+          <div style="font-size:28px;font-weight:900;color:#7f1d1d;margin-top:4px">₹${fmt(totalBills, 2)}</div>
+        </div>
+        <div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;font-size:10px">
+          <div style="font-weight:700;margin-bottom:6px">📦 બિલ બ્રેકડાઉન (પરિપત્ર મુજબ)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="padding:6px;background:#e8f5e9;border-radius:4px">🥬 દળામણ/શાક/ગોળ (₹2.19): <b>₹${fmt(bills[0].total,2)}</b></div>
+            <div style="padding:6px;background:#fff3cd;border-radius:4px">🍎 ફળ - ૨ દિવસ (₹2.00): <b>₹${fmt(bills[1].total,2)}</b></div>
+            <div style="padding:6px;background:#e7f3ff;border-radius:4px">⚪ તલ (₹0.91): <b>₹${fmt(bills[2].total,2)}</b></div>
+            <div style="padding:6px;background:#f0e7ff;border-radius:4px">🫘 દાળ/ચણા/મગ (₹3.40): <b>₹${fmt(bills[3].total,2)}</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBillPage(){
+  const curMU = calcMonthUsage(state.calY, state.calM, state.ben);
+  const bills = calcMonthBills(state.calY, state.calM, state.ben, curMU);
+
+  const billCards = bills.map(b => `
+    <div class="card">
+      <div class="section-head" style="background:${b.group==='STATE' ? 'linear-gradient(135deg,#4c1d95,#7c3aed)' : 'linear-gradient(135deg,#0f5132,#198754)'};display:flex;justify-content:space-between;align-items:center">
+        <div>${b.name}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">${b.desc}</div>
+      </div>
+      <div class="section-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+          <div style="padding:10px;background:#f0f6f1;border-radius:8px;text-align:center">
+            <div style="font-size:11px;color:#64748b;margin-bottom:4px">લાભાર્થી સંખ્યા</div>
+            <div style="font-size:22px;font-weight:800;color:#198754">${b.qty}</div>
+          </div>
+          <div style="padding:10px;background:#fffbeb;border-radius:8px;text-align:center">
+            <div style="font-size:11px;color:#64748b;margin-bottom:4px">દર (સ.+બ.)</div>
+            <div style="font-size:20px;font-weight:800;color:#f59e0b">₹${fmt(b.rate,2)}</div>
+          </div>
+          <div style="padding:10px;background:#dbeafe;border-radius:8px;text-align:center">
+            <div style="font-size:11px;color:#64748b;margin-bottom:4px">કુલ રકમ</div>
+            <div style="font-size:22px;font-weight:800;color:#2563a8">₹${fmt(b.total,2)}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#475569;padding:8px;background:#f8fafc;border-radius:6px;border-left:3px solid ${b.group==='STATE' ? '#7c3aed' : '#198754'}">
+          ${b.note}
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  const snaTotal   = bills.filter(b=>b.group==="SNA").reduce((sum, b) => sum + b.total, 0);
+  const stateTotal = bills.filter(b=>b.group==="STATE").reduce((sum, b) => sum + b.total, 0);
+  const grandTotal = snaTotal + stateTotal;
+
+  return `<div class="container tab-content">
+    <div class="card">
+      <div class="section-head" style="background:linear-gradient(135deg,#0f5132,#198754)">🧾 (A) સ્થાનિક ખર્ચ બિલ — ${MONTHS_FULL[state.calM]} ${state.calY}</div>
+      <div style="padding:14px;border-bottom:1px solid #d1dce8;background:#f0f6f1">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="font-size:11px;color:#64748b">કાર્ય દિવસ:</div>
+            <div style="font-size:14px;font-weight:700;color:#198754">${curMU.days} દિવસ</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#64748b">કુલ લાભાર્થી:</div>
+            <div style="font-size:14px;font-weight:700;color:#198754">${curMU.totalN}</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#64748b">દૈનિક દર (ફળ સહિત / વગર):</div>
+            <div style="font-size:14px;font-weight:700;color:#198754">₹8.50 / ₹6.50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${billCards}
+
+    <div class="card">
+      <div class="section-head" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">📊 નિયમ નં. ૭ મુજબ બે અલગ બિલ તારણ</div>
+      <div class="section-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div style="padding:14px;background:#ecfdf5;border-radius:10px;border:2px solid #10b981;text-align:center">
+            <div style="font-size:12px;color:#047857;font-weight:700">🏛️ બિલ-૧: SNA સ્પર્શ (ક્રમ ૧ થી ૩)</div>
+            <div style="font-size:28px;font-weight:900;color:#065f46;margin:4px 0">₹${fmt(snaTotal, 2)}</div>
+            <div style="font-size:10px;color:#047857">દર ₹5.10 (કેન્દ્ર 50% + રાજ્ય 50%)</div>
+          </div>
+          <div style="padding:14px;background:#f5f3ff;border-radius:10px;border:2px solid #8b5cf6;text-align:center">
+            <div style="font-size:12px;color:#5b21b6;font-weight:700">🏦 બિલ-૨: સ્ટેટ ટોપઅપ (ક્રમ ૪)</div>
+            <div style="font-size:28px;font-weight:900;color:#4c1d95;margin:4px 0">₹${fmt(stateTotal, 2)}</div>
+            <div style="font-size:10px;color:#5b21b6">દર ₹3.40 (100% રાજ્ય સરકાર)</div>
+          </div>
+        </div>
+        <div style="padding:14px;background:linear-gradient(135deg,#fefce8,#fef9c3);border-radius:10px;border:2px solid #eab308;text-align:center">
+          <div style="font-size:13px;color:#854d0e;margin-bottom:4px;font-weight:700">કુલ માસિક સ્થાનિક ખર્ચ (બિલ-૧ + બિલ-૨)</div>
+          <div style="font-size:38px;font-weight:900;color:#713f12">₹${fmt(grandTotal, 2)}</div>
+          <div style="font-size:11px;color:#854d0e;margin-top:4px">પરિપત્ર નં. ૫૮૭૩૨/૭૯૨ તા. ૨૩/૧૧/૨૦૨૬ મુજબ</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderReportPage(){
+  const today=new Date();
+  const todayK=dkf(today.getFullYear(),today.getMonth(),today.getDate());
+  const todayN=Number(state.ben[todayK]||0);
+  const todayU=calcUsage(today.getDay(),todayN);
+  const curMU=calcMonthUsage(state.calY,state.calM,state.ben);
+
+  const dailyRows = ITEMS.map(it=>{
+    const iv=state.inv[it.id]||{o:0,r:0}, opening=iv.o+iv.r;
+    const mor=morU(it.id,todayU), aft=aftU(it.id,todayU), tot=todayU[it.id]||0;
+    return `<tr>
+      <td style="text-align:left"><span class="badge" style="background:${it.bg};color:${it.color}">${it.emoji} ${it.name}</span></td>
+      <td style="color:#2563a8;font-weight:700">${todayN}</td>
+      <td style="color:#2980b9;font-weight:700">${fmt(opening,3)}</td>
+      <td>${mor||"—"}</td><td>${aft||"—"}</td>
+      <td style="color:#e67e22;font-weight:700">${tot||"—"}</td>
+      <td style="color:#1b8f57;font-weight:700">${fmt(opening-tot/1000,3)}</td>
+    </tr>`;
+  }).join("");
+
+  const runBal={};
+  ITEMS.forEach(it=>{ const iv=state.inv[it.id]||{o:0,r:0}; runBal[it.id]=iv.o+iv.r; });
+  const totals={n:0};
+  ITEMS.forEach(it=>{ totals[it.id+"M"]=0;totals[it.id+"A"]=0;totals[it.id]=0; });
+  const dim=new Date(state.calY,state.calM+1,0).getDate();
+  const dateRowsArr = [];
+  for(let d=1;d<=dim;d++){
+    const k=dkf(state.calY,state.calM,d);
+    const n=Number(state.ben[k]||0);
+    const dow=new Date(state.calY,state.calM,d).getDay();
+    const u=calcUsage(dow,n);
+    totals.n+=n;
+    const colsArr=[];
+    ITEMS.forEach(it=>{
+      const mg=u[it.id+"M"]||0, ag=u[it.id+"A"]||0, t=u[it.id]||0;
+      runBal[it.id]-=t/1000;
+      totals[it.id+"M"]+=mg;totals[it.id+"A"]+=ag;totals[it.id]+=t;
+      colsArr.push(`<td>${mg||"—"}</td><td>${ag||"—"}</td><td style="font-weight:700;color:${t?'#e67e22':'#cbd5e1'}">${t||"—"}</td><td style="font-weight:700;color:#1b8f57">${fmt(runBal[it.id],3)}</td>`);
+    });
+    dateRowsArr.push(`<tr class="${dow===0?'sun-row':''}"><td class="sticky-c1"><b>${d}</b></td><td class="sticky-c2">${DAYS_TBL[dow]}</td><td class="sticky-c3" style="${n>0?'color:#2563a8;font-weight:700':'color:#cbd5e1'}">${n||"—"}</td>${colsArr.join("")}</tr>`);
+  }
+
+  const totalCols=ITEMS.map(it=>`<td>${fmt(totals[it.id+"M"])}</td><td>${fmt(totals[it.id+"A"])}</td><td>${fmt(totals[it.id])}</td><td>${fmt(runBal[it.id],3)}</td>`).join("");
+  const totalRow=`<tr class="total-row"><td class="sticky-c1"><b>ટો.</b></td><td class="sticky-c2"></td><td class="sticky-c3">${totals.n}</td>${totalCols}</tr>`;
+  const invHeads=ITEMS.map(it=>`<th colspan="4" style="background:${it.color}">${it.emoji} ${it.name}</th>`).join("");
+  const subHeads=ITEMS.map(()=>`<th>સ. વ. (g)</th><th>બ. વ. (g)</th><th>કુલ (g)</th><th>સિલક (kg)</th>`).join("");
+
+  const summaryRows=ITEMS.map(it=>{
+    const iv=state.inv[it.id]||{o:0,r:0}, opening=iv.o+iv.r;
+    const morN=curMU[it.id+"nM"]||0, aftN=curMU[it.id+"nA"]||0;
+    const mor=curMU[it.id+"M"]||0, aft=curMU[it.id+"A"]||0, tot=curMU[it.id]||0;
+    return `<tr>
+      <td style="text-align:left"><span class="badge" style="background:${it.bg};color:${it.color}">${it.emoji} ${it.name}</span></td>
+      <td><b style="color:#2563a8">${morN}</b></td><td><b style="color:#7c3aed">${aftN}</b></td>
+      <td style="color:#2980b9;font-weight:700">${fmt(opening,3)}</td>
+      <td>${fmt(mor)}</td><td>${fmt(aft)}</td>
+      <td style="color:#e67e22;font-weight:700">${fmt(tot)}</td>
+      <td style="color:#1b8f57;font-weight:700">${fmt(opening-tot/1000,3)}</td>
+    </tr>`;
+  }).join("");
+
+  const dailyHtml=`<div class="card">
+    <div class="section-head">📅 દૈનિક — ${today.getDate()} ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()} (${DAYS_FULL[today.getDay()]})</div>
+    <div class="zoom-toolbar">
+      <label>🔍 Zoom:</label>
+      <button class="zoom-btn" id="zoomOut">−</button>
+      <input type="range" class="zoom-slider" id="zoomSlider" min="50" max="150" value="100" step="5">
+      <button class="zoom-btn" id="zoomIn">+</button>
+      <span class="zoom-pct" id="zoomPct">100%</span>
+      <button class="zoom-reset" id="zoomReset">Reset</button>
+    </div>
+    <div class="section-body" style="padding:8px">
+      <p style="font-size:12px;color:#64748b;margin-bottom:8px">ભોજન: <b>${dayHint(today.getDay())}</b> | લાભાર્થી: <b style="color:#2563a8">${todayN}</b></p>
+      <div class="zoomable-outer" id="zoomOuter">
+        <div class="zoomable-inner" id="zoomInner">
+          <table style="min-width:720px">
+            <thead><tr>
+              <th style="text-align:left">ઇન્વેન્ટરી</th>
+              <th>લાભાર્થી</th>
+              <th>ઊઘડતી (kg)</th>
+              <th>સ. વપરાશ (g)</th>
+              <th>બ. વપરાશ (g)</th>
+              <th>કુલ (g)</th>
+              <th>બંધ સિલક (kg)</th>
+            </tr></thead>
+            <tbody>${dailyRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn-print" id="btnPrint">🖨️ Print</button><button class="btn-share" id="btnShare">📤 Share</button></div>
+  </div>`;
+
+  const monthlyHtml=`<div class="card">
+    <div class="section-head">📊 માસિક પત્રક-૪ — ${MONTHS_FULL[state.calM]} ${state.calY}</div>
+    <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY}</h3><button id="nextM">›</button></div>
+    <div class="zoom-toolbar">
+      <label>🔍 Zoom:</label>
+      <button class="zoom-btn" id="zoomOut">−</button>
+      <input type="range" class="zoom-slider" id="zoomSlider" min="30" max="120" value="70" step="5">
+      <button class="zoom-btn" id="zoomIn">+</button>
+      <span class="zoom-pct" id="zoomPct">70%</span>
+      <button class="zoom-reset" id="zoomReset">Reset</button>
+    </div>
+    <div class="section-body" style="padding:8px">
+      <div class="zoomable-outer" id="zoomOuter" style="max-height:500px">
+        <div class="zoomable-inner" id="zoomInner">
+          <table style="min-width:1600px">
+            <thead>
+              <tr><th class="sticky-c1" rowspan="2">તારીખ</th><th class="sticky-c2" rowspan="2">વાર</th><th class="sticky-c3" rowspan="2">સં.</th>${invHeads}</tr>
+              <tr>${subHeads}</tr>
+            </thead>
+            <tbody>${dateRowsArr.join("")}${totalRow}</tbody>
+          </table>
+        </div>
+      </div>
+      <h4 style="color:#1a3c5e;margin:14px 0 4px;font-size:13px">📦 ઈન્વેન્ટરી સારાંશ (પત્રક-૪)</h4>
+      <div class="zoom-toolbar" style="margin-bottom:4px">
+        <label>🔍 Zoom:</label>
+        <button class="zoom-btn" id="zoom2Out">−</button>
+        <input type="range" class="zoom-slider" id="zoom2Slider" min="50" max="150" value="100" step="5">
+        <button class="zoom-btn" id="zoom2In">+</button>
+        <span class="zoom-pct" id="zoom2Pct">100%</span>
+        <button class="zoom-reset" id="zoom2Reset">Reset</button>
+      </div>
+      <div class="zoomable-outer" id="zoom2Outer">
+        <div class="zoomable-inner" id="zoom2Inner">
+          <table style="min-width:820px">
+            <thead><tr>
+              <th style="text-align:left">ઇન્વેન્ટરી</th>
+              <th>સ. લાભ.</th>
+              <th>બ. લાભ.</th>
+              <th>ઊઘડતી (kg)</th>
+              <th>સ. વ. (g)</th>
+              <th>બ. વ. (g)</th>
+              <th>કુલ (g)</th>
+              <th>બંધ (kg)</th>
+            </tr></thead>
+            <tbody>${summaryRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn-print" id="btnPrint">🖨️ Print</button><button class="btn-share" id="btnShareM">📤 Share</button></div>
+  </div>`;
+
+  return `<div class="container tab-content">
+    <div class="card"><div class="report-tabs">
+      <button data-rpt="daily"   class="${state.rptTab==='daily'?'active':''}">📅 દૈનિક</button>
+      <button data-rpt="monthly" class="${state.rptTab==='monthly'?'active':''}">📊 માસિક પત્રક</button>
+    </div></div>
+    ${state.rptTab==='daily'?dailyHtml:monthlyHtml}
+    <div class="card"><div class="section-body" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <div>
+        <button style="padding:8px 14px;border:none;border-radius:6px;font-family:inherit;color:#fff;font-weight:700;cursor:pointer;background:#d97706" id="btnPDF">📄 Monthly PDF</button>
+        <button style="padding:8px 14px;border:none;border-radius:6px;font-family:inherit;color:#fff;font-weight:700;cursor:pointer;background:#7c3aed" id="btnExport">💾 Export</button>
+        <button style="padding:8px 14px;border:none;border-radius:6px;font-family:inherit;color:#fff;font-weight:700;cursor:pointer;background:#0891b2" id="btnImport">📂 Import</button>
+        <input type="file" id="fileImport" accept=".json" style="display:none">
+      </div>
+      <button id="btnLogout" style="padding:8px 14px;background:#cc3d3d;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">🚪 કેન્દ્ર બદલો</button>
+    </div></div>
+  </div>`;
+}
+
+function renderAdminPage(){
+  if(!state.adminUnlocked){
+    return `<div class="container"><div class="card">
+      <div class="section-head" style="background:linear-gradient(135deg,#3b0764,#5b21b6)">🛡️ Admin Panel</div>
+      <div class="admin-gate"><div class="admin-gate-box">
+        <div style="font-size:48px;margin-bottom:10px">🛡️</div>
+        <h2>Admin Access</h2>
+        <p>Admin password દાખલ કરો</p>
+        <input id="adminPwdInput" type="password" class="admin-pwd-input" placeholder="• • • •" maxlength="30">
+        <div id="adminPwdErr" class="admin-err"></div>
+        <button class="admin-pwd-btn" id="adminPwdBtn">🔓 Unlock</button>
+      </div></div>
+    </div></div>`;
+  }
+
+  const logs=state.logData||[];
+  const fc=state.logFilter.center.toLowerCase(), fa=state.logFilter.action, fd=state.logFilter.date;
+  const filtered=logs.filter(l=>{
+    if(fc&&!String(l.centerCode||"").toLowerCase().includes(fc)) return false;
+    if(fa&&l.action!==fa) return false;
+    if(fd&&!String(l.timestamp||"").startsWith(fd)) return false;
+    return true;
+  });
+  const uniqueCenters=[...new Set(logs.map(l=>l.centerCode).filter(Boolean))];
+  const today=new Date().toISOString().slice(0,10);
+  const actions=[...new Set(logs.map(l=>l.action).filter(Boolean))];
+  const tableRows=filtered.length>0?filtered.slice().reverse().map(l=>{
+    const ts=l.timestamp?new Date(l.timestamp).toLocaleString('gu-IN',{timeZone:'Asia/Kolkata'}):"—";
+    return `<tr><td>${ts}</td><td><b>${l.centerCode||"—"}</b></td><td><span class="log-badge log-${l.action||"SAVE"}">${l.action||"—"}</span></td><td>${l.details||"—"}</td></tr>`;
+  }).join(""):`<tr><td colspan="4" style="padding:20px;color:#94a3b8;text-align:center">— કોઈ log નથી —</td></tr>`;
+
+  const isLogs = state.adminTab !== "consolidation";
+
+  return `<div class="container tab-content"><div class="card">
+    <div class="section-head" style="background:linear-gradient(135deg,#3b0764,#5b21b6)">
+      🛡️ Admin Panel
+      <button id="btnAdminLock" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">🔒 Lock</button>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card"><div class="s-num">${uniqueCenters.length}</div><div class="s-lbl">🏢 કુલ કેન્દ્ર</div></div>
+      <div class="stat-card"><div class="s-num">${logs.filter(l=>l.action==="NEW").length}</div><div class="s-lbl">🆕 New</div></div>
+      <div class="stat-card"><div class="s-num">${logs.filter(l=>l.action==="SAVE").length}</div><div class="s-lbl">💾 Save</div></div>
+      <div class="stat-card"><div class="s-num">${logs.filter(l=>String(l.timestamp||"").startsWith(today)).length}</div><div class="s-lbl">📅 આજ</div></div>
+      <div class="stat-card"><div class="s-num">${logs.length}</div><div class="s-lbl">📋 Total Logs</div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn ${isLogs?'active':''}" id="adminTabLogs">📋 Log Viewer</button>
+      <button class="admin-tab-btn ${!isLogs?'active':''}" id="adminTabCon">📊 એકત્રીકરણ</button>
+    </div>
+    ${isLogs ? `
+    ${uniqueCenters.length>0?`<div style="padding:10px 12px;background:#f0fdf4;border-top:1px solid #d1dce8"><b style="font-size:12px;color:#166534">🏢 Registered Centers (${uniqueCenters.length}):</b><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${uniqueCenters.map(c=>`<span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700">${c}</span>`).join("")}</div></div>`:""}
+    <div class="log-filter">
+      <input id="filterCenter" type="text" placeholder="Center" value="${state.logFilter.center}">
+      <select id="filterAction"><option value="">All</option>${actions.map(a=>`<option value="${a}" ${state.logFilter.action===a?"selected":""}>${a}</option>`).join("")}</select>
+      <input id="filterDate" type="date" value="${state.logFilter.date}">
+      <button id="btnApplyFilter">Filter</button>
+      <button class="btn-refresh" id="btnRefreshLogs">🔄</button>
+    </div>
+    <div class="log-table-wrap"><table class="log-table">
+      <thead><tr><th>📅 સમય</th><th>🏢 Center</th><th>⚡ Action</th><th>📝 વિગત</th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table></div>
+    <div style="padding:8px 12px;font-size:11px;color:#64748b;background:#f8fafc;border-top:1px solid #d1dce8">${filtered.length}/${logs.length} entries</div>
+    ` : `
+    ${buildConsolidationHTML()}
+    `}
+  </div></div>`;
+}
+
+function renderModal(){
+  if(!state.modal) return "";
+  const {y,m,d}=state.modal;
+  const dow=new Date(y,m,d).getDay();
+  return `<div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3>📅 ${d} ${MONTHS_FULL[m]} ${y}</h3>
+      <p><b>${DAYS_FULL[dow]}</b><br><span style="font-size:11px;color:#5b21b6">${dayHint(dow)}</span></p>
+      <input type="number" id="modalInput" min="0" placeholder="લાભાર્થી સંખ્યા" value="${state.modalVal}" autofocus>
+      <div class="modal-btns">
+        <button class="btn-cancel" id="modalCancel">રદ</button>
+        <button class="btn-clear"  id="modalClear">સાફ</button>
+        <button class="btn-save"   id="modalSave">✅ સેવ</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   MAIN RENDER
+============================================================ */
+let _renderPending = false;
+function render(){
+  if(_renderPending) return;
+  _renderPending = true;
+  requestAnimationFrame(()=>{
+    _renderPending = false;
+    const app = document.getElementById('app');
+    if(!app) return;
+    if(!centerCode){
+      document.getElementById("nav").style.display = "none";
+      document.getElementById("syncStatus").style.display = "none";
+      app.innerHTML = renderSetupPage();
+      return;
+    }
+    document.querySelectorAll('#nav button').forEach(b=>{
+      b.classList.toggle('active', Number(b.dataset.tab) === state.tab);
+    });
+    const curMU = calcMonthUsage(state.calY, state.calM, state.ben);
+    let html="";
+    if(state.tab===0)      html=renderInventoryPage(curMU);
+    else if(state.tab===1) html=renderCalendarPage();
+    else if(state.tab===2) html=renderDashboardPage(curMU);
+    else if(state.tab===3) html=renderReportPage();
+    else if(state.tab===5) html=renderBillPage();
+    else if(state.tab===4) html=renderAdminPage();
+    html += renderModal();
+    app.innerHTML = html;
+    if(state.modal){
+      const inp=document.getElementById('modalInput');
+      if(inp){ inp.focus(); inp.select(); }
+    }
+    if(state.tab === 3 && !state.modal) initReportZoom();
+  });
+}
+
+/* ============================================================
+   MODAL HELPERS
+============================================================ */
+function openModal(d){ const k=dkf(state.calY,state.calM,d); state.modal={y:state.calY,m:state.calM,d}; state.modalVal=state.ben[k]||""; render(); }
+function closeModal(){ state.modal=null; state.modalVal=""; render(); }
+function saveModal(){
+  const v=document.getElementById('modalInput').value.trim();
+  const k=dkf(state.modal.y,state.modal.m,state.modal.d);
+  if(v===""||Number(v)<=0){ delete state.ben[k]; } else { state.ben[k]=Number(v); }
+  invalidateCache(); saveState(); closeModal();
+}
+function clearModal(){ const k=dkf(state.modal.y,state.modal.m,state.modal.d); delete state.ben[k]; invalidateCache(); saveState(); closeModal(); }
+function prevMonth(){ state.calM--; if(state.calM<0){state.calM=11;state.calY--;} render(); }
+function nextMonth(){ state.calM++; if(state.calM>11){state.calM=0;state.calY++;} render(); }
+
+/* ============================================================
+   SHARE / EXPORT / IMPORT / PDF
+============================================================ */
+function shareReport(){
+  const today=new Date(), todayK=dkf(today.getFullYear(),today.getMonth(),today.getDate());
+  const todayN=Number(state.ben[todayK]||0), todayU=calcUsage(today.getDay(),todayN);
+  let txt=`🌾 My Daily Report (${centerCode})\n📅 ${today.getDate()} ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()} (${DAYS_FULL[today.getDay()]})\n👥 લાભાર્થી: ${todayN}\n\n`;
+  ITEMS.forEach(it=>{
+    const iv=state.inv[it.id]||{o:0,r:0};
+    txt+=`${it.emoji} ${it.name}: સ.${morU(it.id,todayU)}g | બ.${aftU(it.id,todayU)}g | કુલ ${todayU[it.id]}g | સિલક ${fmt(iv.o+iv.r-todayU[it.id]/1000,3)}kg\n`;
+  });
+  if(navigator.share) navigator.share({title:"My Daily Report",text:txt}).catch(()=>{});
+  else navigator.clipboard.writeText(txt).then(()=>alert("✅ Copy થઈ ગયું"));
+}
+function shareMonthly(){
+  const curMU=calcMonthUsage(state.calY,state.calM,state.ben);
+  let txt=`📊 ${MONTHS_FULL[state.calM]} ${state.calY} (${centerCode})\n👥 કુલ લાભાર્થી: ${curMU.totalN} | ${curMU.days} દિવસ\n\n`;
+  ITEMS.forEach(it=>{
+    const iv=state.inv[it.id]||{o:0,r:0};
+    txt+=`${it.emoji} ${it.name}: ${fmt(curMU[it.id])}g | સિલક: ${fmt(iv.o+iv.r-curMU[it.id]/1000,3)}kg\n`;
+  });
+  if(navigator.share) navigator.share({title:"માસિક રિપોર્ટ",text:txt}).catch(()=>{});
+  else navigator.clipboard.writeText(txt).then(()=>alert("✅ Copy થઈ ગયું"));
+}
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({inv:state.inv,ben:state.ben},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=`mdr-${centerCode}-${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(url);
+}
+
+function generateMonthlyPDF(){
+  if(typeof pdfMake === 'undefined'){
+    alert('❌ PDF library loading... ફરી પ્રયાસ કરો');
+    return;
+  }
+  
+  const curMU = calcMonthUsage(state.calY, state.calM, state.ben);
+  const monthName = MONTHS_FULL[state.calM];
+  const today = new Date();
+  const dim = new Date(state.calY, state.calM+1, 0).getDate();
+  const bills = calcMonthBills(state.calY, state.calM, state.ben, curMU);
+  const snaTotal   = bills.filter(b=>b.group==="SNA").reduce((sum, b) => sum + b.total, 0);
+  const stateTotal = bills.filter(b=>b.group==="STATE").reduce((sum, b) => sum + b.total, 0);
+  const grandTotal = snaTotal + stateTotal;
+
+  const invRows = ITEMS.map(it => {
+    const iv = state.inv[it.id] || {o:0, r:0};
+    const opening = iv.o + iv.r;
+    const used = (curMU[it.id] || 0) / 1000;
+    return [it.name, fmt(opening,3), fmt(used,3), fmt(opening - used, 3)];
+  });
+  const billRows = bills.map(b => [b.name, b.qty.toString(), '₹' + fmt(b.rate, 2), '₹' + fmt(b.total, 2)]);
+  const mealRows = [];
+  for(let d=1; d<=dim; d++){
+    const k = dkf(state.calY, state.calM, d);
+    const n = Number(state.ben[k] || 0);
+    const dow = new Date(state.calY, state.calM, d).getDay();
+    if(n > 0) mealRows.push([d + ' ' + DAYS_TBL[dow], n.toString(), '✓']);
+  }
+  if(mealRows.length === 0) mealRows.push(['(No data)', '−', '−']);
+  
+  const docDefinition = {
+    pageSize: 'A4',
+    pageMargins: [30, 30, 30, 60],
+    header: {
+      text: '🌾 My Daily Report - ' + monthName + ' ' + state.calY,
+      alignment: 'center',
+      fontSize: 14,
+      bold: true,
+      margin: [0, 10, 0, 10]
+    },
+    footer: (currentPage, pageCount) => ({
+      text: currentPage + ' / ' + pageCount,
+      alignment: 'center',
+      fontSize: 9
+    }),
+    content: [
+      {text: '📋 Center Details', style: 'heading'},
+      {
+        columns: [
+          {text: 'કેન્દ્ર: ' + centerCode, fontSize: 10},
+          {text: 'તારીખ: ' + today.toLocaleDateString('gu-IN'), fontSize: 10, alignment: 'right'}
+        ],
+        margin: [0, 0, 0, 12]
+      },
+      {text: '📊 Monthly Summary', style: 'heading'},
+      {
+        table: {
+          headerRows: 1,
+          widths: ['*', '*', '*'],
+          body: [
+            ['કાર્ય દિવસ', 'કુલ લાભાર્થી', 'દર દિવસ સરેરાશ'],
+            [curMU.days.toString(), curMU.totalN.toString(), fmt(curMU.days ? curMU.totalN/curMU.days : 0, 1)]
+          ]
+        },
+        margin: [0, 0, 0, 12]
+      },
+      {text: '💰 (A) સ્થાનિક ખર્ચ Bills Summary (નિયમ નં. ૭ મુજબ)', style: 'heading'},
+      {
+        table: {
+          headerRows: 1,
+          widths: ['45%', '15%', '18%', '22%'],
+          body: [
+            ['બિલ વિગત', 'સંખ્યા', 'દર', 'કુલ'],
+            ...billRows,
+            ['બિલ-૧: SNA સ્પર્શ ટોટલ (₹5.10)', '', '', '₹' + fmt(snaTotal, 2)],
+            ['બિલ-૨: સ્ટેટ ટોપઅપ ટોટલ (₹3.40)', '', '', '₹' + fmt(stateTotal, 2)],
+            ['કુલ રકમ (બિલ-૧ + બિલ-૨)', '', '', '₹' + fmt(grandTotal, 2)]
+          ]
+        },
+        margin: [0, 0, 0, 12]
+      },
+      {text: '📦 Inventory Status (પત્રક-૪)', style: 'heading'},
+      {
+        table: {
+          headerRows: 1,
+          widths: ['25%', '25%', '25%', '25%'],
+          body: [
+            ['આઇટમ', 'ઊઘડતી (kg)', 'વપરાશ (kg)', 'બંધ (kg)'],
+            ...invRows
+          ]
+        },
+        margin: [0, 0, 0, 12]
+      },
+      {text: '📅 Daily Meal Record', style: 'heading'},
+      {
+        table: {
+          headerRows: 1,
+          widths: ['40%', '30%', '30%'],
+          body: [
+            ['તારીખ', 'લાભાર્થી', 'સેવા'],
+            ...mealRows,
+            ['કુલ દિવસ', curMU.days.toString(), '✓']
+          ]
+        },
+        margin: [0, 0, 0, 20]
+      },
+      {text: 'અધિકૃત હસ્તાક્ષર', style: 'heading', margin: [0, 30, 0, 25]},
+      {text: '_'.repeat(40), fontSize: 10, margin: [0, 0, 0, 5]},
+      {text: 'Center-in-Charge / મુખ્ય સેવિકા', fontSize: 9, color: '#666'}
+    ],
+    styles: {
+      heading: {fontSize: 11, bold: true, margin: [0, 10, 0, 8], color: '#1a3c5e'}
+    }
+  };
+  
+  pdfMake.createPdf(docDefinition).download(`mdr-${centerCode}-${monthName}-${state.calY}.pdf`);
+  setStatus('✅ PDF Downloaded!', '#1b8f57');
+}
+
+function importBackup(file){
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.inv) state.inv=normalizeInv(data.inv);
+      if(data.ben) state.ben=data.ben;
+      invalidateCache(); saveState(); render();
+      alert("✅ Restore થઈ ગયું!");
+    }catch(_){ alert("❌ ખોટી file"); }
+  };
+  r.readAsText(file);
+}
+
+/* ============================================================
+   ZOOM HELPERS
+============================================================ */
+function applyZoom(innerId, pctId, val){
+  val = Math.max(25, Math.min(200, val));
+  const inner = document.getElementById(innerId);
+  const pct   = document.getElementById(pctId);
+  if(inner) inner.style.zoom = (val/100);
+  if(pct)   pct.textContent  = val + "%";
+  return val;
+}
+
+function initZoomSet(prefix, innerId, pctId, defaultVal){
+  const slider  = document.getElementById(prefix+"Slider");
+  const btnOut  = document.getElementById(prefix+"Out");
+  const btnIn   = document.getElementById(prefix+"In");
+  const btnRst  = document.getElementById(prefix+"Reset");
+  if(!slider) return;
+  let cur = defaultVal || parseInt(slider.value) || 100;
+
+  const sync = v => {
+    cur = applyZoom(innerId, pctId, v);
+    slider.value = cur;
+  };
+
+  slider.addEventListener('input', () => sync(parseInt(slider.value)));
+  btnOut && btnOut.addEventListener('click', () => sync(cur - 10));
+  btnIn  && btnIn.addEventListener('click',  () => sync(cur + 10));
+  btnRst && btnRst.addEventListener('click', () => sync(defaultVal || 100));
+
+  const outer = document.getElementById(innerId)?.parentElement;
+  if(outer){
+    let startDist = 0, startZoom = cur;
+    outer.addEventListener('touchstart', e=>{
+      if(e.touches.length===2){
+        startDist = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+        startZoom = cur;
+      }
+    },{passive:true});
+    outer.addEventListener('touchmove', e=>{
+      if(e.touches.length===2){
+        const dist = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+        const ratio = dist / (startDist || 1);
+        sync(Math.round(startZoom * ratio));
+      }
+    },{passive:true});
+  }
+  sync(cur);
+}
+
+function initReportZoom(){
+  if(state.rptTab === 'daily'){
+    initZoomSet("zoom", "zoomInner", "zoomPct", 100);
+  } else {
+    requestAnimationFrame(()=>{
+      const tbl = document.querySelector('#zoomInner table');
+      if(tbl){
+        const c1 = tbl.querySelector('th.sticky-c1');
+        const c2 = tbl.querySelector('th.sticky-c2');
+        const offset = Math.ceil((c1?c1.offsetWidth:32) + (c2?c2.offsetWidth:52));
+        tbl.querySelectorAll('.sticky-c3').forEach(el=>{ el.style.left = offset+'px'; });
+      }
+    });
+    initZoomSet("zoom",  "zoomInner",  "zoomPct",  70);
+    initZoomSet("zoom2", "zoom2Inner", "zoom2Pct", 100);
+  }
+}
+
+/* ============================================================
+   EVENT DELEGATION
+============================================================ */
+document.addEventListener('click', e=>{
+  const t=e.target;
+  if(t.id==='btnStart'){
+    const sajo = document.getElementById("sajoInput").value.trim();
+    const name = document.getElementById("centerNameInput").value.trim();
+    if(!sajo){ alert("⚠️ સેજો પસંદ કરો"); return; }
+    if(!name){ alert("⚠️ કેન્દ્રનું નામ લખો"); return; }
+    const key = 'sajo_' + sajo + '_centers';
+    const centers = JSON.parse(localStorage.getItem(key) || '[]');
+    let center = centers.find(c => c.name === name);
+    if(!center){
+      const code = generateCenterCode(sajo, name);
+      center = {name, code, createdAt: new Date().toISOString()};
+      centers.push(center);
+      localStorage.setItem(key, JSON.stringify(centers));
+    }
+    currentSajo = sajo;
+    centerCode = center.code;
+    localStorage.setItem('current_sajo', sajo);
+    localStorage.setItem('anganwadi_center_code', centerCode);
+    sendLog('LOGIN', `Sajo: ${sajo} | Center: ${name}`);
+    bootApp();
+    return;
+  }
+  if(t.id==='adminPwdBtn'){
+    const inp=document.getElementById("adminPwdInput");
+    if(inp&&inp.value===ADMIN_PASSWORD){ state.adminUnlocked=true; fetchLogs(); }
+    else { const err=document.getElementById("adminPwdErr"); if(err) err.textContent="❌ ખોટો પાસવર્ડ!"; if(inp){inp.value="";inp.focus();} }
+    return;
+  }
+  if(t.id==='btnAdminLock'){ state.adminUnlocked=false; render(); return; }
+  if(t.id==='btnRefreshLogs'){ fetchLogs(); return; }
+  if(t.id==='adminTabLogs'){ state.adminTab="logs"; render(); return; }
+  if(t.id==='adminTabCon'){
+    state.adminTab="consolidation"; render();
+    if(!state.con.centers.length && !state.con.loading) fetchAllCenters();
+    return;
+  }
+  if(t.id==='btnFetchCenters'){ fetchAllCenters(); return; }
+  if(t.id==='btnExportCon'){ exportConsolidationCSV(); return; }
+  if(t.id==='btnApplyFilter'){
+    state.logFilter.center=document.getElementById("filterCenter")?.value||"";
+    state.logFilter.action=document.getElementById("filterAction")?.value||"";
+    state.logFilter.date=document.getElementById("filterDate")?.value||"";
+    render(); return;
+  }
+  if(t.id==='btnLogoutHeader'||t.id==='btnLogout'){
+    if(confirm("Logout કરવું છે?")){
+      sendLog('LOGOUT',`Logout — ${centerCode}`);
+      localStorage.removeItem("anganwadi_center_code");
+      centerCode="";
+      state.inv=normalizeInv(DEFAULT_INV);
+      state.ben={};
+      invalidateCache();
+      const bar=document.getElementById("centerInfoBar"), btn=document.getElementById("btnLogoutHeader");
+      if(bar){bar.style.display="none";bar.innerHTML="";}
+      if(btn) btn.style.display="none";
+      document.getElementById("nav").style.display="none";
+      render();
+    } return;
+  }
+  if(t.matches('#nav button')){ state.tab=Number(t.dataset.tab); render(); return; }
+  if(t.id==='prevM'){ prevMonth(); return; }
+  if(t.id==='nextM'){ nextMonth(); return; }
+  const cell=t.closest('.cal-cell');
+  if(cell&&cell.dataset.day){ openModal(Number(cell.dataset.day)); return; }
+  if(t.id==='modalCancel'){ closeModal(); return; }
+  if(t.id==='modalSave'){ saveModal(); return; }
+  if(t.id==='modalClear'){ clearModal(); return; }
+  if(t.matches('.report-tabs button')){ state.rptTab=t.dataset.rpt; render(); return; }
+  if(t.id==='btnPrint'){ window.print(); return; }
+  if(t.id==='btnShare'){ shareReport(); return; }
+  if(t.id==='btnShareM'){ shareMonthly(); return; }
+  if(t.id==='btnPDF'){ generateMonthlyPDF(); return; }
+  if(t.id==='btnExport'){ exportBackup(); return; }
+  if(t.id==='btnImport'){ document.getElementById('fileImport').click(); return; }
+});
+
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.matches('input[data-inv]')){
+    if(!state.inv[t.dataset.inv]) state.inv[t.dataset.inv]={o:0,r:0};
+    state.inv[t.dataset.inv][t.dataset.field] = parseFloat(t.value)||0;
+    invalidateCache();
+    scheduleSave();
+  }
+  if(t.id==='modalInput') state.modalVal=t.value;
+  if(t.id==='fileImport'&&t.files&&t.files[0]){ importBackup(t.files[0]); t.value=""; }
+});
+
+document.addEventListener('change', e=>{
+  if(e.target.matches('input[data-inv]')) render();
+  if(e.target.id==='conSelSajo'){ state.con.selSajo=e.target.value; render(); }
+  if(e.target.id==='conSelY'){ state.con.selY=parseInt(e.target.value); render(); }
+  if(e.target.id==='conSelM'){ state.con.selM=parseInt(e.target.value); render(); }
+});
+
+document.addEventListener('keydown', e=>{
+  if(!state.modal) return;
+  if(e.key==='Enter'){e.preventDefault();saveModal();}
+  if(e.key==='Escape') closeModal();
+});
+
+/* ============================================================
+   BOOT
+============================================================ */
+if(centerCode){ bootApp(); } else { render(); }
+
+setInterval(() => {
+  if(centerCode && isOnline && syncQueue.length > 0 && _hasURL){
+    processSyncQueue();
+  }
+  if(navigator.onLine !== isOnline){
+    isOnline = navigator.onLine;
+    if(isOnline && _hasURL){
+      setStatus("🟢 Network OK — Syncing...", "#1b8f57");
+      processSyncQueue();
+    } else if(!isOnline) {
+      setStatus("🔴 Offline — Local save માત્ર", "#e67e22");
+    }
+  }
+}, 30000);
+
+const CURRENT_VERSION='3.3.0';
+const STORED_VERSION=localStorage.getItem('app_version');
+if(STORED_VERSION!==CURRENT_VERSION){
+  console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
+  localStorage.setItem('app_version',CURRENT_VERSION);
+  if('caches' in window){
+    caches.keys().then(names=>names.forEach(n=>caches.delete(n)));
+  }
+}
+</script>
+  <footer style="text-align: center; margin: 20px 0; clear: both; display: block; position: relative; z-index: 9999;">
+    <a href="privacy.html" target="_blank" style="color: #666; text-decoration: none; font-size: 14px; font-weight: bold;">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
