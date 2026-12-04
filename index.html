@@ -279,9 +279,8 @@ input, textarea, button, a{
 /* ============================================================
    CONFIG
 ============================================================ */
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQcMw-ylPsKqJE9bLYxRrpcbKmPlpcwZLID9PlYBdFzjmiN8vfHWm-MGP6PXXZ_hJLRg/exec";
+const APPS_SCRIPT_URL = "";
 const ADMIN_PASSWORD  = "Dev@1";
-
 /* ============================================================
    CONSTANTS (જૂની ૬ વસ્તુઓ + માત્ર 'મગ' = કુલ ૭ વસ્તુઓ)
 ============================================================ */
@@ -320,14 +319,11 @@ function normalizeInv(invObj){
 /* ============================================================
    STATE
 ============================================================ */
-const SAJO_CREDS = {
-  'આકરૂ': {},
-  'ધંધુકા': {},
-  'વાગડ': {},
-  'હડાળા': {}
-};
-
-const SAJO_LIST = Object.keys(SAJO_CREDS);
+const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
+function getSavedSajos(){
+  const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+  return [...new Set([...DEFAULT_SAJO_LIST, ...custom])];
+}
 function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
 
 function hashString(str){
@@ -349,14 +345,14 @@ function generateCenterCode(sajo, name){
   const h = hashString(sajo + "|" + cleanName);
   return prefix + "-" + toBase36(h, 4);
 }
-const PREFIX_TO_SAJO = {};
-SAJO_LIST.forEach(s => { PREFIX_TO_SAJO[sajoPrefix(s)] = s; });
 function getCenterSajo(c){
   if(!c) return "અન્ય";
-  if(c.sajoName && SAJO_LIST.includes(c.sajoName)) return c.sajoName;
+  const allSajos = getSavedSajos();
+  if(c.sajoName && allSajos.includes(c.sajoName)) return c.sajoName;
   const code = String(c.centerCode || "");
   const prefix = code.split("-")[0];
-  return PREFIX_TO_SAJO[prefix] || "અન્ય";
+  const matched = allSajos.find(s => sajoPrefix(s) === prefix);
+  return matched || c.sajoName || "અન્ય";
 }
 
 let currentSajo = localStorage.getItem('current_sajo') || 'આકરૂ';
@@ -373,6 +369,7 @@ let state = {
   con:{ loading:false, error:"", centers:[],
         selY:new Date().getFullYear(), selM:new Date().getMonth(), selSajo:"all" }
 };
+
 
 /* ============================================================
    OFFLINE-FIRST SYNC QUEUE
@@ -726,9 +723,10 @@ function buildConsolidationHTML(){
     : con.centers.filter(c => getCenterSajo(c) === con.selSajo);
 
   const sajoOpts = "<option value='all'" + (con.selSajo==='all'?" selected":"") + ">🌐 ઓવરઓલ (બધા સેજા)</option>"
-    + SAJO_LIST.map(s =>
+    + getSavedSajos().map(s =>
         "<option value='" + s + "'" + (s===con.selSajo?" selected":"") + ">" + s + "</option>"
       ).join("");
+
 
   const yOpts = [con.selY-1, con.selY, con.selY+1].map(y =>
     "<option value='" + y + "'" + (y===con.selY?" selected":"") + ">" + y + "</option>"
@@ -1060,22 +1058,29 @@ function calcMonthBills(y, m, ben, curMU){
    RENDER — PAGES
 ============================================================ */
 function renderSetupPage(){
-  const sajoOptions = Object.keys(SAJO_CREDS).map(s => `<option value="${s}" ${s === currentSajo ? 'selected' : ''}>${s}</option>`).join('');
+  const sajos = getSavedSajos();
+  const sajoOptions = sajos.map(s => `<option value="${s}" ${s === currentSajo ? 'selected' : ''}>${s}</option>`).join('')
+    + `<option value="__NEW__">➕ નવો સેજો ઉમેરો...</option>`;
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System</h2>
     <p style="font-size:11px;color:#64748b;margin-bottom:12px">સેજો અને કેન્દ્રનું નામ લખો</p>
     
     <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">📍 સેજો</label>
-    <select id="sajoInput" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:11px;margin-bottom:12px">
+    <select id="sajoInput" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;margin-bottom:10px">
       ${sajoOptions}
     </select>
+
+    <div id="newSajoBox" style="display:none;margin-bottom:12px">
+      <input type="text" id="newSajoInput" placeholder="નવા સેજાનું નામ લખો (દા.ત. બરવાળા)" autocomplete="off" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:0">
+    </div>
     
     <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">🏢 કેન્દ્રનું નામ</label>
-    <input type="text" id="centerNameInput" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:11px;box-sizing:border-box;margin-bottom:12px">
+    <input type="text" id="centerNameInput" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:12px">
     
-    <button id="btnStart" style="width:100%;padding:10px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:11px;cursor:pointer">🚀 શરૂ કરો</button>
+    <button id="btnStart" style="width:100%;padding:10px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:12px;cursor:pointer">🚀 શરૂ કરો</button>
   </div>`;
 }
+
 
 function renderInventoryPage(curMU){
   const cards = ITEMS.map(it=>{
@@ -1834,7 +1839,16 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
   if(t.id==='btnStart'){
-    const sajo = document.getElementById("sajoInput").value.trim();
+    let sajo = document.getElementById("sajoInput").value.trim();
+    if(sajo === "__NEW__"){
+      sajo = (document.getElementById("newSajoInput")?.value || "").trim();
+      if(!sajo){ alert("⚠️ નવા સેજાનું નામ લખો"); return; }
+      const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+      if(!custom.includes(sajo) && !DEFAULT_SAJO_LIST.includes(sajo)){
+        custom.push(sajo);
+        localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+      }
+    }
     const name = document.getElementById("centerNameInput").value.trim();
     if(!sajo){ alert("⚠️ સેજો પસંદ કરો"); return; }
     if(!name){ alert("⚠️ કેન્દ્રનું નામ લખો"); return; }
@@ -1922,6 +1936,11 @@ document.addEventListener('input', e=>{
 });
 
 document.addEventListener('change', e=>{
+  if(e.target.id==='sajoInput'){
+    const box = document.getElementById('newSajoBox');
+    if(box) box.style.display = (e.target.value === '__NEW__') ? 'block' : 'none';
+    if(e.target.value === '__NEW__') document.getElementById('newSajoInput')?.focus();
+  }
   if(e.target.matches('input[data-inv]')) render();
   if(e.target.id==='conSelSajo'){ state.con.selSajo=e.target.value; render(); }
   if(e.target.id==='conSelY'){ state.con.selY=parseInt(e.target.value); render(); }
@@ -1933,6 +1952,7 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Enter'){e.preventDefault();saveModal();}
   if(e.key==='Escape') closeModal();
 });
+
 
 /* ============================================================
    BOOT
@@ -1954,7 +1974,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.3.2';
+const CURRENT_VERSION='3.3.3';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
