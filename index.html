@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="My Daily Report" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f2442' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-weight='bold'>🌾</text></svg>" />
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline='middle'%20fill=%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline='middle'%20fill='%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
 <title>Sajo MDR System</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -24,33 +24,82 @@
 body{
   font-family:'Noto Sans Gujarati',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:#f0f4f8;color:#1a2535;line-height:1.4;
-  font-display:swap
+  font-display:swap;
+  padding-bottom:92px;
 }
 .container{max-width:1200px;margin:0 auto;padding:10px}
-.header{background:linear-gradient(135deg,#0f2442,#1a3c5e);color:#fff;padding:8px 8px 6px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.header{background:linear-gradient(135deg,#0f2442,#1a3c5e);color:#fff;padding:10px 12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .header h1{font-size:16px;text-align:center;margin-bottom:2px;font-weight:700}
-.nav{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding-top:4px}
-.nav button{
-  background:rgba(255,255,255,.1);
-  color:#e2e8f0;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:8px;
-  padding:6px 9px;
-  font-size:12px;
-  font-family:inherit;
+
+/* === DIMPLE LIQUID MENU CSS === */
+.dimple-nav{
+  position:fixed;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:95%;
+  max-width:480px;
+  height:66px;
+  background:#141b29;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:35px;
+  display:flex;
+  padding:0 6px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.45);
+  z-index:9998;
+}
+.dimple-nav button{
+  flex:1;
+  background:none;
+  border:none;
+  color:#94a3b8;
   cursor:pointer;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:0 !important;
+  min-width:auto !important;
+  min-height:auto !important;
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.dimple-nav button .d-ico{
+  font-size:19px;
+  line-height:1;
+  transition:transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dimple-nav button .d-lbl{
+  font-size:9.5px;
   font-weight:700;
-  line-height:1.2;
-  margin:0;
-  min-height:auto;
-  transition:all .15s;
+  margin-top:3px;
+  color:#cbd5e1;
+  transition:color 0.3s, transform 0.3s;
+  white-space:nowrap;
 }
-.nav button.active{
-  background:#f39c12;
-  color:#0f2442;
-  border-color:#f39c12;
-  box-shadow:0 2px 6px rgba(243,156,18,.4);
+.dimple-nav button.active .d-ico{
+  transform:translateY(-24px) scale(1.12);
 }
+.dimple-nav button.active .d-lbl{
+  color:var(--active-c, #ffb238);
+  font-weight:800;
+}
+.dimple-drop{
+  position:absolute;
+  top:-20px;
+  left:0;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, var(--c, #ffb238) 55%, var(--c, #ffb238) 100%);
+  box-shadow:0 4px 16px var(--c, #ffb238);
+  transition:transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, box-shadow 0.3s;
+  pointer-events:none;
+  z-index:1;
+}
+
 .card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #d1dce8;overflow:hidden}
 .section-head{background:linear-gradient(135deg,#1a3c5e,#2563a8);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .section-body{padding:12px}
@@ -81,7 +130,7 @@ body{
 .cal-totals{display:flex;justify-content:space-around;background:#eef5fb;padding:8px;flex-wrap:wrap;gap:6px;border-top:1px solid #d1dce8}
 .cal-totals div{font-size:12px;text-align:center}
 .cal-totals b{color:#2563a8;display:block;font-size:14px}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:500;padding:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:10000;padding:14px}
 .modal{background:#fff;border-radius:14px;padding:18px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .modal h3{margin-bottom:8px;color:#1a3c5e;font-size:16px}
 .modal p{font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5}
@@ -166,8 +215,8 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .zoomable-outer{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
 .zoomable-inner{display:block;min-width:100%;zoom:1}
 @media print{
-  .header,.actions,.nav,.report-tabs,.cal-head button,.sync-status{display:none !important}
-  body{background:#fff}
+  .header,.actions,.dimple-nav,.report-tabs,.cal-head button,.sync-status{display:none !important}
+  body{background:#fff;padding-bottom:0}
   .card{box-shadow:none;border:1px solid #000}
   th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tr.sun-row td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -195,8 +244,6 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .con-table tr.con-avg td.con-c1{background:#f0fdf4 !important;color:#166534}
 @media (max-width:600px){
   .header h1{font-size:15px}
-  .nav{gap:4px}
-  .nav button{padding:6px 8px;font-size:11.5px}
   .inv-grid{grid-template-columns:repeat(2,1fr)}
   .cal-cell{min-height:42px;font-size:10px}
   .cal-cell .n{font-size:12px}
@@ -204,7 +251,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset), input[type="button"], input[type="submit"]{
+  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -225,7 +272,6 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 }
 @media (max-height:600px) and (orientation:landscape){
   .header h1{font-size:14px}
-  .nav button{padding:5px 8px;font-size:11px}
   .container{padding:6px}
   .card{margin-bottom:8px}
   .section-head{padding:8px 10px;font-size:12px}
@@ -248,20 +294,23 @@ input, textarea, button, a{
 <body>
 
 <div class="header">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
     <h1 style="font-size:16px;margin:0;flex:1;text-align:center">🌾 My Daily Report</h1>
     <button class="logout-btn" id="btnLogoutHeader" style="display:none">🚪 Logout</button>
   </div>
-  <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0;margin-bottom:4px"></div>
-  <div class="nav" id="nav" style="display:none;">
-    <button data-tab="0" class="active">📦 ઈન્વેન્ટરી</button>
-    <button data-tab="1">📅 કેલેન્ડર</button>
-    <button data-tab="2">📊 ડેશ</button>
-    <button data-tab="3">📋 રિપોર્ટ</button>
-    <button data-tab="5">🧾 બિલ</button>
-    <button data-tab="4">🛡️ Admin</button>
-  </div>
+  <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0;"></div>
 </div>
+
+<!-- === DIMPLE LIQUID MENU === -->
+<nav class="dimple-nav" id="nav" style="display:none;">
+  <div class="dimple-drop" id="dimpleDrop"></div>
+  <button data-tab="0" data-c="#ffb238" class="active"><span class="d-ico">📦</span><span class="d-lbl">ઈન્વેન્ટરી</span></button>
+  <button data-tab="1" data-c="#34d399"><span class="d-ico">📅</span><span class="d-lbl">કેલેન્ડર</span></button>
+  <button data-tab="2" data-c="#38bdf8"><span class="d-ico">📊</span><span class="d-lbl">ડેશ</span></button>
+  <button data-tab="3" data-c="#fb7185"><span class="d-ico">📋</span><span class="d-lbl">રિપોર્ટ</span></button>
+  <button data-tab="5" data-c="#facc15"><span class="d-ico">🧾</span><span class="d-lbl">બિલ</span></button>
+  <button data-tab="4" data-c="#a78bfa"><span class="d-ico">🛡️</span><span class="d-lbl">Admin</span></button>
+</nav>
 
 <div id="syncStatus" class="sync-status" style="display:none;cursor:pointer" onclick="if(centerCode && syncQueue.length > 0) processSyncQueue()">
   ☁️ <span id="syncStatusText">ક્લાઉડ સાથે સિંક થયેલ છે</span> 🔄 
@@ -281,6 +330,24 @@ input, textarea, button, a{
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQcMw-ylPsKqJE9bLYxRrpcbKmPlpcwZLID9PlYBdFzjmiN8vfHWm-MGP6PXXZ_hJLRg/exec";
 const ADMIN_PASSWORD  = "Dev@1";
+
+/* ============================================================
+   DIMPLE MENU ANIMATION HELPER
+============================================================ */
+function updateDimpleMenu(){
+  const nav = document.getElementById('nav');
+  const drop = document.getElementById('dimpleDrop');
+  if(!nav || !drop || nav.style.display === 'none') return;
+  const activeBtn = nav.querySelector('button.active');
+  if(!activeBtn) return;
+  const color = activeBtn.dataset.c || '#ffb238';
+  drop.style.setProperty('--c', color);
+  activeBtn.style.setProperty('--active-c', color);
+  const offset = activeBtn.offsetLeft + (activeBtn.offsetWidth / 2) - (drop.offsetWidth / 2);
+  drop.style.transform = `translateX(${offset}px)`;
+}
+window.addEventListener('resize', updateDimpleMenu);
+
 /* ============================================================
    CONSTANTS (જૂની ૬ વસ્તુઓ + માત્ર 'મગ' = કુલ ૭ વસ્તુઓ)
 ============================================================ */
@@ -317,7 +384,7 @@ function normalizeInv(invObj){
 }
 
 /* ============================================================
-   STATE
+   STATE & CENTER NAME RESOLVER
 ============================================================ */
 const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
 function getSavedSajos(){
@@ -355,8 +422,44 @@ function getCenterSajo(c){
   return matched || c.sajoName || "અન્ય";
 }
 
+function getCenterNameMap(){
+  const map = {};
+  // 1. LocalStorage ના બધા સેજામાંથી નામ મેળવવા
+  getSavedSajos().forEach(s => {
+    try {
+      const list = JSON.parse(localStorage.getItem('sajo_' + s + '_centers') || '[]');
+      list.forEach(c => { if(c && c.code && c.name) map[c.code] = c.name; });
+    } catch(_){}
+  });
+  // 2. Cloud પરથી આવેલા centers ડેટામાંથી નામ મેળવવા
+  if(state && state.con && Array.isArray(state.con.centers)){
+    state.con.centers.forEach(c => {
+      const nm = c.centerName || c.name;
+      if(c && c.centerCode && nm) map[c.centerCode] = nm;
+    });
+  }
+  // 3. Log ની વિગત (દા.ત. "Sajo: આકરૂ | Center: ભલગામડા") માંથી નામ મેળવવા
+  if(state && Array.isArray(state.logData)){
+    state.logData.forEach(l => {
+      if(l && l.centerCode && !map[l.centerCode] && l.details){
+        const m = String(l.details).match(/Center:\s*([^|]+)/);
+        if(m && m[1]) map[l.centerCode] = m[1].trim();
+      }
+    });
+  }
+  return map;
+}
+
+function formatCenterDisplay(code, nameMap){
+  if(!code) return "—";
+  const map = nameMap || getCenterNameMap();
+  const nm = map[code];
+  return nm ? `${nm} <span style="color:#64748b;font-weight:500">(${code})</span>` : code;
+}
+
 let currentSajo = localStorage.getItem('current_sajo') || 'આકરૂ';
 let centerCode = localStorage.getItem("anganwadi_center_code") || "";
+let currentCenterName = localStorage.getItem("anganwadi_center_name") || "";
 let state = {
   inv: normalizeInv(DEFAULT_INV),
   ben: {},
@@ -407,6 +510,8 @@ async function cloudSaveWithRetry(data, retries = 3){
       setStatus(`⏳ Cloud save (${attempt}/${retries})...`, "#2563a8");
       const ctrl = new AbortController();
       const tid = setTimeout(()=>ctrl.abort(), 8000);
+      const map = getCenterNameMap();
+      const cName = currentCenterName || map[centerCode] || "";
       
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
@@ -414,6 +519,7 @@ async function cloudSaveWithRetry(data, retries = 3){
         body: JSON.stringify({
           action: "SAVE",
           centerCode: centerCode,
+          centerName: cName,
           sajoName: currentSajo,
           inv: data.inv,
           ben: data.ben
@@ -613,6 +719,8 @@ async function saveState(){
   try{
     const ctrl = new AbortController();
     const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    const map = getCenterNameMap();
+    const cName = currentCenterName || map[centerCode] || "";
     
     const res  = await fetch(APPS_SCRIPT_URL,{
       method:"POST",
@@ -620,6 +728,7 @@ async function saveState(){
       body:JSON.stringify({
         action: "SAVE",
         centerCode: centerCode,
+        centerName: cName,
         sajoName: currentSajo,
         inv: state.inv, 
         ben: state.ben
@@ -632,7 +741,7 @@ async function saveState(){
     
     if(result.success || result.status === "ok"){
       setStatus(`✅ Cloud saved — ${new Date().toLocaleTimeString('gu-IN')}`);
-      sendLog("SAVE", `ડેટા save — ${centerCode}`);
+      sendLog("SAVE", `ડેટા save — ${cName ? cName + ' (' + centerCode + ')' : centerCode}`);
     } else {
       addToSyncQueue(dataToSave);
       setStatus(`⚠️ Cloud error: ${result.message||result.msg||"?"} | Queued`,"#f59e0b");
@@ -652,11 +761,19 @@ async function loadCloudData(){ await syncCloud(); }
 function showNav(){
   document.getElementById("nav").style.display = "flex";
   document.getElementById("syncStatus").style.display = "block";
+  requestAnimationFrame(updateDimpleMenu);
 }
 function showHeaderInfo(){
   const bar = document.getElementById("centerInfoBar");
   const btn = document.getElementById("btnLogoutHeader");
-  if(bar && centerCode){ bar.style.display="block"; bar.innerHTML=`🏢 કેન્દ્ર: <b style="color:#f39c12">${centerCode}</b>`; }
+  const map = getCenterNameMap();
+  const cName = currentCenterName || map[centerCode] || "";
+  if(bar && centerCode){
+    bar.style.display="block";
+    bar.innerHTML = cName
+      ? `🏢 કેન્દ્ર: <b style="color:#f39c12">${cName}</b> <span style="opacity:.8">(${centerCode})</span>`
+      : `🏢 કેન્દ્ર: <b style="color:#f39c12">${centerCode}</b>`;
+  }
   if(btn) btn.style.display = "block";
 }
 
@@ -684,7 +801,7 @@ async function fetchLogs(){
     });
     const data = await res.json();
     state.logData = data.data || [];
-    setStatus(`✅ ${state.logData.length} centers`);
+    setStatus(`✅ ${state.logData.length} logs`);
   } catch(err) {
     console.error('Log fetch error:', err);
     state.logData = [];
@@ -693,11 +810,9 @@ async function fetchLogs(){
   render();
 }
 
-async function fetchAllCenters(){
-  if(!_hasURL){ state.con.error = "Offline Test Mode માં Cloud URL સેટ નથી."; render(); return; }
-  state.con.loading = true; state.con.error = "";
-  render();
-  setStatus("⏳ બધા centers લોડ...","#2563a8");
+async function fetchAllCenters(silent=false){
+  if(!_hasURL){ if(!silent){ state.con.error = "Offline Test Mode માં Cloud URL સેટ નથી."; render(); } return; }
+  if(!silent){ state.con.loading = true; state.con.error = ""; render(); setStatus("⏳ બધા centers લોડ...","#2563a8"); }
   try{
     const ctrl = new AbortController();
     const tid  = setTimeout(()=>ctrl.abort(), 20000);
@@ -706,17 +821,18 @@ async function fetchAllCenters(){
     const data = await res.json();
     if(data.status==="ok"){
       state.con.centers = data.centers || [];
-      setStatus(`✅ ${state.con.centers.length} centers loaded`);
+      if(!silent) setStatus(`✅ ${state.con.centers.length} centers loaded`);
     } else { throw new Error(data.msg||"unknown"); }
   }catch(e){
-    state.con.error = e.name==="AbortError"?"Timeout (20s)":e.message;
-    setStatus("❌ Consolidation fail","#cc3d3d");
+    if(!silent){ state.con.error = e.name==="AbortError"?"Timeout (20s)":e.message; setStatus("❌ Consolidation fail","#cc3d3d"); }
   }
-  state.con.loading = false; render();
+  if(!silent) state.con.loading = false;
+  render();
 }
 
 function buildConsolidationHTML(){
   const con = state.con;
+  const nameMap = getCenterNameMap();
 
   const filteredCenters = con.selSajo === "all"
     ? con.centers
@@ -810,7 +926,7 @@ function buildConsolidationHTML(){
     return "<tr>"
       + "<td class='con-c1'>"
       + "<span style='background:#ede9fe;color:#5b21b6;border-radius:10px;padding:1px 6px;font-size:10px;margin-right:4px'>" + (i+1) + "</span>"
-      + r.code + sajoBadge + "</td>"
+      + formatCenterDisplay(r.code, nameMap) + sajoBadge + "</td>"
       + "<td style='font-weight:700;color:#2563a8'>" + r.mu.days + "</td>"
       + "<td style='font-weight:700;color:#1b8f57'>" + r.mu.totalN + "</td>"
       + "<td style='color:#64748b'>" + (r.mu.days ? fmt(r.mu.totalN/r.mu.days,1) : "—") + "</td>"
@@ -856,11 +972,12 @@ function buildConsolidationHTML(){
 
 function exportConsolidationCSV(){
   const con = state.con;
+  const nameMap = getCenterNameMap();
   const filteredCenters = con.selSajo === "all"
     ? con.centers
     : con.centers.filter(c => getCenterSajo(c) === con.selSajo);
   if(!filteredCenters.length){ alert("Data નથી"); return; }
-  let csv = "સેજો,કેન્દ્ર,દિ.,કુળ લ.,સ./દિ.";
+  let csv = "સેજો,કેન્દ્રનું નામ,કેન્દ્ર કોડ,દિ.,કુળ લ.,સ./દિ.";
   ITEMS.forEach(it => {
     csv += "," + it.name + " સ.વ.(g)," + it.name + " બ.વ.(g)," + it.name + " કુળ(g)," + it.name + " બ.સિ.(kg)";
   });
@@ -868,7 +985,8 @@ function exportConsolidationCSV(){
   filteredCenters.forEach(c => {
     const mu  = calcMonthUsage(con.selY, con.selM, c.ben || {});
     const inv = normalizeInv(c.inv || {});
-    csv += getCenterSajo(c) + "," + c.centerCode + "," + mu.days + "," + mu.totalN + "," + (mu.days ? fmt(mu.totalN/mu.days,1) : "0");
+    const cName = nameMap[c.centerCode] || "";
+    csv += getCenterSajo(c) + "," + cName + "," + c.centerCode + "," + mu.days + "," + mu.totalN + "," + (mu.days ? fmt(mu.totalN/mu.days,1) : "0");
     ITEMS.forEach(it => {
       const iv      = inv[it.id] || {o:0, r:0};
       const opening = (iv.o||0) + (iv.r||0);
@@ -895,7 +1013,6 @@ function calcUsage(dow, n){
   ITEMS.forEach(it=>{ u[it.id]=0; u[it.id+"M"]=0; u[it.id+"A"]=0; u[it.id+"nM"]=0; u[it.id+"nA"]=0; });
   if(!n || dow === 0) return u;
 
-  // 1. સોમવાર: સ. વેજીટેબલ મુઠીયા+ફળ (ઘઉં 30g + તેલ 5g) | બ. મિક્સ દાળ, ભાત, શાક (ચોખા 50g + મગ 10g + દાળ(તુવેર) 15g + તેલ 7g)
   if(dow === 1){
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.telM    = 5*n;  u.telnM    = n;
@@ -906,7 +1023,6 @@ function calcUsage(dow, n){
     u.telA    = 7*n;  u.telnA    = n;
   }
 
-  // 2. મંગળવાર: સ. બેસનના ચિલ્લા (ચણાદાળ લોટ 30g + તેલ 5g) | બ. વેજીટેબલ દાળ ઢોકળી (ઘઉં 50g + દાળ(તુવેર) 20g + તેલ 5g)
   if(dow === 2){
     u.chanadalM = 30*n; u.chanadalnM = n;
     u.telM      = 5*n;  u.telnM      = n;
@@ -916,7 +1032,6 @@ function calcUsage(dow, n){
     u.telA  = 5*n;  u.telnA  = n;
   }
 
-  // 3. બુધવાર: સ. મીઠા પુડલા/કંસાર + મગ મસાલા (ઘઉં 30g + મગ 10g + તેલ 5g) | બ. વેજીટેબલ ચણા પુલાવ (ચોખા 50g + ચણા 20g + તેલ 7g)
   if(dow === 3){
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.mugM    = 10*n; u.mugnM    = n;
@@ -927,7 +1042,6 @@ function calcUsage(dow, n){
     u.telA    = 7*n;  u.telnA    = n;
   }
 
-  // 4. ગુરુવાર: સ. વેજીટેબલ ઢોકળા/હાંડવો+ફળ (ચોખા 30g + ચણાદાળ લોટ 10g + તેલ 5g) | બ. લચકા મગ અને આલુ-પરાઠા (ઘઉં 50g + મગ 15g + તેલ 7g)
   if(dow === 4){
     u.chokhaM   = 30*n; u.chokhanM   = n;
     u.chanadalM = 10*n; u.chanadalnM = n;
@@ -938,7 +1052,6 @@ function calcUsage(dow, n){
     u.telA  = 7*n;  u.telnA  = n;
   }
 
-  // 5. શુક્રવાર: સ. પરાઠા અને ગ્રેવીવાળા ચણા (ઘઉં 30g + ચણા 10g + તેલ 5g) | બ. વેજીટેબલ ખીચડી (ચોખા 50g + દાળ(તુવેર) 20g + તેલ 7g)
   if(dow === 5){
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.chanaM = 10*n; u.chananM = n;
@@ -949,7 +1062,6 @@ function calcUsage(dow, n){
     u.telA    = 7*n;  u.telnA    = n;
   }
 
-  // 6. શનિવાર: સ. મગ મસાલા અને સુખડી (ઘઉં 30g + મગ 10g + તેલ 5g) | બ. દૂધી-ભાજીના થેપલા અને ગ્રેવીવાળા ચણા (ઘઉં 50g + ચણા 20g + તેલ 8g)
   if(dow === 6){
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.mugM   = 10*n; u.mugnM   = n;
@@ -1002,7 +1114,7 @@ function invalidateCache(){ _muCache = null; _muCacheKey = ""; }
 const fmt = (n,d=0) => (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d);
 
 /* ============================================================
-   BILL CALCULATION HELPER (પરિપત્ર નિયમ નં. 7 મુજબ 2 અલગ બિલ)
+   BILL CALCULATION HELPER
 ============================================================ */
 function calcMonthBills(y, m, ben, curMU){
   let fruitBenCount = 0;
@@ -1011,7 +1123,7 @@ function calcMonthBills(y, m, ben, curMU){
     const k = dkf(y, m, d);
     const n = Number(ben[k] || 0);
     const dow = new Date(y, m, d).getDay();
-    if(dow === 1 || dow === 4) fruitBenCount += n; // સોમવાર અને ગુરુવાર ફળ
+    if(dow === 1 || dow === 4) fruitBenCount += n;
   }
 
   return [
@@ -1098,7 +1210,7 @@ function renderInventoryPage(curMU){
   return `<div class="container tab-content">
     <div class="card">
       <div class="section-head">📦 ઈન્વેન્ટરી — પત્રક-૪ (${MONTHS_FULL[state.calM]} ${state.calY})
-        <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">કોડ: ${centerCode}</span>
+        <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : 'કોડ: ' + centerCode}</span>
       </div>
       <div class="section-body"><div class="inv-grid">${cards}</div></div>
     </div>
@@ -1475,10 +1587,13 @@ function renderAdminPage(){
     </div></div>`;
   }
 
+  const nameMap = getCenterNameMap();
   const logs=state.logData||[];
   const fc=state.logFilter.center.toLowerCase(), fa=state.logFilter.action, fd=state.logFilter.date;
   const filtered=logs.filter(l=>{
-    if(fc&&!String(l.centerCode||"").toLowerCase().includes(fc)) return false;
+    const cCode = String(l.centerCode||"").toLowerCase();
+    const cName = String(nameMap[l.centerCode]||"").toLowerCase();
+    if(fc && !cCode.includes(fc) && !cName.includes(fc)) return false;
     if(fa&&l.action!==fa) return false;
     if(fd&&!String(l.timestamp||"").startsWith(fd)) return false;
     return true;
@@ -1488,7 +1603,7 @@ function renderAdminPage(){
   const actions=[...new Set(logs.map(l=>l.action).filter(Boolean))];
   const tableRows=filtered.length>0?filtered.slice().reverse().map(l=>{
     const ts=l.timestamp?new Date(l.timestamp).toLocaleString('gu-IN',{timeZone:'Asia/Kolkata'}):"—";
-    return `<tr><td>${ts}</td><td><b>${l.centerCode||"—"}</b></td><td><span class="log-badge log-${l.action||"SAVE"}">${l.action||"—"}</span></td><td>${l.details||"—"}</td></tr>`;
+    return `<tr><td>${ts}</td><td><b>${formatCenterDisplay(l.centerCode, nameMap)}</b></td><td><span class="log-badge log-${l.action||"SAVE"}">${l.action||"—"}</span></td><td>${l.details||"—"}</td></tr>`;
   }).join(""):`<tr><td colspan="4" style="padding:20px;color:#94a3b8;text-align:center">— કોઈ log નથી —</td></tr>`;
 
   const isLogs = state.adminTab !== "consolidation";
@@ -1510,16 +1625,16 @@ function renderAdminPage(){
       <button class="admin-tab-btn ${!isLogs?'active':''}" id="adminTabCon">📊 એકત્રીકરણ</button>
     </div>
     ${isLogs ? `
-    ${uniqueCenters.length>0?`<div style="padding:10px 12px;background:#f0fdf4;border-top:1px solid #d1dce8"><b style="font-size:12px;color:#166534">🏢 Registered Centers (${uniqueCenters.length}):</b><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${uniqueCenters.map(c=>`<span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700">${c}</span>`).join("")}</div></div>`:""}
+    ${uniqueCenters.length>0?`<div style="padding:10px 12px;background:#f0fdf4;border-top:1px solid #d1dce8"><b style="font-size:12px;color:#166534">🏢 Registered Centers (${uniqueCenters.length}):</b><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${uniqueCenters.map(c=>`<span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700">${formatCenterDisplay(c, nameMap)}</span>`).join("")}</div></div>`:""}
     <div class="log-filter">
-      <input id="filterCenter" type="text" placeholder="Center" value="${state.logFilter.center}">
+      <input id="filterCenter" type="text" placeholder="કેન્દ્ર નામ / કોડ" value="${state.logFilter.center}">
       <select id="filterAction"><option value="">All</option>${actions.map(a=>`<option value="${a}" ${state.logFilter.action===a?"selected":""}>${a}</option>`).join("")}</select>
       <input id="filterDate" type="date" value="${state.logFilter.date}">
       <button id="btnApplyFilter">Filter</button>
       <button class="btn-refresh" id="btnRefreshLogs">🔄</button>
     </div>
     <div class="log-table-wrap"><table class="log-table">
-      <thead><tr><th>📅 સમય</th><th>🏢 Center</th><th>⚡ Action</th><th>📝 વિગત</th></tr></thead>
+      <thead><tr><th>📅 સમય</th><th>🏢 કેન્દ્ર</th><th>⚡ Action</th><th>📝 વિગત</th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table></div>
     <div style="padding:8px 12px;font-size:11px;color:#64748b;background:#f8fafc;border-top:1px solid #d1dce8">${filtered.length}/${logs.length} entries</div>
@@ -1567,6 +1682,8 @@ function render(){
     document.querySelectorAll('#nav button').forEach(b=>{
       b.classList.toggle('active', Number(b.dataset.tab) === state.tab);
     });
+    updateDimpleMenu();
+
     const curMU = calcMonthUsage(state.calY, state.calM, state.ben);
     let html="";
     if(state.tab===0)      html=renderInventoryPage(curMU);
@@ -1606,7 +1723,8 @@ function nextMonth(){ state.calM++; if(state.calM>11){state.calM=0;state.calY++;
 function shareReport(){
   const today=new Date(), todayK=dkf(today.getFullYear(),today.getMonth(),today.getDate());
   const todayN=Number(state.ben[todayK]||0), todayU=calcUsage(today.getDay(),todayN);
-  let txt=`🌾 My Daily Report (${centerCode})\n📅 ${today.getDate()} ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()} (${DAYS_FULL[today.getDay()]})\n👥 લાભાર્થી: ${todayN}\n\n`;
+  const cLabel = currentCenterName ? `${currentCenterName} (${centerCode})` : centerCode;
+  let txt=`🌾 My Daily Report (${cLabel})\n📅 ${today.getDate()} ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()} (${DAYS_FULL[today.getDay()]})\n👥 લાભાર્થી: ${todayN}\n\n`;
   ITEMS.forEach(it=>{
     const iv=state.inv[it.id]||{o:0,r:0};
     txt+=`${it.emoji} ${it.name}: સ.${morU(it.id,todayU)}g | બ.${aftU(it.id,todayU)}g | કુલ ${todayU[it.id]}g | સિલક ${fmt(iv.o+iv.r-todayU[it.id]/1000,3)}kg\n`;
@@ -1616,7 +1734,8 @@ function shareReport(){
 }
 function shareMonthly(){
   const curMU=calcMonthUsage(state.calY,state.calM,state.ben);
-  let txt=`📊 ${MONTHS_FULL[state.calM]} ${state.calY} (${centerCode})\n👥 કુલ લાભાર્થી: ${curMU.totalN} | ${curMU.days} દિવસ\n\n`;
+  const cLabel = currentCenterName ? `${currentCenterName} (${centerCode})` : centerCode;
+  let txt=`📊 ${MONTHS_FULL[state.calM]} ${state.calY} (${cLabel})\n👥 કુલ લાભાર્થી: ${curMU.totalN} | ${curMU.days} દિવસ\n\n`;
   ITEMS.forEach(it=>{
     const iv=state.inv[it.id]||{o:0,r:0};
     txt+=`${it.emoji} ${it.name}: ${fmt(curMU[it.id])}g | સિલક: ${fmt(iv.o+iv.r-curMU[it.id]/1000,3)}kg\n`;
@@ -1645,6 +1764,7 @@ function generateMonthlyPDF(){
   const snaTotal   = bills.filter(b=>b.group==="SNA").reduce((sum, b) => sum + b.total, 0);
   const stateTotal = bills.filter(b=>b.group==="STATE").reduce((sum, b) => sum + b.total, 0);
   const grandTotal = snaTotal + stateTotal;
+  const cLabel = currentCenterName ? `${currentCenterName} (${centerCode})` : centerCode;
 
   const invRows = ITEMS.map(it => {
     const iv = state.inv[it.id] || {o:0, r:0};
@@ -1681,7 +1801,7 @@ function generateMonthlyPDF(){
       {text: '📋 Center Details', style: 'heading'},
       {
         columns: [
-          {text: 'કેન્દ્ર: ' + centerCode, fontSize: 10},
+          {text: 'કેન્દ્ર: ' + cLabel, fontSize: 10},
           {text: 'તારીખ: ' + today.toLocaleDateString('gu-IN'), fontSize: 10, alignment: 'right'}
         ],
         margin: [0, 0, 0, 12]
@@ -1863,20 +1983,26 @@ document.addEventListener('click', e=>{
     }
     currentSajo = sajo;
     centerCode = center.code;
+    currentCenterName = name;
     localStorage.setItem('current_sajo', sajo);
     localStorage.setItem('anganwadi_center_code', centerCode);
+    localStorage.setItem('anganwadi_center_name', name);
     sendLog('LOGIN', `Sajo: ${sajo} | Center: ${name}`);
     bootApp();
     return;
   }
   if(t.id==='adminPwdBtn'){
     const inp=document.getElementById("adminPwdInput");
-    if(inp&&inp.value===ADMIN_PASSWORD){ state.adminUnlocked=true; fetchLogs(); }
+    if(inp&&inp.value===ADMIN_PASSWORD){
+      state.adminUnlocked=true;
+      fetchLogs();
+      if(!state.con.centers.length && !state.con.loading) fetchAllCenters(true);
+    }
     else { const err=document.getElementById("adminPwdErr"); if(err) err.textContent="❌ ખોટો પાસવર્ડ!"; if(inp){inp.value="";inp.focus();} }
     return;
   }
   if(t.id==='btnAdminLock'){ state.adminUnlocked=false; render(); return; }
-  if(t.id==='btnRefreshLogs'){ fetchLogs(); return; }
+  if(t.id==='btnRefreshLogs'){ fetchLogs(); fetchAllCenters(true); return; }
   if(t.id==='adminTabLogs'){ state.adminTab="logs"; render(); return; }
   if(t.id==='adminTabCon'){
     state.adminTab="consolidation"; render();
@@ -1893,9 +2019,11 @@ document.addEventListener('click', e=>{
   }
   if(t.id==='btnLogoutHeader'||t.id==='btnLogout'){
     if(confirm("Logout કરવું છે?")){
-      sendLog('LOGOUT',`Logout — ${centerCode}`);
+      sendLog('LOGOUT',`Logout — ${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : centerCode}`);
       localStorage.removeItem("anganwadi_center_code");
+      localStorage.removeItem("anganwadi_center_name");
       centerCode="";
+      currentCenterName="";
       state.inv=normalizeInv(DEFAULT_INV);
       state.ben={};
       invalidateCache();
@@ -1906,7 +2034,8 @@ document.addEventListener('click', e=>{
       render();
     } return;
   }
-  if(t.matches('#nav button')){ state.tab=Number(t.dataset.tab); render(); return; }
+  const navBtn = t.closest('#nav button');
+  if(navBtn){ state.tab=Number(navBtn.dataset.tab); render(); return; }
   if(t.id==='prevM'){ prevMonth(); return; }
   if(t.id==='nextM'){ nextMonth(); return; }
   const cell=t.closest('.cal-cell');
@@ -1974,7 +2103,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.3.3';
+const CURRENT_VERSION='3.3.5';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
