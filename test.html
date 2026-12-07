@@ -413,7 +413,13 @@ function getSavedSajos(){
   const cloudSajos = (typeof state !== 'undefined' && state.con && Array.isArray(state.con.centers))
     ? state.con.centers.map(c => c.sajoName).filter(Boolean)
     : [];
-  return [...new Set([...DEFAULT_SAJO_LIST, ...custom, ...cloudSajos])];
+  const logSajos = (typeof state !== 'undefined' && Array.isArray(state.logData))
+    ? state.logData.map(l => {
+        const m = String(l.details || "").match(/Sajo:\s*([^|]+)/);
+        return m && m[1] ? m[1].trim() : "";
+      }).filter(Boolean)
+    : [];
+  return [...new Set([...DEFAULT_SAJO_LIST, ...custom, ...cloudSajos, ...logSajos])];
 }
 function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
 
@@ -757,7 +763,7 @@ async function fetchMessageHistory(silent=false){
 }
 
 /* ============================================================
-   CLOUD SAJO & CENTER AUTO-SYNC (લોગિન પેજ માટે)
+   CLOUD SAJO & CENTER AUTO-SYNC (Centers + Logs બંનેમાંથી)
 ============================================================ */
 const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
 let _sajoSyncedOnce = false;
@@ -769,38 +775,74 @@ async function syncCloudSajos(){
   try{
     const ctrl = new AbortController();
     const tid  = setTimeout(()=>ctrl.abort(), 12000);
-    const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`, {signal: ctrl.signal});
+    const [resCenters, resLogs] = await Promise.all([
+      fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`, {signal: ctrl.signal}),
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({action: "GET_CENTERS"}),
+        signal: ctrl.signal
+      })
+    ]);
     clearTimeout(tid);
-    const data = await res.json();
-    if(data && data.status === "ok" && Array.isArray(data.centers)){
-      state.con.centers = data.centers;
-      const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
-      let listUpdated = false;
 
-      data.centers.forEach(c => {
-        const sName = String(c.sajoName || "").trim();
-        const cName = String(c.centerName || c.name || "").trim();
-        const cCode = String(c.centerCode || "").trim();
+    const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+    let listUpdated = false;
 
-        if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
-          custom.push(sName);
-          listUpdated = true;
-        }
-        if(sName && cName && cCode){
-          const key = 'sajo_' + sName + '_centers';
-          const localList = JSON.parse(localStorage.getItem(key) || '[]');
-          if(!localList.some(x => x.code === cCode)){
-            localList.push({name: cName, code: cCode, createdAt: c.updatedAt || new Date().toISOString()});
-            localStorage.setItem(key, JSON.stringify(localList));
+    // 1. Saved Centers JSON માંથી સેજા અને કેન્દ્રો લેવા
+    try{
+      const dataC = await resCenters.json();
+      if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
+        state.con.centers = dataC.centers;
+        dataC.centers.forEach(c => {
+          const sName = String(c.sajoName || "").trim();
+          const cName = String(c.centerName || c.name || "").trim();
+          const cCode = String(c.centerCode || "").trim();
+          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
+            custom.push(sName); listUpdated = true;
           }
-        }
-      });
-
-      if(listUpdated){
-        localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+          if(sName && cName && cCode){
+            const key = 'sajo_' + sName + '_centers';
+            const localList = JSON.parse(localStorage.getItem(key) || '[]');
+            if(!localList.some(x => x.code === cCode)){
+              localList.push({name: cName, code: cCode, createdAt: c.updatedAt || new Date().toISOString()});
+              localStorage.setItem(key, JSON.stringify(localList));
+            }
+          }
+        });
       }
-      _sajoSyncedOnce = true;
-    }
+    }catch(_){}
+
+    // 2. Admin Logs ("Sajo: ભીંડા | Center: ...") માંથી પણ નવા સેજા લેવા
+    try{
+      const dataL = await resLogs.json();
+      if(dataL && Array.isArray(dataL.data)){
+        state.logData = dataL.data;
+        dataL.data.forEach(l => {
+          const det = String(l.details || "");
+          const mSajo = det.match(/Sajo:\s*([^|]+)/);
+          const mCenter = det.match(/Center:\s*([^|]+)/);
+          const sName = mSajo && mSajo[1] ? mSajo[1].trim() : "";
+          const cName = mCenter && mCenter[1] ? mCenter[1].trim() : "";
+          const cCode = String(l.centerCode || "").trim();
+
+          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
+            custom.push(sName); listUpdated = true;
+          }
+          if(sName && cName && cCode){
+            const key = 'sajo_' + sName + '_centers';
+            const localList = JSON.parse(localStorage.getItem(key) || '[]');
+            if(!localList.some(x => x.code === cCode)){
+              localList.push({name: cName, code: cCode, createdAt: l.timestamp || new Date().toISOString()});
+              localStorage.setItem(key, JSON.stringify(localList));
+            }
+          }
+        });
+      }
+    }catch(_){}
+
+    if(listUpdated) localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+    _sajoSyncedOnce = true;
   }catch(_){}
   state.sajoSyncing = false;
   if(!centerCode) render();
@@ -1000,7 +1042,6 @@ async function fetchAllCenters(silent=false){
     const data = await res.json();
     if(data.status==="ok"){
       state.con.centers = data.centers || [];
-      // ક્લાઉડના નવા સેજા પણ લોકલ યાદીમાં સાચવી લેવા
       const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
       let updated = false;
       state.con.centers.forEach(c => {
@@ -2402,7 +2443,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.1';
+const CURRENT_VERSION='3.4.2';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
