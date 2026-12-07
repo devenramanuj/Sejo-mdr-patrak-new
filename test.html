@@ -405,12 +405,15 @@ function normalizeInv(invObj){
 }
 
 /* ============================================================
-   STATE & CENTER NAME RESOLVER
+   STATE & CENTER NAME / SAJO RESOLVER
 ============================================================ */
 const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
 function getSavedSajos(){
   const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
-  return [...new Set([...DEFAULT_SAJO_LIST, ...custom])];
+  const cloudSajos = (typeof state !== 'undefined' && state.con && Array.isArray(state.con.centers))
+    ? state.con.centers.map(c => c.sajoName).filter(Boolean)
+    : [];
+  return [...new Set([...DEFAULT_SAJO_LIST, ...custom, ...cloudSajos])];
 }
 function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
 
@@ -485,6 +488,7 @@ let state = {
   unreadMsgs: [],
   adminMsgHistory: [],
   msgSending: false,
+  sajoSyncing: false,
   tab:0,
   calY: new Date().getFullYear(),
   calM: new Date().getMonth(),
@@ -753,10 +757,58 @@ async function fetchMessageHistory(silent=false){
 }
 
 /* ============================================================
-   CLOUD — load & save
+   CLOUD SAJO & CENTER AUTO-SYNC (લોગિન પેજ માટે)
 ============================================================ */
 const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
+let _sajoSyncedOnce = false;
 
+async function syncCloudSajos(){
+  if(!_hasURL || !isOnline || state.sajoSyncing) return;
+  state.sajoSyncing = true;
+  if(!centerCode) render();
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`, {signal: ctrl.signal});
+    clearTimeout(tid);
+    const data = await res.json();
+    if(data && data.status === "ok" && Array.isArray(data.centers)){
+      state.con.centers = data.centers;
+      const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+      let listUpdated = false;
+
+      data.centers.forEach(c => {
+        const sName = String(c.sajoName || "").trim();
+        const cName = String(c.centerName || c.name || "").trim();
+        const cCode = String(c.centerCode || "").trim();
+
+        if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
+          custom.push(sName);
+          listUpdated = true;
+        }
+        if(sName && cName && cCode){
+          const key = 'sajo_' + sName + '_centers';
+          const localList = JSON.parse(localStorage.getItem(key) || '[]');
+          if(!localList.some(x => x.code === cCode)){
+            localList.push({name: cName, code: cCode, createdAt: c.updatedAt || new Date().toISOString()});
+            localStorage.setItem(key, JSON.stringify(localList));
+          }
+        }
+      });
+
+      if(listUpdated){
+        localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+      }
+      _sajoSyncedOnce = true;
+    }
+  }catch(_){}
+  state.sajoSyncing = false;
+  if(!centerCode) render();
+}
+
+/* ============================================================
+   CLOUD — load & save
+============================================================ */
 function bootApp(){
   if(!centerCode){ render(); return; }
   loadLocalFallback();
@@ -948,6 +1000,16 @@ async function fetchAllCenters(silent=false){
     const data = await res.json();
     if(data.status==="ok"){
       state.con.centers = data.centers || [];
+      // ક્લાઉડના નવા સેજા પણ લોકલ યાદીમાં સાચવી લેવા
+      const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+      let updated = false;
+      state.con.centers.forEach(c => {
+        const s = String(c.sajoName || "").trim();
+        if(s && !DEFAULT_SAJO_LIST.includes(s) && !custom.includes(s)){
+          custom.push(s); updated = true;
+        }
+      });
+      if(updated) localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
       if(!silent) setStatus(`✅ ${state.con.centers.length} centers loaded`);
     } else { throw new Error(data.msg||"unknown"); }
   }catch(e){
@@ -1365,24 +1427,35 @@ function calcMonthBills(y, m, ben, curMU){
    RENDER — PAGES
 ============================================================ */
 function renderSetupPage(){
+  if(!_sajoSyncedOnce && _hasURL && isOnline && !state.sajoSyncing){
+    setTimeout(syncCloudSajos, 50);
+  }
   const sajos = getSavedSajos();
-  const sajoOptions = sajos.map(s => `<option value="${s}" ${s === currentSajo ? 'selected' : ''}>${s}</option>`).join('')
-    + `<option value="__NEW__">➕ નવો સેજો ઉમેરો...</option>`;
+  const selEl = document.getElementById("sajoInput");
+  const selectedVal = selEl ? selEl.value : currentSajo;
+  const typedCenter = document.getElementById("centerNameInput")?.value || "";
+  const typedNewSajo = document.getElementById("newSajoInput")?.value || "";
+
+  const sajoOptions = sajos.map(s => `<option value="${s}" ${s === selectedVal ? 'selected' : ''}>${s}</option>`).join('')
+    + `<option value="__NEW__" ${selectedVal === '__NEW__' ? 'selected' : ''}>➕ નવો સેજો ઉમેરો...</option>`;
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System</h2>
-    <p style="font-size:11px;color:#64748b;margin-bottom:12px">સેજો અને કેન્દ્રનું નામ લખો</p>
+    <p style="font-size:11px;color:#64748b;margin-bottom:12px">
+      સેજો અને કેન્દ્રનું નામ લખો
+      ${state.sajoSyncing ? '<br><span style="color:#2563a8;font-weight:700">🔄 ક્લાઉડ પરથી સેજા લોડ થઈ રહ્યા છે...</span>' : ''}
+    </p>
     
     <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">📍 સેજો</label>
     <select id="sajoInput" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;margin-bottom:10px">
       ${sajoOptions}
     </select>
 
-    <div id="newSajoBox" style="display:none;margin-bottom:12px">
-      <input type="text" id="newSajoInput" placeholder="નવા સેજાનું નામ લખો (દા.ત. બરવાળા)" autocomplete="off" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:0">
+    <div id="newSajoBox" style="display:${selectedVal === '__NEW__' ? 'block' : 'none'};margin-bottom:12px">
+      <input type="text" id="newSajoInput" value="${typedNewSajo}" placeholder="નવા સેજાનું નામ લખો (દા.ત. બરવાળા)" autocomplete="off" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:0">
     </div>
     
     <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">🏢 કેન્દ્રનું નામ</label>
-    <input type="text" id="centerNameInput" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:12px">
+    <input type="text" id="centerNameInput" value="${typedCenter}" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:12px">
     
     <button id="btnStart" style="width:100%;padding:10px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:12px;cursor:pointer">🚀 શરૂ કરો</button>
   </div>`;
@@ -2159,14 +2232,12 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
-  // કેન્દ્ર દ્વારા Admin મેસેજ સ્વીકારવો (Acknowledge)
   const ackBtn = t.closest('[data-ack-msg]');
   if(ackBtn){
     acknowledgeMessage(ackBtn.dataset.ackMsg);
     return;
   }
 
-  // Admin મેસેજ ટેમ્પ્લેટ ચિપ પર ક્લિક
   const tplChip = t.closest('[data-msg-tpl]');
   if(tplChip){
     const box = document.getElementById("msgBodyInput");
@@ -2258,6 +2329,7 @@ document.addEventListener('click', e=>{
       if(bar){bar.style.display="none";bar.innerHTML="";}
       if(btn) btn.style.display="none";
       document.getElementById("nav").style.display="none";
+      _sajoSyncedOnce = false;
       render();
     } return;
   }
@@ -2330,7 +2402,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.0';
+const CURRENT_VERSION='3.4.1';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
