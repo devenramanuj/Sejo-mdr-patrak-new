@@ -343,14 +343,14 @@ input, textarea, button, a{
   <div class="skeleton" style="height:200px;margin-top:0"></div>
 </div>
 
-<div class="footer">My Daily Report © 2026 | Cloud: Google Drive | Devendra Ramanuj 9276505035</div>
+<div class="footer">My Daily Report © 2026 | Cloud: | sejomdr@gmail.com</div>
 
 <script>
 /* ============================================================
    CONFIG (નવું V2 Web App URL)
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
-const ADMIN_PASSWORD  = "Dev@1";
+
 
 /* ============================================================
    DIMPLE MENU ANIMATION HELPER
@@ -2322,17 +2322,44 @@ document.addEventListener('click', e=>{
     bootApp();
     return;
   }
-  if(t.id==='adminPwdBtn'){
-    const inp=document.getElementById("adminPwdInput");
-    if(inp&&inp.value===ADMIN_PASSWORD){
-      state.adminUnlocked=true;
-      fetchLogs();
-      if(!state.con.centers.length && !state.con.loading) fetchAllCenters(true);
-      fetchMessageHistory(true);
-    }
-    else { const err=document.getElementById("adminPwdErr"); if(err) err.textContent="❌ ખોટો પાસવર્ડ!"; if(inp){inp.value="";inp.focus();} }
+    if(t.id==='adminPwdBtn'){
+    const inp = document.getElementById("adminPwdInput");
+    const err = document.getElementById("adminPwdErr");
+    const btn = document.getElementById("adminPwdBtn");
+    const pass = inp ? inp.value.trim() : "";
+    if(!pass){ if(err) err.textContent="⚠️ પાસવર્ડ લખો!"; return; }
+    if(!_hasURL){ if(err) err.textContent="❌ Offline mode માં Admin ખુલી શકે નહીં"; return; }
+
+    btn.disabled = true;
+    btn.textContent = "⏳ તપાસ થાય છે...";
+    if(err) err.textContent = "";
+
+    fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({ action: "CHECK_ADMIN", pass: pass })
+    })
+    .then(r => r.json())
+    .then(res => {
+      if(res && res.valid){
+        state.adminUnlocked = true;
+        fetchLogs();
+        if(!state.con.centers.length && !state.con.loading) fetchAllCenters(true);
+        fetchMessageHistory(true);
+      } else {
+        if(err) err.textContent = "❌ ખોટો પાસવર્ડ!";
+        if(inp){ inp.value = ""; inp.focus(); }
+      }
+    })
+    .catch(() => {
+      if(err) err.textContent = "⚠️ નેટવર્ક એરર, ફરી પ્રયાસ કરો!";
+    })
+    .finally(() => {
+      if(btn){ btn.disabled = false; btn.textContent = "🔓 Unlock"; }
+    });
     return;
   }
+
   if(t.id==='btnAdminLock'){ state.adminUnlocked=false; render(); return; }
   if(t.id==='btnRefreshLogs'){ fetchLogs(); fetchAllCenters(true); return; }
   if(t.id==='adminTabLogs'){ state.adminTab="logs"; render(); return; }
@@ -2443,7 +2470,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.2';
+const CURRENT_VERSION='3.4.5';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
