@@ -190,10 +190,14 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9;transition:all .3s;cursor:pointer}
 .sync-status.syncing{color:#2563a8;background:#dbeafe}
 .sync-status.error{color:#cc3d3d;background:#fee2e2}
-.setup-box{max-width:400px;margin:40px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
+.setup-box{max-width:400px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
 .setup-box h2{color:#1a3c5e;margin-bottom:10px;font-size:18px}
 .setup-box input{width:100%;padding:10px;font-size:16px;text-align:center;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:15px;font-family:inherit;font-weight:700}
 .setup-box button{background:#2563a8;color:#fff;border:none;padding:10px 20px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
+.sajo-center-chip{display:inline-block;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;border-radius:14px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;margin:3px}
+.sajo-center-chip:hover{background:#bae6fd}
+.btn-carry-bal{background:#0d9488;color:#fff;border:none;padding:6px 12px !important;border-radius:8px;font-family:inherit;font-size:11.5px !important;font-weight:700;cursor:pointer;min-height:auto !important}
+.btn-carry-bal:hover{background:#0f766e}
 .rule-chip{display:inline-block;background:#eef5fb;border:1px solid #bfd7f5;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:#1a3c5e;margin:2px}
 .admin-gate{display:flex;align-items:center;justify-content:center;padding:40px 16px}
 .admin-gate-box{text-align:center;max-width:280px;width:100%}
@@ -271,7 +275,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log), input[type="button"], input[type="submit"]{
+  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log):not(.sajo-center-chip):not(.btn-carry-bal), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -354,7 +358,7 @@ input, textarea, button, a{
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
 
 /* ============================================================
-   HIDDEN / DELETED LOGS HELPER (Code.gs ખોલ્યા વગર લોગ ડિલીટ)
+   HIDDEN / DELETED LOGS HELPER
 ============================================================ */
 function getHiddenLogIds(){
   try { return new Set(JSON.parse(localStorage.getItem('mdr_hidden_logs') || '[]')); }
@@ -422,7 +426,7 @@ function normalizeInv(invObj){
 }
 
 /* ============================================================
-   STATE & CENTER NAME / SAJO RESOLVER
+   STATE & SMART CENTER NAME NORMALIZER
 ============================================================ */
 const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
 function getSavedSajos(){
@@ -440,6 +444,27 @@ function getSavedSajos(){
 }
 function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
 
+// કેપિટલ, સ્મોલ, સ્પેસ અને અંગ્રેજી-ગુજરાતી નામ/અંકોને એકસમાન સરખાવવા માટે
+function normalizeCenterKey(name){
+  let s = String(name || "").trim().toLowerCase();
+  s = s.replace(/[\s\-_\.]+/g, "");
+  const gujMap = {
+    'અ':'a','આ':'a','ા':'a','ઇ':'i','ઈ':'i','િ':'i','ી':'i','ઉ':'u','ઊ':'u','ુ':'u','ૂ':'u',
+    'એ':'e','ઐ':'ai','ે':'e','ૈ':'ai','ઓ':'o','ઔ':'au','ો':'o','ૌ':'au','ં':'m','ઃ':'h','્':'',
+    'ક':'k','ખ':'kh','ગ':'g','ઘ':'gh','ચ':'ch','છ':'chh','જ':'j','ઝ':'jh',
+    'ટ':'t','ઠ':'th','ડ':'d','ઢ':'dh','ણ':'n','ત':'t','થ':'th','દ':'d','ધ':'dh','ન':'n',
+    'પ':'p','ફ':'f','બ':'b','ભ':'bh','મ':'m','ય':'y','ર':'r','લ':'l','વ':'v','ળ':'l',
+    'શ':'sh','ષ':'sh','સ':'s','હ':'h','ક્ષ':'ksh','જ્ઞ':'gn',
+    '૦':'0','૧':'1','૨':'2','૩':'3','૪':'4','૫':'5','૬':'6','૭':'7','૮':'8','૯':'9'
+  };
+  let out = "";
+  for(const ch of s){
+    out += (gujMap[ch] !== undefined) ? gujMap[ch] : ch;
+  }
+  out = out.replace(/([a-z])\1+/g, "$1").replace(/a+/g, "a");
+  return out;
+}
+
 function hashString(str){
   let hash = 0;
   for(let i=0;i<str.length;i++){
@@ -453,6 +478,7 @@ function toBase36(num, len){
   while(s.length < len) s = "0" + s;
   return s.slice(-len);
 }
+// મૂળ ફોર્મ્યુલા જાળવી રાખ્યો છે જેથી જૂના બધા ૩૩ કેન્દ્રોના જૂના કોડ જ બને
 function generateCenterCode(sajo, name){
   const prefix = sajoPrefix(sajo);
   const cleanName = String(name||"").trim().replace(/\s+/g," ");
@@ -467,6 +493,24 @@ function getCenterSajo(c){
   const prefix = code.split("-")[0];
   const matched = allSajos.find(s => sajoPrefix(s) === prefix);
   return matched || c.sajoName || "અન્ય";
+}
+
+function getCentersForSajo(sajo){
+  if(!sajo || sajo === "__NEW__") return [];
+  const byCode = new Map();
+  try {
+    const localList = JSON.parse(localStorage.getItem('sajo_' + sajo + '_centers') || '[]');
+    localList.forEach(c => { if(c && c.code && c.name) byCode.set(c.code, c.name); });
+  } catch(_){}
+  if(state && state.con && Array.isArray(state.con.centers)){
+    state.con.centers.forEach(c => {
+      if(getCenterSajo(c) === sajo && c.centerCode){
+        const nm = c.centerName || c.name;
+        if(nm) byCode.set(c.centerCode, nm);
+      }
+    });
+  }
+  return Array.from(byCode.entries()).map(([code, name]) => ({code, name})).sort((a,b) => a.name.localeCompare(b.name, 'gu'));
 }
 
 function getCenterNameMap(){
@@ -865,21 +909,21 @@ async function syncCloudSajos(){
 /* ============================================================
    CLOUD — load & save
 ============================================================ */
-function bootApp(){
+function bootApp(isNewLogin=false){
   if(!centerCode){ render(); return; }
   loadLocalFallback();
   loadSyncQueue();
   showNav();
   showHeaderInfo();
   render();
-  setTimeout(()=>{
+  setTimeout(async ()=>{
     if(!_hasURL){
       setStatus("🧪 Test / Offline Mode — Local save માત્ર", "#e67e22");
       return;
     }
     if(isOnline) {
       processSyncQueue(); 
-      syncCloud();        
+      await syncCloud(isNewLogin);        
     } else {
       setStatus("🔴 Offline — Local save માત્ર", "#e67e22");
     }
@@ -896,7 +940,7 @@ function loadLocalFallback(){
   }catch(_){}
 }
 
-async function syncCloud(){
+async function syncCloud(isNewLogin=false){
   if(!_hasURL){ setStatus("🧪 Test / Offline Mode — Local save માત્ર","#e67e22"); return; }
   if(!isOnline) { setStatus("🔴 Offline — Local માત્ર", "#e67e22"); return; }
   
@@ -924,6 +968,8 @@ async function syncCloud(){
     } else if(data.status === "new_user"){
       setStatus(`🆕 નવું કેન્દ્ર: ${centerCode}`);
       sendLog("NEW", `નવી આંગણ: ${centerCode}`);
+      // નવું કેન્દ્ર બનતા જ Drive માં ફાઇલ બની જાય તે માટે ઓટો-સેવ
+      if(isNewLogin) saveState();
     } else {
       throw new Error(data.msg || "unknown");
     }
@@ -986,6 +1032,32 @@ async function saveState(){
     addToSyncQueue(dataToSave);
     setStatus(`⚠️ Cloud fail: ${msg} | Queued (${syncQueue.length})`,"#f59e0b");
   }
+}
+
+/* ============================================================
+   CARRY FORWARD CLOSING BALANCE (ગયા મહિનાની બંધ સિલક લાવવી)
+============================================================ */
+function carryLastMonthBalance(){
+  let prevM = state.calM - 1;
+  let prevY = state.calY;
+  if(prevM < 0){ prevM = 11; prevY--; }
+  const prevMonthName = MONTHS_FULL[prevM];
+  const curMonthName  = MONTHS_FULL[state.calM];
+
+  if(!confirm(`🔄 ${prevMonthName} ${prevY} ની બંધ સિલકને ${curMonthName} ${state.calY} ની ઊઘડતી સિલક બનાવવી છે?\n\n(આવક 0 થઈ જશે)`)) return;
+
+  const prevMU = calcMonthUsage(prevY, prevM, state.ben);
+  ITEMS.forEach(it => {
+    const iv = state.inv[it.id] || {o:0, r:0};
+    const opening = (Number(iv.o)||0) + (Number(iv.r)||0);
+    const used = (prevMU[it.id] || 0) / 1000;
+    const closing = Math.max(0, Number((opening - used).toFixed(3)));
+    state.inv[it.id] = { o: closing, r: 0 };
+  });
+  invalidateCache();
+  saveState();
+  render();
+  alert(`✅ ${prevMonthName} ની બંધ સિલક ઊઘડતી સિલકમાં સેટ થઈ ગઈ!`);
 }
 
 /* ============================================================
@@ -1465,7 +1537,7 @@ function calcMonthBills(y, m, ben, curMU){
 }
 
 /* ============================================================
-   RENDER — PAGES (ખાલી Default સેજો + કન્ફર્મેશન)
+   RENDER — PAGES
 ============================================================ */
 function renderSetupPage(){
   if(!_sajoSyncedOnce && _hasURL && isOnline && !state.sajoSyncing){
@@ -1480,10 +1552,19 @@ function renderSetupPage(){
   const sajoOptions = `<option value="" ${selectedVal === '' ? 'selected' : ''}>-- પહેલા તમારો સેજો પસંદ કરો --</option>`
     + sajos.map(s => `<option value="${s}" ${s === selectedVal ? 'selected' : ''}>${s}</option>`).join('')
     + `<option value="__NEW__" ${selectedVal === '__NEW__' ? 'selected' : ''}>➕ નવો સેજો ઉમેરો...</option>`;
+
+  const existingCenters = getCentersForSajo(selectedVal);
+  const existingChipsHTML = (selectedVal && selectedVal !== "__NEW__" && existingCenters.length > 0)
+    ? `<div style="text-align:left;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 10px;margin-bottom:12px">
+        <div style="font-size:11px;font-weight:700;color:#0369a1;margin-bottom:4px">🏢 આ સેજાના નોંધાયેલા કેન્દ્રો (ટેપ કરીને પસંદ કરો):</div>
+        <div>${existingCenters.map(c => `<span class="sajo-center-chip" data-pick-center="${c.name}" data-pick-code="${c.code}">${c.name}</span>`).join("")}</div>
+      </div>`
+    : "";
+
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System</h2>
     <p style="font-size:11.5px;color:#b91c1c;background:#fef2f2;padding:6px 8px;border-radius:6px;border:1px solid #fecaca;margin-bottom:12px;font-weight:700">
-      ⚠️ ખાસ સૂચના: પહેલા ઉપરથી તમારો સાચો <b>સેજો</b> પસંદ કરો અને પછી નીચે <b>કેન્દ્રનું નામ</b> લખો.
+      ⚠️ ખાસ સૂચના: પહેલા તમારો સાચો <b>સેજો</b> પસંદ કરો અને નીચે યાદીમાંથી તમારું <b>કેન્દ્ર</b> પસંદ કરો (અથવા નવું નામ ગુજરાતીમાં લખો).
       ${state.sajoSyncing ? '<br><span style="color:#2563a8">🔄 ક્લાઉડ પરથી સેજા લોડ થઈ રહ્યા છે...</span>' : ''}
     </p>
     
@@ -1495,8 +1576,10 @@ function renderSetupPage(){
     <div id="newSajoBox" style="display:${selectedVal === '__NEW__' ? 'block' : 'none'};margin-bottom:12px">
       <input type="text" id="newSajoInput" value="${typedNewSajo}" placeholder="નવા સેજાનું નામ લખો (દા.ત. બરવાળા)" autocomplete="off" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:0">
     </div>
+
+    ${existingChipsHTML}
     
-    <label style="font-size:11px;font-weight:700;color:#1a3c5e;margin-bottom:4px;display:block;text-align:left">🏢 ૨. તમારા કેન્દ્રનું નામ લખો:</label>
+    <label style="font-size:11px;font-weight:700;color:#1a3c5e;margin-bottom:4px;display:block;text-align:left">🏢 ૨. તમારા કેન્દ્રનું નામ (ગુજરાતીમાં લખો):</label>
     <input type="text" id="centerNameInput" value="${typedCenter}" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13px;box-sizing:border-box;margin-bottom:14px">
     
     <button id="btnStart" style="width:100%;padding:11px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer">🚀 શરૂ કરો</button>
@@ -1519,7 +1602,10 @@ function renderInventoryPage(curMU){
   return `<div class="container tab-content">
     <div class="card">
       <div class="section-head">📦 ઈન્વેન્ટરી — પત્રક-૪ (${MONTHS_FULL[state.calM]} ${state.calY})
-        <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : 'કોડ: ' + centerCode}</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="btn-carry-bal" id="btnCarryBal">🔄 ગયા મહિનાની બંધ સિલક લાવો</button>
+          <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : 'કોડ: ' + centerCode}</span>
+        </div>
       </div>
       <div class="section-body"><div class="inv-grid">${cards}</div></div>
     </div>
@@ -2284,6 +2370,18 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
+  if(t.id === 'btnCarryBal'){ carryLastMonthBalance(); return; }
+
+  const pickChip = t.closest('[data-pick-center]');
+  if(pickChip){
+    const inp = document.getElementById("centerNameInput");
+    if(inp){
+      inp.value = pickChip.dataset.pickCenter;
+      inp.dataset.pickedCode = pickChip.dataset.pickCode || "";
+    }
+    return;
+  }
+
   const delBtn = t.closest('.btn-del-log');
   if(delBtn){
     const ts = delBtn.dataset.ts;
@@ -2326,10 +2424,22 @@ document.addEventListener('click', e=>{
       sajo = (document.getElementById("newSajoInput")?.value || "").trim();
       if(!sajo){ alert("⚠️ નવા સેજાનું નામ લખો"); return; }
     }
-    const name = document.getElementById("centerNameInput").value.trim();
-    if(!name){ alert("⚠️ તમારા કેન્દ્રનું નામ લખો!"); return; }
+    const inpEl = document.getElementById("centerNameInput");
+    const rawName = inpEl.value.trim().replace(/\s+/g, " ");
+    if(!rawName){ alert("⚠️ તમારા કેન્દ્રનું નામ લખો!"); return; }
 
-    if(!confirm(`📌 ખાસ કન્ફર્મ કરો:\n\n📍 સેજો: ${sajo}\n🏢 કેન્દ્ર: ${name}\n\nશું સેજો અને કેન્દ્ર બંને સાચા છે?`)){
+    // જૂના કેન્દ્રોમાંથી નામ સરખાવીને જૂનો કોડ જ પકડવો
+    const normInput = normalizeCenterKey(rawName);
+    const existingList = getCentersForSajo(sajo);
+    const matchedCenter = existingList.find(c =>
+      (inpEl.dataset.pickedCode && c.code === inpEl.dataset.pickedCode) ||
+      normalizeCenterKey(c.name) === normInput
+    );
+
+    const finalName = matchedCenter ? matchedCenter.name : rawName;
+    const finalCode = matchedCenter ? matchedCenter.code : generateCenterCode(sajo, rawName);
+
+    if(!confirm(`📌 ખાસ કન્ફર્મ કરો:\n\n📍 સેજો: ${sajo}\n🏢 કેન્દ્ર: ${finalName}\n\nશું સેજો અને કેન્દ્ર બંને સાચા છે?`)){
       return;
     }
 
@@ -2341,21 +2451,19 @@ document.addEventListener('click', e=>{
 
     const key = 'sajo_' + sajo + '_centers';
     const centers = JSON.parse(localStorage.getItem(key) || '[]');
-    let center = centers.find(c => c.name === name);
-    if(!center){
-      const code = generateCenterCode(sajo, name);
-      center = {name, code, createdAt: new Date().toISOString()};
-      centers.push(center);
+    if(!centers.some(c => c.code === finalCode)){
+      centers.push({name: finalName, code: finalCode, createdAt: new Date().toISOString()});
       localStorage.setItem(key, JSON.stringify(centers));
     }
+
     currentSajo = sajo;
-    centerCode = center.code;
-    currentCenterName = name;
+    centerCode = finalCode;
+    currentCenterName = finalName;
     localStorage.setItem('current_sajo', sajo);
     localStorage.setItem('anganwadi_center_code', centerCode);
-    localStorage.setItem('anganwadi_center_name', name);
-    sendLog('LOGIN', `Sajo: ${sajo} | Center: ${name}`);
-    bootApp();
+    localStorage.setItem('anganwadi_center_name', finalName);
+    sendLog('LOGIN', `Sajo: ${sajo} | Center: ${finalName}`);
+    bootApp(true);
     return;
   }
 
@@ -2458,6 +2566,7 @@ document.addEventListener('click', e=>{
 
 document.addEventListener('input', e=>{
   const t=e.target;
+  if(t.id==='centerNameInput'){ delete t.dataset.pickedCode; }
   if(t.matches('input[data-inv]')){
     if(!state.inv[t.dataset.inv]) state.inv[t.dataset.inv]={o:0,r:0};
     state.inv[t.dataset.inv][t.dataset.field] = parseFloat(t.value)||0;
@@ -2470,9 +2579,10 @@ document.addEventListener('input', e=>{
 
 document.addEventListener('change', e=>{
   if(e.target.id==='sajoInput'){
-    const box = document.getElementById('newSajoBox');
-    if(box) box.style.display = (e.target.value === '__NEW__') ? 'block' : 'none';
-    if(e.target.value === '__NEW__') document.getElementById('newSajoInput')?.focus();
+    render();
+    if(e.target.value === '__NEW__'){
+      requestAnimationFrame(() => document.getElementById('newSajoInput')?.focus());
+    }
   }
   if(e.target.matches('input[data-inv]')) render();
   if(e.target.id==='conSelSajo'){ state.con.selSajo=e.target.value; render(); }
@@ -2490,7 +2600,7 @@ document.addEventListener('keydown', e=>{
 /* ============================================================
    BOOT
 ============================================================ */
-if(centerCode){ bootApp(); } else { render(); }
+if(centerCode){ bootApp(); } else { syncCloudSajos(); render(); }
 
 setInterval(() => {
   if(centerCode && isOnline && syncQueue.length > 0 && _hasURL){
@@ -2507,7 +2617,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.6';
+const CURRENT_VERSION='3.4.8';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
