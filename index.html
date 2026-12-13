@@ -190,8 +190,8 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9;transition:all .3s;cursor:pointer}
 .sync-status.syncing{color:#2563a8;background:#dbeafe}
 .sync-status.error{color:#cc3d3d;background:#fee2e2}
-.setup-box{max-width:400px;margin:50px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
-.setup-box h2{color:#1a3c5e;margin-bottom:15px;font-size:18px}
+.setup-box{max-width:400px;margin:40px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
+.setup-box h2{color:#1a3c5e;margin-bottom:10px;font-size:18px}
 .setup-box input{width:100%;padding:10px;font-size:16px;text-align:center;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:15px;font-family:inherit;font-weight:700}
 .setup-box button{background:#2563a8;color:#fff;border:none;padding:10px 20px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
 .rule-chip{display:inline-block;background:#eef5fb;border:1px solid #bfd7f5;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:#1a3c5e;margin:2px}
@@ -260,6 +260,8 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .con-table tr.con-total td.con-c1{background:#fef3c7 !important;color:#92400e}
 .con-table tr.con-avg td{background:#f0fdf4 !important;font-weight:700;color:#166534}
 .con-table tr.con-avg td.con-c1{background:#f0fdf4 !important;color:#166534}
+.btn-del-log{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;padding:3px 7px !important;font-size:11px !important;font-weight:700;cursor:pointer;min-height:auto !important;min-width:auto !important}
+.btn-del-log:hover{background:#fecaca}
 @media (max-width:600px){
   .header h1{font-size:15px}
   .inv-grid{grid-template-columns:repeat(2,1fr)}
@@ -269,7 +271,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip), input[type="button"], input[type="submit"]{
+  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -335,7 +337,7 @@ input, textarea, button, a{
   <span id="queueCount" style="display:none;margin-left:6px;background:rgba(0,0,0,.2);padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700">📤 <span id="queueNum">0</span> pending</span>
 </div>
 
-<!-- === ADMIN MESSAGE BANNER (કેન્દ્રના મોબાઇલ પર દેખાશે) === -->
+<!-- === ADMIN MESSAGE BANNER === -->
 <div id="adminMsgArea"></div>
 
 <div id="app">
@@ -343,14 +345,29 @@ input, textarea, button, a{
   <div class="skeleton" style="height:200px;margin-top:0"></div>
 </div>
 
-<div class="footer">My Daily Report © 2026 | Cloud: | sejomdr@gmail.com</div>
+<div class="footer">My Daily Report © 2026 | Cloud: | <a href="mailto:sejomdr@gmail.com" style="color:inherit;text-decoration:none;font-weight:700">sejomdr@gmail.com</a></div>
 
 <script>
 /* ============================================================
-   CONFIG (નવું V2 Web App URL)
+   CONFIG (સુરક્ષિત — પાસવર્ડ સર્વર પર ચેક થાય છે)
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
 
+/* ============================================================
+   HIDDEN / DELETED LOGS HELPER (Code.gs ખોલ્યા વગર લોગ ડિલીટ)
+============================================================ */
+function getHiddenLogIds(){
+  try { return new Set(JSON.parse(localStorage.getItem('mdr_hidden_logs') || '[]')); }
+  catch(_) { return new Set(); }
+}
+function hideLogEntry(ts, code){
+  const set = getHiddenLogIds();
+  set.add(String(ts) + "|" + String(code));
+  localStorage.setItem('mdr_hidden_logs', JSON.stringify(Array.from(set)));
+}
+function restoreHiddenLogs(){
+  localStorage.removeItem('mdr_hidden_logs');
+}
 
 /* ============================================================
    DIMPLE MENU ANIMATION HELPER
@@ -370,7 +387,7 @@ function updateDimpleMenu(){
 window.addEventListener('resize', updateDimpleMenu);
 
 /* ============================================================
-   CONSTANTS (જૂની ૬ વસ્તુઓ + માત્ર 'મગ' = કુલ ૭ વસ્તુઓ)
+   CONSTANTS (કુલ ૭ વસ્તુઓ)
 ============================================================ */
 const ITEMS = Object.freeze([
   {id:"ghau",    name:"ઘઉં",     emoji:"🌾", bg:"#fff3cd", color:"#856404"},
@@ -485,7 +502,7 @@ function formatCenterDisplay(code, nameMap){
   return nm ? `${nm} <span style="color:#64748b;font-weight:500">(${code})</span>` : code;
 }
 
-let currentSajo = localStorage.getItem('current_sajo') || 'આકરૂ';
+let currentSajo = localStorage.getItem('current_sajo') || '';
 let centerCode = localStorage.getItem("anganwadi_center_code") || "";
 let currentCenterName = localStorage.getItem("anganwadi_center_name") || "";
 let state = {
@@ -569,7 +586,6 @@ async function cloudSaveWithRetry(data, retries = 3){
         throw new Error(result.message || result.msg || "Save failed");
       }
     } catch(e){
-      console.log(`Attempt ${attempt} failed:`, e.message);
       if(attempt === retries){
         addToSyncQueue(data);
         setStatus(`📤 Queued for sync (${syncQueue.length} pending)`, "#f59e0b");
@@ -763,7 +779,7 @@ async function fetchMessageHistory(silent=false){
 }
 
 /* ============================================================
-   CLOUD SAJO & CENTER AUTO-SYNC (Centers + Logs બંનેમાંથી)
+   CLOUD SAJO & CENTER AUTO-SYNC
 ============================================================ */
 const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
 let _sajoSyncedOnce = false;
@@ -789,7 +805,6 @@ async function syncCloudSajos(){
     const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
     let listUpdated = false;
 
-    // 1. Saved Centers JSON માંથી સેજા અને કેન્દ્રો લેવા
     try{
       const dataC = await resCenters.json();
       if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
@@ -813,7 +828,6 @@ async function syncCloudSajos(){
       }
     }catch(_){}
 
-    // 2. Admin Logs ("Sajo: ભીંડા | Center: ...") માંથી પણ નવા સેજા લેવા
     try{
       const dataL = await resLogs.json();
       if(dataL && Array.isArray(dataL.data)){
@@ -974,8 +988,6 @@ async function saveState(){
   }
 }
 
-async function loadCloudData(){ await syncCloud(); }
-
 /* ============================================================
    HELPERS
 ============================================================ */
@@ -1024,7 +1036,6 @@ async function fetchLogs(){
     state.logData = data.data || [];
     setStatus(`✅ ${state.logData.length} logs`);
   } catch(err) {
-    console.error('Log fetch error:', err);
     state.logData = [];
     setStatus("❌ Log fetch નિષ્ફળ","#cc3d3d");
   }
@@ -1314,57 +1325,46 @@ function calcUsage(dow, n){
   if(dow === 1){
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.telM    = 5*n;  u.telnM    = n;
-
     u.chokhaA = 50*n; u.chokhanA = n;
     u.mugA    = 10*n; u.mugnA    = n;
     u.dalA    = 15*n; u.dalnA    = n;
     u.telA    = 7*n;  u.telnA    = n;
   }
-
   if(dow === 2){
     u.chanadalM = 30*n; u.chanadalnM = n;
     u.telM      = 5*n;  u.telnM      = n;
-
     u.ghauA = 50*n; u.ghaunA = n;
     u.dalA  = 20*n; u.dalnA  = n;
     u.telA  = 5*n;  u.telnA  = n;
   }
-
   if(dow === 3){
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.mugM    = 10*n; u.mugnM    = n;
     u.telM    = 5*n;  u.telnM    = n;
-
     u.chokhaA = 50*n; u.chokhanA = n;
     u.chanaA  = 20*n; u.chananA  = n;
     u.telA    = 7*n;  u.telnA    = n;
   }
-
   if(dow === 4){
     u.chokhaM   = 30*n; u.chokhanM   = n;
     u.chanadalM = 10*n; u.chanadalnM = n;
     u.telM      = 5*n;  u.telnM      = n;
-
     u.ghauA = 50*n; u.ghaunA = n;
     u.mugA  = 15*n; u.mugnA  = n;
     u.telA  = 7*n;  u.telnA  = n;
   }
-
   if(dow === 5){
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.chanaM = 10*n; u.chananM = n;
     u.telM   = 5*n;  u.telnM   = n;
-
     u.chokhaA = 50*n; u.chokhanA = n;
     u.dalA    = 20*n; u.dalnA    = n;
     u.telA    = 7*n;  u.telnA    = n;
   }
-
   if(dow === 6){
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.mugM   = 10*n; u.mugnM   = n;
     u.telM   = 5*n;  u.telnM   = n;
-
     u.ghauA  = 50*n; u.ghaunA  = n;
     u.chanaA = 20*n; u.chananA = n;
     u.telA   = 8*n;  u.telnA   = n;
@@ -1465,7 +1465,7 @@ function calcMonthBills(y, m, ben, curMU){
 }
 
 /* ============================================================
-   RENDER — PAGES
+   RENDER — PAGES (ખાલી Default સેજો + કન્ફર્મેશન)
 ============================================================ */
 function renderSetupPage(){
   if(!_sajoSyncedOnce && _hasURL && isOnline && !state.sajoSyncing){
@@ -1473,21 +1473,22 @@ function renderSetupPage(){
   }
   const sajos = getSavedSajos();
   const selEl = document.getElementById("sajoInput");
-  const selectedVal = selEl ? selEl.value : currentSajo;
+  const selectedVal = selEl ? selEl.value : "";
   const typedCenter = document.getElementById("centerNameInput")?.value || "";
   const typedNewSajo = document.getElementById("newSajoInput")?.value || "";
 
-  const sajoOptions = sajos.map(s => `<option value="${s}" ${s === selectedVal ? 'selected' : ''}>${s}</option>`).join('')
+  const sajoOptions = `<option value="" ${selectedVal === '' ? 'selected' : ''}>-- પહેલા તમારો સેજો પસંદ કરો --</option>`
+    + sajos.map(s => `<option value="${s}" ${s === selectedVal ? 'selected' : ''}>${s}</option>`).join('')
     + `<option value="__NEW__" ${selectedVal === '__NEW__' ? 'selected' : ''}>➕ નવો સેજો ઉમેરો...</option>`;
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System</h2>
-    <p style="font-size:11px;color:#64748b;margin-bottom:12px">
-      સેજો અને કેન્દ્રનું નામ લખો
-      ${state.sajoSyncing ? '<br><span style="color:#2563a8;font-weight:700">🔄 ક્લાઉડ પરથી સેજા લોડ થઈ રહ્યા છે...</span>' : ''}
+    <p style="font-size:11.5px;color:#b91c1c;background:#fef2f2;padding:6px 8px;border-radius:6px;border:1px solid #fecaca;margin-bottom:12px;font-weight:700">
+      ⚠️ ખાસ સૂચના: પહેલા ઉપરથી તમારો સાચો <b>સેજો</b> પસંદ કરો અને પછી નીચે <b>કેન્દ્રનું નામ</b> લખો.
+      ${state.sajoSyncing ? '<br><span style="color:#2563a8">🔄 ક્લાઉડ પરથી સેજા લોડ થઈ રહ્યા છે...</span>' : ''}
     </p>
     
-    <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">📍 સેજો</label>
-    <select id="sajoInput" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;margin-bottom:10px">
+    <label style="font-size:11px;font-weight:700;color:#1a3c5e;margin-bottom:4px;display:block;text-align:left">📍 ૧. તમારો સેજો પસંદ કરો:</label>
+    <select id="sajoInput" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:13px;font-weight:700;margin-bottom:12px;background:#f8fafc">
       ${sajoOptions}
     </select>
 
@@ -1495,13 +1496,12 @@ function renderSetupPage(){
       <input type="text" id="newSajoInput" value="${typedNewSajo}" placeholder="નવા સેજાનું નામ લખો (દા.ત. બરવાળા)" autocomplete="off" style="width:100%;padding:10px;border:2px solid #2563a8;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:0">
     </div>
     
-    <label style="font-size:10px;font-weight:700;color:#475569;margin-bottom:4px;display:block">🏢 કેન્દ્રનું નામ</label>
-    <input type="text" id="centerNameInput" value="${typedCenter}" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;margin-bottom:12px">
+    <label style="font-size:11px;font-weight:700;color:#1a3c5e;margin-bottom:4px;display:block;text-align:left">🏢 ૨. તમારા કેન્દ્રનું નામ લખો:</label>
+    <input type="text" id="centerNameInput" value="${typedCenter}" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13px;box-sizing:border-box;margin-bottom:14px">
     
-    <button id="btnStart" style="width:100%;padding:10px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:12px;cursor:pointer">🚀 શરૂ કરો</button>
+    <button id="btnStart" style="width:100%;padding:11px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer">🚀 શરૂ કરો</button>
   </div>`;
 }
-
 
 function renderInventoryPage(curMU){
   const cards = ITEMS.map(it=>{
@@ -1897,7 +1897,9 @@ function renderAdminPage(){
   }
 
   const nameMap = getCenterNameMap();
-  const logs=state.logData||[];
+  const hiddenSet = getHiddenLogIds();
+  const logs = (state.logData || []).filter(l => !hiddenSet.has(String(l.timestamp) + "|" + String(l.centerCode)));
+
   const fc=state.logFilter.center.toLowerCase(), fa=state.logFilter.action, fd=state.logFilter.date;
   const filtered=logs.filter(l=>{
     const cCode = String(l.centerCode||"").toLowerCase();
@@ -1912,8 +1914,14 @@ function renderAdminPage(){
   const actions=[...new Set(logs.map(l=>l.action).filter(Boolean))];
   const tableRows=filtered.length>0?filtered.slice().reverse().map(l=>{
     const ts=l.timestamp?new Date(l.timestamp).toLocaleString('gu-IN',{timeZone:'Asia/Kolkata'}):"—";
-    return `<tr><td>${ts}</td><td><b>${formatCenterDisplay(l.centerCode, nameMap)}</b></td><td><span class="log-badge log-${l.action||"SAVE"}">${l.action||"—"}</span></td><td>${l.details||"—"}</td></tr>`;
-  }).join(""):`<tr><td colspan="4" style="padding:20px;color:#94a3b8;text-align:center">— કોઈ log નથી —</td></tr>`;
+    return `<tr>
+      <td>${ts}</td>
+      <td><b>${formatCenterDisplay(l.centerCode, nameMap)}</b></td>
+      <td><span class="log-badge log-${l.action||"SAVE"}">${l.action||"—"}</span></td>
+      <td>${l.details||"—"}</td>
+      <td><button class="btn-del-log" data-ts="${l.timestamp}" data-code="${l.centerCode}" title="લોગ ડિલીટ કરો">🗑️</button></td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="5" style="padding:20px;color:#94a3b8;text-align:center">— કોઈ log નથી —</td></tr>`;
 
   const tab = state.adminTab || "logs";
 
@@ -1944,10 +1952,13 @@ function renderAdminPage(){
       <button class="btn-refresh" id="btnRefreshLogs">🔄</button>
     </div>
     <div class="log-table-wrap"><table class="log-table">
-      <thead><tr><th>📅 સમય</th><th>🏢 કેન્દ્ર</th><th>⚡ Action</th><th>📝 વિગત</th></tr></thead>
+      <thead><tr><th>📅 સમય</th><th>🏢 કેન્દ્ર</th><th>⚡ Action</th><th>📝 વિગત</th><th>🗑️</th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table></div>
-    <div style="padding:8px 12px;font-size:11px;color:#64748b;background:#f8fafc;border-top:1px solid #d1dce8">${filtered.length}/${logs.length} entries</div>
+    <div style="padding:8px 12px;font-size:11px;color:#64748b;background:#f8fafc;border-top:1px solid #d1dce8;display:flex;justify-content:space-between;align-items:center">
+      <span>${filtered.length}/${logs.length} entries</span>
+      ${hiddenSet.size > 0 ? `<button id="btnRestoreLogs" style="background:none;border:none;color:#2563a8;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 !important;min-height:auto !important">♻️ ${hiddenSet.size} ડિલીટ કરેલ પાછા લાવો</button>` : ''}
+    </div>
     ` : tab === 'consolidation' ? `
     ${buildConsolidationHTML()}
     ` : `
@@ -2273,6 +2284,25 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
+  const delBtn = t.closest('.btn-del-log');
+  if(delBtn){
+    const ts = delBtn.dataset.ts;
+    const code = delBtn.dataset.code;
+    if(!confirm(`આ લોગ એન્ટ્રી (${code}) Admin Panel માંથી દૂર કરવી છે?`)) return;
+    hideLogEntry(ts, code);
+    setStatus("✅ લોગ એન્ટ્રી દૂર થઈ ગઈ", "#1b8f57");
+    render();
+    return;
+  }
+
+  if(t.id === 'btnRestoreLogs'){
+    if(confirm("ડિલીટ કરેલી બધી લોગ એન્ટ્રી પાછી લાવવી છે?")){
+      restoreHiddenLogs();
+      render();
+    }
+    return;
+  }
+
   const ackBtn = t.closest('[data-ack-msg]');
   if(ackBtn){
     acknowledgeMessage(ackBtn.dataset.ackMsg);
@@ -2291,18 +2321,24 @@ document.addEventListener('click', e=>{
 
   if(t.id==='btnStart'){
     let sajo = document.getElementById("sajoInput").value.trim();
+    if(!sajo){ alert("⚠️ પહેલા ઉપરથી તમારો 'સેજો' પસંદ કરો!"); return; }
     if(sajo === "__NEW__"){
       sajo = (document.getElementById("newSajoInput")?.value || "").trim();
       if(!sajo){ alert("⚠️ નવા સેજાનું નામ લખો"); return; }
-      const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
-      if(!custom.includes(sajo) && !DEFAULT_SAJO_LIST.includes(sajo)){
-        custom.push(sajo);
-        localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
-      }
     }
     const name = document.getElementById("centerNameInput").value.trim();
-    if(!sajo){ alert("⚠️ સેજો પસંદ કરો"); return; }
-    if(!name){ alert("⚠️ કેન્દ્રનું નામ લખો"); return; }
+    if(!name){ alert("⚠️ તમારા કેન્દ્રનું નામ લખો!"); return; }
+
+    if(!confirm(`📌 ખાસ કન્ફર્મ કરો:\n\n📍 સેજો: ${sajo}\n🏢 કેન્દ્ર: ${name}\n\nશું સેજો અને કેન્દ્ર બંને સાચા છે?`)){
+      return;
+    }
+
+    const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+    if(!custom.includes(sajo) && !DEFAULT_SAJO_LIST.includes(sajo)){
+      custom.push(sajo);
+      localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+    }
+
     const key = 'sajo_' + sajo + '_centers';
     const centers = JSON.parse(localStorage.getItem(key) || '[]');
     let center = centers.find(c => c.name === name);
@@ -2322,7 +2358,8 @@ document.addEventListener('click', e=>{
     bootApp();
     return;
   }
-    if(t.id==='adminPwdBtn'){
+
+  if(t.id==='adminPwdBtn'){
     const inp = document.getElementById("adminPwdInput");
     const err = document.getElementById("adminPwdErr");
     const btn = document.getElementById("adminPwdBtn");
@@ -2470,10 +2507,9 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.5';
+const CURRENT_VERSION='3.4.6';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
-  console.log('✅ App updated to v'+CURRENT_VERSION+' - clearing cache...');
   localStorage.setItem('app_version',CURRENT_VERSION);
   if('caches' in window){
     caches.keys().then(names=>names.forEach(n=>caches.delete(n)));
