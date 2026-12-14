@@ -100,6 +100,27 @@ body{
   z-index:1;
 }
 
+/* === FLOATING HELP BUTTON === */
+.fab-help{
+  position:fixed;
+  bottom:86px;
+  right:14px;
+  background:linear-gradient(135deg,#0d9488,#0f766e);
+  color:#fff;
+  border:2px solid rgba(255,255,255,0.85);
+  border-radius:24px;
+  padding:8px 14px !important;
+  font-family:inherit;
+  font-size:12.5px !important;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(13,148,136,0.45);
+  z-index:9990;
+  min-height:auto !important;
+  min-width:auto !important;
+}
+.fab-help:active{transform:scale(0.96)}
+
 /* === ADMIN MESSAGE BANNER === */
 .admin-msg-banner{
   max-width:1180px;
@@ -148,7 +169,7 @@ body{
 .cal-totals div{font-size:12px;text-align:center}
 .cal-totals b{color:#2563a8;display:block;font-size:14px}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:10000;padding:14px}
-.modal{background:#fff;border-radius:14px;padding:18px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.modal{background:#fff;border-radius:14px;padding:18px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto}
 .modal h3{margin-bottom:8px;color:#1a3c5e;font-size:16px}
 .modal p{font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5}
 .modal input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:18px;text-align:center;font-weight:700;margin-bottom:12px}
@@ -237,7 +258,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .zoomable-outer{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
 .zoomable-inner{display:block;min-width:100%;zoom:1}
 @media print{
-  .header,.actions,.dimple-nav,.report-tabs,.cal-head button,.sync-status,.admin-msg-banner{display:none !important}
+  .header,.actions,.dimple-nav,.report-tabs,.cal-head button,.sync-status,.admin-msg-banner,.fab-help{display:none !important}
   body{background:#fff;padding-bottom:0}
   .card{box-shadow:none;border:1px solid #000}
   th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -275,7 +296,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log):not(.sajo-center-chip):not(.btn-carry-bal), input[type="button"], input[type="submit"]{
+  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log):not(.sajo-center-chip):not(.btn-carry-bal):not(.fab-help), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -325,6 +346,9 @@ input, textarea, button, a{
   <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0;"></div>
 </div>
 
+<!-- === FLOATING HELP BUTTON (નંબર વગર ડાયરેક્ટ Admin ને મેસેજ) === -->
+<button class="fab-help" id="btnOpenHelp">❓ મદદ</button>
+
 <!-- === DIMPLE LIQUID MENU === -->
 <nav class="dimple-nav" id="nav" style="display:none;">
   <div class="dimple-drop" id="dimpleDrop"></div>
@@ -356,6 +380,7 @@ input, textarea, button, a{
    CONFIG (સુરક્ષિત — પાસવર્ડ સર્વર પર ચેક થાય છે)
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
+const INBOX_TAG = "[FROM_CENTER]"; // બહેનો તરફથી Admin ને આવતા મેસેજની ઓળખ
 
 /* ============================================================
    HIDDEN / DELETED LOGS HELPER
@@ -444,7 +469,6 @@ function getSavedSajos(){
 }
 function sajoPrefix(sajo){ return String(sajo||"").slice(0,2).toUpperCase(); }
 
-// કેપિટલ, સ્મોલ, સ્પેસ અને અંગ્રેજી-ગુજરાતી નામ/અંકોને એકસમાન સરખાવવા માટે
 function normalizeCenterKey(name){
   let s = String(name || "").trim().toLowerCase();
   s = s.replace(/[\s\-_\.]+/g, "");
@@ -478,7 +502,6 @@ function toBase36(num, len){
   while(s.length < len) s = "0" + s;
   return s.slice(-len);
 }
-// મૂળ ફોર્મ્યુલા જાળવી રાખ્યો છે જેથી જૂના બધા ૩૩ કેન્દ્રોના જૂના કોડ જ બને
 function generateCenterCode(sajo, name){
   const prefix = sajoPrefix(sajo);
   const cleanName = String(name||"").trim().replace(/\s+/g," ");
@@ -555,6 +578,8 @@ let state = {
   unreadMsgs: [],
   adminMsgHistory: [],
   msgSending: false,
+  helpOpen: false,
+  helpSending: false,
   sajoSyncing: false,
   tab:0,
   calY: new Date().getFullYear(),
@@ -723,16 +748,18 @@ function setStatus(msg, color="#1b8f57"){
 }
 
 /* ============================================================
-   ADMIN MESSAGE BANNER & ACTIONS
+   ADMIN MESSAGE BANNER & HELP DESK ACTIONS
 ============================================================ */
 function renderAdminMsgBanner(){
   const area = document.getElementById("adminMsgArea");
   if(!area) return;
-  if(!centerCode || !state.unreadMsgs || !state.unreadMsgs.length){
+  // બહેને પોતે મોકલેલા [FROM_CENTER] મેસેજ બહેનને બેનર તરીકે ન બતાવવા
+  const visibleMsgs = (state.unreadMsgs || []).filter(m => !String(m.message || "").startsWith(INBOX_TAG));
+  if(!centerCode || !visibleMsgs.length){
     area.innerHTML = "";
     return;
   }
-  area.innerHTML = `<div class="container" style="padding-bottom:0">` + state.unreadMsgs.map(m => {
+  area.innerHTML = `<div class="container" style="padding-bottom:0">` + visibleMsgs.map(m => {
     const dt = m.timestamp ? new Date(m.timestamp).toLocaleString('gu-IN', {timeZone:'Asia/Kolkata'}) : "";
     return `<div class="admin-msg-banner">
       <div class="admin-msg-title">
@@ -760,6 +787,50 @@ async function acknowledgeMessage(msgId){
       })
     });
   }catch(_){}
+}
+
+// બહેન તરફથી Admin ને ડાયરેક્ટ મેસેજ મોકલવો
+async function sendHelpMessageFromCenter(){
+  const txtEl = document.getElementById("helpMsgInput");
+  const nameEl = document.getElementById("helpGuestCenter");
+  const rawMsg = txtEl ? txtEl.value.trim() : "";
+  if(!rawMsg){ alert("⚠️ તમારો પ્રશ્ન અથવા સમસ્યા લખો!"); return; }
+  if(!_hasURL){ alert("❌ ઈન્ટરનેટ ચાલુ નથી, થોડીવાર પછી પ્રયાસ કરો."); return; }
+
+  const map = getCenterNameMap();
+  const cCode = centerCode || "GUEST";
+  const cName = currentCenterName || map[centerCode] || (nameEl ? nameEl.value.trim() : "") || "નવું કેન્દ્ર";
+  const sajoInfo = currentSajo ? ` [સેજો: ${currentSajo}]` : "";
+  const formattedMsg = `${INBOX_TAG} ${cName} (${cCode})${sajoInfo}: ${rawMsg}`;
+
+  state.helpSending = true;
+  render();
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "SEND_MSG",
+        centerCode: cCode,
+        centerName: cName,
+        message: formattedMsg
+      })
+    });
+    const data = await res.json();
+    if(data.status === "ok" || data.success){
+      state.helpSending = false;
+      state.helpOpen = false;
+      render();
+      alert("✅ તમારો મેસેજ Admin ને મોકલાઈ ગયો છે! ટૂંક સમયમાં જવાબ એપમાં જ ઉપર દેખાશે.");
+    } else {
+      throw new Error(data.msg || "Send failed");
+    }
+  }catch(e){
+    state.helpSending = false;
+    render();
+    alert("⚠️ મેસેજ મોકલવામાં ભૂલ થઈ, ફરી પ્રયાસ કરો.");
+  }
 }
 
 async function sendAdminMessage(){
@@ -955,7 +1026,7 @@ async function syncCloud(isNewLogin=false){
     const data = await res.json();
 
     if(data && Array.isArray(data.messages)){
-      state.unreadMsgs = data.messages;
+      state.unreadMsgs = data.messages.filter(m => !String(m.message || "").startsWith(INBOX_TAG));
       renderAdminMsgBanner();
     }
     
@@ -968,7 +1039,6 @@ async function syncCloud(isNewLogin=false){
     } else if(data.status === "new_user"){
       setStatus(`🆕 નવું કેન્દ્ર: ${centerCode}`);
       sendLog("NEW", `નવી આંગણ: ${centerCode}`);
-      // નવું કેન્દ્ર બનતા જ Drive માં ફાઇલ બની જાય તે માટે ઓટો-સેવ
       if(isNewLogin) saveState();
     } else {
       throw new Error(data.msg || "unknown");
@@ -1035,7 +1105,7 @@ async function saveState(){
 }
 
 /* ============================================================
-   CARRY FORWARD CLOSING BALANCE (ગયા મહિનાની બંધ સિલક લાવવી)
+   CARRY FORWARD CLOSING BALANCE
 ============================================================ */
 function carryLastMonthBalance(){
   let prevM = state.calM - 1;
@@ -1162,7 +1232,24 @@ function buildAdminMessageHTML(){
     "બેન, આ મહિનાનું પત્રક-૪ અને સ્થાનિક ખર્ચ બિલ ચેક કરી લો."
   ];
 
-  const histRows = (state.adminMsgHistory || []).slice().reverse().map(m => {
+  const allMsgs = (state.adminMsgHistory || []).slice().reverse();
+  const incomingMsgs = allMsgs.filter(m => String(m.message || "").startsWith(INBOX_TAG));
+  const outgoingMsgs = allMsgs.filter(m => !String(m.message || "").startsWith(INBOX_TAG));
+
+  const inboxRows = incomingMsgs.map(m => {
+    const ts = m.timestamp ? new Date(m.timestamp).toLocaleString('gu-IN', {timeZone:'Asia/Kolkata'}) : "—";
+    const cleanText = String(m.message || "").replace(INBOX_TAG, "").trim();
+    const replyBtn = (m.centerCode && m.centerCode !== "GUEST")
+      ? `<button class="msg-chip" data-reply-code="${m.centerCode}" style="background:#dcfce7;color:#166534;border-color:#86efac">↩️ જવાબ</button>`
+      : "";
+    return `<tr>
+      <td>${ts}</td>
+      <td style="white-space:normal;min-width:200px;font-weight:700;color:#0f172a">${cleanText}</td>
+      <td>${replyBtn}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="3" style="padding:14px;color:#94a3b8;text-align:center">— હજી કોઈ બહેનનો પ્રશ્ન આવ્યો નથી —</td></tr>`;
+
+  const histRows = outgoingMsgs.map(m => {
     const ts = m.timestamp ? new Date(m.timestamp).toLocaleString('gu-IN', {timeZone:'Asia/Kolkata'}) : "—";
     const readCount = Array.isArray(m.readBy) ? m.readBy.length : 0;
     const statusBadge = m.centerCode === "ALL"
@@ -1179,8 +1266,21 @@ function buildAdminMessageHTML(){
   }).join("") || `<tr><td colspan="4" style="padding:18px;color:#94a3b8;text-align:center">— હજી કોઈ મેસેજ મોકલ્યો નથી —</td></tr>`;
 
   return `<div style="padding:12px">
+    <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:10px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h4 style="font-size:13px;color:#166534;margin:0">📥 બહેનો તરફથી આવેલા પ્રશ્નો (${incomingMsgs.length})</h4>
+        <button id="btnRefreshMsgs" style="padding:5px 10px !important;background:#1b8f57;color:#fff;border:none;border-radius:6px;font-family:inherit;font-weight:700;font-size:11px !important;cursor:pointer;min-height:auto !important">🔄 Refresh</button>
+      </div>
+      <div class="log-table-wrap" style="max-height:240px">
+        <table class="log-table">
+          <thead><tr><th>📅 સમય</th><th>💬 બહેનનો પ્રશ્ન / કેન્દ્ર</th><th>⚡</th></tr></thead>
+          <tbody>${inboxRows}</tbody>
+        </table>
+      </div>
+    </div>
+
     <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:10px;padding:12px;margin-bottom:14px">
-      <label style="font-size:12px;font-weight:700;color:#5b21b6;display:block;margin-bottom:6px">🏢 કયા કેન્દ્રને મેસેજ મોકલવો છે?</label>
+      <label style="font-size:12px;font-weight:700;color:#5b21b6;display:block;margin-bottom:6px">🏢 કયા કેન્દ્રને જવાબ / સૂચના મોકલવી છે?</label>
       <select id="msgTargetSelect" style="width:100%;padding:9px 10px;border:1.5px solid #c084fc;border-radius:8px;font-family:inherit;font-size:13px;background:#fff;margin-bottom:10px">
         ${centerOpts}
       </select>
@@ -1197,11 +1297,10 @@ function buildAdminMessageHTML(){
         <button id="btnSendAdminMsg" ${state.msgSending ? 'disabled' : ''} style="flex:1;padding:10px;background:linear-gradient(135deg,#6b21a8,#9333ea);color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer">
           ${state.msgSending ? '⏳ મોકલાય છે...' : '📤 મેસેજ મોકલો'}
         </button>
-        <button id="btnRefreshMsgs" style="padding:10px 14px;background:#1b8f57;color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer">🔄</button>
       </div>
     </div>
 
-    <h4 style="font-size:13px;color:#3b0764;margin-bottom:8px">📜 મોકલેલા મેસેજની હિસ્ટ્રી</h4>
+    <h4 style="font-size:13px;color:#3b0764;margin-bottom:8px">📜 Admin તરફથી મોકલેલા મેસેજની હિસ્ટ્રી</h4>
     <div class="log-table-wrap">
       <table class="log-table">
         <thead><tr><th>📅 સમય</th><th>🏢 કેન્દ્ર</th><th>💬 મેસેજ</th><th>📌 સ્થિતિ</th></tr></thead>
@@ -2026,7 +2125,7 @@ function renderAdminPage(){
     <div class="admin-tabs">
       <button class="admin-tab-btn ${tab==='logs'?'active':''}" id="adminTabLogs">📋 Log Viewer</button>
       <button class="admin-tab-btn ${tab==='consolidation'?'active':''}" id="adminTabCon">📊 એકત્રીકરણ</button>
-      <button class="admin-tab-btn ${tab==='messages'?'active':''}" id="adminTabMsg">💬 મેસેજ</button>
+      <button class="admin-tab-btn ${tab==='messages'?'active':''}" id="adminTabMsg">💬 મેસેજ / પ્રશ્નો</button>
     </div>
     ${tab === 'logs' ? `
     ${uniqueCenters.length>0?`<div style="padding:10px 12px;background:#f0fdf4;border-top:1px solid #d1dce8"><b style="font-size:12px;color:#166534">🏢 Registered Centers (${uniqueCenters.length}):</b><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${uniqueCenters.map(c=>`<span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700">${formatCenterDisplay(c, nameMap)}</span>`).join("")}</div></div>`:""}
@@ -2072,6 +2171,45 @@ function renderModal(){
 }
 
 /* ============================================================
+   HELP DESK MODAL (નંબર વગર ડાયરેક્ટ Admin ને મેસેજ + માર્ગદર્શન)
+============================================================ */
+function renderHelpModal(){
+  if(!state.helpOpen) return "";
+  const map = getCenterNameMap();
+  const cName = currentCenterName || map[centerCode] || "";
+  const centerHeader = centerCode
+    ? `<div style="background:#e0f2fe;color:#0369a1;padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700;margin-bottom:10px">🏢 કેન્દ્ર: ${cName ? cName + ' (' + centerCode + ')' : centerCode}</div>`
+    : `<input type="text" id="helpGuestCenter" placeholder="તમારા કેન્દ્ર અને સેજાનું નામ લખો" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;text-align:left;font-weight:600;margin-bottom:8px">`;
+
+  return `<div class="modal-bg" id="helpModalBg">
+    <div class="modal" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;color:#0f766e">❓ મદદ અને માર્ગદર્શન</h3>
+        <button id="btnCloseHelp" style="background:#e2e8f0;color:#475569;border:none;border-radius:6px;padding:4px 10px !important;font-size:12px !important;font-weight:700;cursor:pointer;min-height:auto !important;min-width:auto !important">✖</button>
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:9px;font-size:11.5px;line-height:1.65;color:#334155;margin-bottom:12px">
+        <b>📌 ઝડપી સમજ:</b><br>
+        • <b>ઈન્વેન્ટરી:</b> ઊઘડતી અને આવક <b>કિલોગ્રામ (kg)</b> માં નાખો (ગ્રામમાં નહીં).<br>
+        • <b>કેલેન્ડર:</b> જે-તે તારીખ પર ટેપ કરી દૈનિક લાભાર્થી સંખ્યા સેવ કરો.<br>
+        • <b>નવો મહિનો:</b> ઈન્વેન્ટરીમાં <b>'🔄 ગયા મહિનાની બંધ સિલક લાવો'</b> દબાવો.
+      </div>
+
+      <div style="font-size:12.5px;font-weight:800;color:#1a3c5e;margin-bottom:6px">✍️ Admin ને સીધો મેસેજ / પ્રશ્ન મોકલો:</div>
+      ${centerHeader}
+      <textarea id="helpMsgInput" rows="3" placeholder="અહીં તમારો પ્રશ્ન લખો (દા.ત. મારા કેન્દ્રનું નામ સુધારવું છે)..." style="width:100%;padding:9px;border:1.5px solid #0d9488;border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:10px;resize:vertical"></textarea>
+
+      <div class="modal-btns">
+        <button class="btn-cancel" id="btnCancelHelp">બંધ કરો</button>
+        <button class="btn-save" id="btnSendHelp" ${state.helpSending ? 'disabled' : ''} style="background:#0d9488">
+          ${state.helpSending ? '⏳ મોકલાય છે...' : '📤 મેસેજ મોકલો'}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
    MAIN RENDER
 ============================================================ */
 let _renderPending = false;
@@ -2086,7 +2224,7 @@ function render(){
       document.getElementById("nav").style.display = "none";
       document.getElementById("syncStatus").style.display = "none";
       document.getElementById("adminMsgArea").innerHTML = "";
-      app.innerHTML = renderSetupPage();
+      app.innerHTML = renderSetupPage() + renderHelpModal();
       return;
     }
     document.querySelectorAll('#nav button').forEach(b=>{
@@ -2103,7 +2241,7 @@ function render(){
     else if(state.tab===3) html=renderReportPage();
     else if(state.tab===5) html=renderBillPage();
     else if(state.tab===4) html=renderAdminPage();
-    html += renderModal();
+    html += renderModal() + renderHelpModal();
     app.innerHTML = html;
     if(state.modal){
       const inp=document.getElementById('modalInput');
@@ -2370,6 +2508,21 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
+  // Help Modal Open / Close / Send
+  if(t.id === 'btnOpenHelp'){ state.helpOpen = true; render(); return; }
+  if(t.id === 'btnCloseHelp' || t.id === 'btnCancelHelp'){ state.helpOpen = false; render(); return; }
+  if(t.id === 'btnSendHelp'){ sendHelpMessageFromCenter(); return; }
+
+  // Admin Quick Reply to Center
+  const replyChip = t.closest('[data-reply-code]');
+  if(replyChip){
+    const sel = document.getElementById("msgTargetSelect");
+    const box = document.getElementById("msgBodyInput");
+    if(sel) sel.value = replyChip.dataset.replyCode;
+    if(box) box.focus();
+    return;
+  }
+
   if(t.id === 'btnCarryBal'){ carryLastMonthBalance(); return; }
 
   const pickChip = t.closest('[data-pick-center]');
@@ -2428,7 +2581,6 @@ document.addEventListener('click', e=>{
     const rawName = inpEl.value.trim().replace(/\s+/g, " ");
     if(!rawName){ alert("⚠️ તમારા કેન્દ્રનું નામ લખો!"); return; }
 
-    // જૂના કેન્દ્રોમાંથી નામ સરખાવીને જૂનો કોડ જ પકડવો
     const normInput = normalizeCenterKey(rawName);
     const existingList = getCentersForSajo(sajo);
     const matchedCenter = existingList.find(c =>
@@ -2591,6 +2743,7 @@ document.addEventListener('change', e=>{
 });
 
 document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && state.helpOpen){ state.helpOpen=false; render(); return; }
   if(!state.modal) return;
   if(e.key==='Enter'){e.preventDefault();saveModal();}
   if(e.key==='Escape') closeModal();
@@ -2617,7 +2770,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.8';
+const CURRENT_VERSION='3.4.9';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
