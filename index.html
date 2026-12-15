@@ -521,18 +521,54 @@ function getCenterSajo(c){
 function getCentersForSajo(sajo){
   if(!sajo || sajo === "__NEW__") return [];
   const byCode = new Map();
+  const targetNorm = normalizeCenterKey(sajo);
+  const targetPref = sajoPrefix(sajo);
+
+  const isSameSajo = (sName, cCode) => {
+    if(sName){
+      if(sName === sajo || normalizeCenterKey(sName) === targetNorm) return true;
+    }
+    const pref = String(cCode || "").split("-")[0];
+    return pref && pref === targetPref;
+  };
+
+  // 1. Local Storage માંથી
   try {
     const localList = JSON.parse(localStorage.getItem('sajo_' + sajo + '_centers') || '[]');
     localList.forEach(c => { if(c && c.code && c.name) byCode.set(c.code, c.name); });
   } catch(_){}
+
+  // 2. Cloud Saved Centers (getAllCenters) માંથી
   if(state && state.con && Array.isArray(state.con.centers)){
     state.con.centers.forEach(c => {
-      if(getCenterSajo(c) === sajo && c.centerCode){
+      if(c.centerCode && isSameSajo(c.sajoName, c.centerCode)){
         const nm = c.centerName || c.name;
         if(nm) byCode.set(c.centerCode, nm);
       }
     });
   }
+
+  // 3. Admin Logs (33+ બધા કેન્દ્રો) માંથી
+  const hiddenSet = getHiddenLogIds();
+  if(state && Array.isArray(state.logData)){
+    state.logData.forEach(l => {
+      if(!l || !l.centerCode || hiddenSet.has(String(l.timestamp) + "|" + String(l.centerCode))) return;
+      const det = String(l.details || "");
+      const mSajo = det.match(/Sajo:\s*([^|]+)/);
+      const mCenter = det.match(/Center:\s*([^|]+)/);
+      const sName = mSajo && mSajo[1] ? mSajo[1].trim() : "";
+      const cName = mCenter && mCenter[1] ? mCenter[1].trim() : "";
+      if(cName && isSameSajo(sName, l.centerCode) && !byCode.has(l.centerCode)){
+        byCode.set(l.centerCode, cName);
+      }
+    });
+  }
+
+  return Array.from(byCode.entries())
+    .map(([code, name]) => ({code, name}))
+    .sort((a,b) => a.name.localeCompare(b.name, 'gu'));
+}
+
   return Array.from(byCode.entries()).map(([code, name]) => ({code, name})).sort((a,b) => a.name.localeCompare(b.name, 'gu'));
 }
 
