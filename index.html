@@ -532,13 +532,11 @@ function getCentersForSajo(sajo){
     return pref && pref === targetPref;
   };
 
-  // 1. Local Storage માંથી
   try {
     const localList = JSON.parse(localStorage.getItem('sajo_' + sajo + '_centers') || '[]');
     localList.forEach(c => { if(c && c.code && c.name) byCode.set(c.code, c.name); });
   } catch(_){}
 
-  // 2. Cloud Saved Centers (getAllCenters) માંથી
   if(state && state.con && Array.isArray(state.con.centers)){
     state.con.centers.forEach(c => {
       if(c.centerCode && isSameSajo(c.sajoName, c.centerCode)){
@@ -548,7 +546,6 @@ function getCentersForSajo(sajo){
     });
   }
 
-  // 3. Admin Logs (33+ બધા કેન્દ્રો) માંથી
   const hiddenSet = getHiddenLogIds();
   if(state && Array.isArray(state.logData)){
     state.logData.forEach(l => {
@@ -925,7 +922,7 @@ async function fetchMessageHistory(silent=false){
 }
 
 /* ============================================================
-   CLOUD SAJO & CENTER AUTO-SYNC
+   CLOUD SAJO & CENTER AUTO-SYNC (Incognito / નવા ફોન માટે લૂપ-ફ્રી)
 ============================================================ */
 const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
 let _sajoSyncedOnce = false;
@@ -946,7 +943,7 @@ async function syncCloudSajos(){
   try{
     const ctrl = new AbortController();
     const tid  = setTimeout(()=>ctrl.abort(), 9000);
-    const [resCenters, resLogs] = await Promise.all([
+    const [r1, r2] = await Promise.allSettled([
       fetch(`${APPS_SCRIPT_URL}?action=getAllCenters&t=${Date.now()}`, {signal: ctrl.signal}),
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
@@ -956,6 +953,9 @@ async function syncCloudSajos(){
       })
     ]);
     clearTimeout(tid);
+
+    const resCenters = r1.status === "fulfilled" ? r1.value : null;
+    const resLogs    = r2.status === "fulfilled" ? r2.value : null;
 
     const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
     let listUpdated = false;
@@ -978,33 +978,37 @@ async function syncCloudSajos(){
       }
     };
 
-    try{
-      const dataC = await resCenters.json();
-      if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
-        state.con.centers = dataC.centers;
-        dataC.centers.forEach(c => {
-          addSajoAndCenter(c.sajoName, c.centerName || c.name, c.centerCode, c.updatedAt);
-        });
-      }
-    }catch(_){}
+    if(resCenters){
+      try{
+        const dataC = await resCenters.json();
+        if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
+          state.con.centers = dataC.centers;
+          dataC.centers.forEach(c => {
+            addSajoAndCenter(c.sajoName, c.centerName || c.name, c.centerCode, c.updatedAt);
+          });
+        }
+      }catch(_){}
+    }
 
-    try{
-      const dataL = await resLogs.json();
-      if(dataL && Array.isArray(dataL.data)){
-        state.logData = dataL.data;
-        dataL.data.forEach(l => {
-          const det = String(l.details || "");
-          const mSajo = det.match(/Sajo:\s*([^|]+)/);
-          const mCenter = det.match(/Center:\s*([^|]+)/);
-          addSajoAndCenter(
-            mSajo && mSajo[1] ? mSajo[1] : "",
-            mCenter && mCenter[1] ? mCenter[1] : "",
-            l.centerCode,
-            l.timestamp
-          );
-        });
-      }
-    }catch(_){}
+    if(resLogs){
+      try{
+        const dataL = await resLogs.json();
+        if(dataL && Array.isArray(dataL.data)){
+          state.logData = dataL.data;
+          dataL.data.forEach(l => {
+            const det = String(l.details || "");
+            const mSajo = det.match(/Sajo:\s*([^|]+)/);
+            const mCenter = det.match(/Center:\s*([^|]+)/);
+            addSajoAndCenter(
+              mSajo && mSajo[1] ? mSajo[1] : "",
+              mCenter && mCenter[1] ? mCenter[1] : "",
+              l.centerCode,
+              l.timestamp
+            );
+          });
+        }
+      }catch(_){}
+    }
 
     if(listUpdated) localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
   }catch(_){}
@@ -1013,7 +1017,6 @@ async function syncCloudSajos(){
   state.sajoSyncing = false;
   render();
 }
-
 
 /* ============================================================
    CLOUD — load & save
@@ -2806,7 +2809,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.5.0';
+const CURRENT_VERSION='3.5.1';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
