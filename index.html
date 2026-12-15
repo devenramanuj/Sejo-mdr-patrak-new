@@ -453,7 +453,13 @@ function normalizeInv(invObj){
 /* ============================================================
    STATE & SMART CENTER NAME NORMALIZER
 ============================================================ */
-const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
+const DEFAULT_SAJO_LIST = [
+  'આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા',
+  'ભીંડા', 'સૂર્યઘોડા', 'Makni', 'બહાદરપુર',
+  'પાંધરા', 'સંધાણા', 'મોટી બુમડી', 'અમરોલી',
+  'Dumali', 'Motimumli'
+];
+
 function getSavedSajos(){
   const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
   const cloudSajos = (typeof state !== 'undefined' && state.con && Array.isArray(state.con.centers))
@@ -2809,7 +2815,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.5.1';
+const CURRENT_VERSION='3.5.2';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
