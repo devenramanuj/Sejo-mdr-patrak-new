@@ -569,9 +569,6 @@ function getCentersForSajo(sajo){
     .sort((a,b) => a.name.localeCompare(b.name, 'gu'));
 }
 
-  return Array.from(byCode.entries()).map(([code, name]) => ({code, name})).sort((a,b) => a.name.localeCompare(b.name, 'gu'));
-}
-
 function getCenterNameMap(){
   const map = {};
   getSavedSajos().forEach(s => {
@@ -789,7 +786,6 @@ function setStatus(msg, color="#1b8f57"){
 function renderAdminMsgBanner(){
   const area = document.getElementById("adminMsgArea");
   if(!area) return;
-  // બહેને પોતે મોકલેલા [FROM_CENTER] મેસેજ બહેનને બેનર તરીકે ન બતાવવા
   const visibleMsgs = (state.unreadMsgs || []).filter(m => !String(m.message || "").startsWith(INBOX_TAG));
   if(!centerCode || !visibleMsgs.length){
     area.innerHTML = "";
@@ -825,7 +821,6 @@ async function acknowledgeMessage(msgId){
   }catch(_){}
 }
 
-// બહેન તરફથી Admin ને ડાયરેક્ટ મેસેજ મોકલવો
 async function sendHelpMessageFromCenter(){
   const txtEl = document.getElementById("helpMsgInput");
   const nameEl = document.getElementById("helpGuestCenter");
@@ -2207,7 +2202,7 @@ function renderModal(){
 }
 
 /* ============================================================
-   HELP DESK MODAL (નંબર વગર ડાયરેક્ટ Admin ને મેસેજ + માર્ગદર્શન)
+   HELP DESK MODAL
 ============================================================ */
 function renderHelpModal(){
   if(!state.helpOpen) return "";
@@ -2544,12 +2539,10 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
-  // Help Modal Open / Close / Send
   if(t.id === 'btnOpenHelp'){ state.helpOpen = true; render(); return; }
   if(t.id === 'btnCloseHelp' || t.id === 'btnCancelHelp'){ state.helpOpen = false; render(); return; }
   if(t.id === 'btnSendHelp'){ sendHelpMessageFromCenter(); return; }
 
-  // Admin Quick Reply to Center
   const replyChip = t.closest('[data-reply-code]');
   if(replyChip){
     const sel = document.getElementById("msgTargetSelect");
@@ -2806,7 +2799,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.9';
+const CURRENT_VERSION='3.5.0';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
