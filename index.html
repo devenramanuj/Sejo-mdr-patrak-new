@@ -452,13 +452,8 @@ function normalizeInv(invObj){
 
 /* ============================================================
    STATE & SMART CENTER NAME NORMALIZER
-============================================================ */const DEFAULT_SAJO_LIST = [
-  'આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા',
-  'ભીંડા', 'સૂર્યઘોડા', 'Makni', 'બહાદરપુર',
-  'પાંધરા', 'સંધાણા', 'મોટી બુમડી', 'અમરોલી',
-  'Dumali', 'Motimumli'
-];
-
+============================================================ */
+const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
 function getSavedSajos(){
   const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
   const cloudSajos = (typeof state !== 'undefined' && state.con && Array.isArray(state.con.centers))
@@ -1235,7 +1230,7 @@ async function fetchAllCenters(silent=false){
   if(!silent){ state.con.loading = true; state.con.error = ""; render(); setStatus("⏳ બધા centers લોડ...","#2563a8"); }
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 60000);
+    const tid  = setTimeout(()=>ctrl.abort(), 20000);
     const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`,{signal:ctrl.signal});
     clearTimeout(tid);
     const data = await res.json();
