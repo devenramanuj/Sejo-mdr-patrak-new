@@ -1236,7 +1236,7 @@ async function fetchAllCenters(silent=false){
   if(!silent){ state.con.loading = true; state.con.error = ""; render(); setStatus("⏳ બધા centers લોડ...","#2563a8"); }
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 20000);
+    const tid  = setTimeout(()=>ctrl.abort(), 60000);
     const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`,{signal:ctrl.signal});
     clearTimeout(tid);
     const data = await res.json();
