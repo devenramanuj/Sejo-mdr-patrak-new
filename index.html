@@ -931,14 +931,23 @@ const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
 let _sajoSyncedOnce = false;
 
 async function syncCloudSajos(){
-  if(!_hasURL || !isOnline || state.sajoSyncing) return;
+  if(_sajoSyncedOnce || !_hasURL || !isOnline || state.sajoSyncing) return;
+  _sajoSyncedOnce = true;
   state.sajoSyncing = true;
-  if(!centerCode) render();
+  render();
+
+  const safetyTimer = setTimeout(() => {
+    if(state.sajoSyncing){
+      state.sajoSyncing = false;
+      render();
+    }
+  }, 10000);
+
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    const tid  = setTimeout(()=>ctrl.abort(), 9000);
     const [resCenters, resLogs] = await Promise.all([
-      fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`, {signal: ctrl.signal}),
+      fetch(`${APPS_SCRIPT_URL}?action=getAllCenters&t=${Date.now()}`, {signal: ctrl.signal}),
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: {"Content-Type": "text/plain;charset=utf-8"},
@@ -951,25 +960,30 @@ async function syncCloudSajos(){
     const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
     let listUpdated = false;
 
+    const addSajoAndCenter = (sName, cName, cCode, ts) => {
+      sName = String(sName || "").trim();
+      cName = String(cName || "").trim();
+      cCode = String(cCode || "").trim();
+      if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
+        custom.push(sName);
+        listUpdated = true;
+      }
+      if(sName && cName && cCode){
+        const key = 'sajo_' + sName + '_centers';
+        const localList = JSON.parse(localStorage.getItem(key) || '[]');
+        if(!localList.some(x => x.code === cCode)){
+          localList.push({name: cName, code: cCode, createdAt: ts || new Date().toISOString()});
+          localStorage.setItem(key, JSON.stringify(localList));
+        }
+      }
+    };
+
     try{
       const dataC = await resCenters.json();
       if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
         state.con.centers = dataC.centers;
         dataC.centers.forEach(c => {
-          const sName = String(c.sajoName || "").trim();
-          const cName = String(c.centerName || c.name || "").trim();
-          const cCode = String(c.centerCode || "").trim();
-          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
-            custom.push(sName); listUpdated = true;
-          }
-          if(sName && cName && cCode){
-            const key = 'sajo_' + sName + '_centers';
-            const localList = JSON.parse(localStorage.getItem(key) || '[]');
-            if(!localList.some(x => x.code === cCode)){
-              localList.push({name: cName, code: cCode, createdAt: c.updatedAt || new Date().toISOString()});
-              localStorage.setItem(key, JSON.stringify(localList));
-            }
-          }
+          addSajoAndCenter(c.sajoName, c.centerName || c.name, c.centerCode, c.updatedAt);
         });
       }
     }catch(_){}
@@ -982,31 +996,24 @@ async function syncCloudSajos(){
           const det = String(l.details || "");
           const mSajo = det.match(/Sajo:\s*([^|]+)/);
           const mCenter = det.match(/Center:\s*([^|]+)/);
-          const sName = mSajo && mSajo[1] ? mSajo[1].trim() : "";
-          const cName = mCenter && mCenter[1] ? mCenter[1].trim() : "";
-          const cCode = String(l.centerCode || "").trim();
-
-          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
-            custom.push(sName); listUpdated = true;
-          }
-          if(sName && cName && cCode){
-            const key = 'sajo_' + sName + '_centers';
-            const localList = JSON.parse(localStorage.getItem(key) || '[]');
-            if(!localList.some(x => x.code === cCode)){
-              localList.push({name: cName, code: cCode, createdAt: l.timestamp || new Date().toISOString()});
-              localStorage.setItem(key, JSON.stringify(localList));
-            }
-          }
+          addSajoAndCenter(
+            mSajo && mSajo[1] ? mSajo[1] : "",
+            mCenter && mCenter[1] ? mCenter[1] : "",
+            l.centerCode,
+            l.timestamp
+          );
         });
       }
     }catch(_){}
 
     if(listUpdated) localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
-    _sajoSyncedOnce = true;
   }catch(_){}
+
+  clearTimeout(safetyTimer);
   state.sajoSyncing = false;
-  if(!centerCode) render();
+  render();
 }
+
 
 /* ============================================================
    CLOUD — load & save
