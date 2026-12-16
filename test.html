@@ -1567,7 +1567,7 @@ function buildConsolidationHTML(){
   if(!filteredCenters.length) return toolbar
     + "<div class='con-loading' style='color:#64748b'>📭 આ સેજા (" + con.selSajo + ") માટે કોઈ કેન્દ્ર data નથી</div>";
 
-  const rows = filteredCenters.map(c => {
+    const rows = filteredCenters.map(c => {
     const mu  = calcMonthUsage(con.selY, con.selM, c.ben || {});
     const inv = normalizeInv(c.inv || {});
     const closing = {};
@@ -1576,8 +1576,9 @@ function buildConsolidationHTML(){
       const opening = (iv.o || 0) + (iv.r || 0);
       closing[it.id] = opening - (mu[it.id] || 0) / 1000;
     });
-    return { code: c.centerCode, sajo: getCenterSajo(c), hasPin: c.hasPin, mu, closing };
+    return { code: c.centerCode, sajo: getCenterSajo(c), hasPin: c.hasPin, pin: c.pin, mu, closing };
   }).sort((a,b) => b.mu.totalN - a.mu.totalN);
+
 
   const grand = { totalN:0, days:0 };
   ITEMS.forEach(it => {
