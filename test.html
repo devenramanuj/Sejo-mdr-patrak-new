@@ -103,7 +103,7 @@ body{
 /* === FLOATING HELP BUTTON === */
 .fab-help{
   position:fixed;
-  bottom:86px;
+  bottom:94px;
   right:14px;
   background:linear-gradient(135deg,#0d9488,#0f766e);
   color:#fff;
@@ -211,7 +211,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9;transition:all .3s;cursor:pointer}
 .sync-status.syncing{color:#2563a8;background:#dbeafe}
 .sync-status.error{color:#cc3d3d;background:#fee2e2}
-.setup-box{max-width:400px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
+.setup-box{max-width:400px;margin:24px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
 .setup-box h2{color:#1a3c5e;margin-bottom:10px;font-size:18px}
 .setup-box input{width:100%;padding:10px;font-size:16px;text-align:center;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:15px;font-family:inherit;font-weight:700}
 .setup-box button{background:#2563a8;color:#fff;border:none;padding:10px 20px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
@@ -287,6 +287,8 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .con-table tr.con-avg td.con-c1{background:#f0fdf4 !important;color:#166534}
 .btn-del-log{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;padding:3px 7px !important;font-size:11px !important;font-weight:700;cursor:pointer;min-height:auto !important;min-width:auto !important}
 .btn-del-log:hover{background:#fecaca}
+.btn-reset-pin{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:3px 8px !important;font-size:10.5px !important;font-weight:700;cursor:pointer;min-height:auto !important;min-width:auto !important}
+.btn-reset-pin:hover{background:#fde68a}
 @media (max-width:600px){
   .header h1{font-size:15px}
   .inv-grid{grid-template-columns:repeat(2,1fr)}
@@ -296,7 +298,7 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   th,td{padding:5px 4px}
 }
 @media (hover:none) and (pointer:coarse){
-  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log):not(.sajo-center-chip):not(.btn-carry-bal):not(.fab-help), input[type="button"], input[type="submit"]{
+  button:not(.dimple-nav button):not(.logout-btn):not(.zoom-btn):not(.zoom-reset):not(.admin-msg-ack):not(.msg-chip):not(.btn-del-log):not(.btn-reset-pin):not(.sajo-center-chip):not(.btn-carry-bal):not(.fab-help), input[type="button"], input[type="submit"]{
     padding: 12px 16px !important;
     font-size: 16px !important;
     min-height: 44px;
@@ -346,7 +348,7 @@ input, textarea, button, a{
   <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0;"></div>
 </div>
 
-<!-- === FLOATING HELP BUTTON (નંબર વગર ડાયરેક્ટ Admin ને મેસેજ) === -->
+<!-- === FLOATING HELP BUTTON === -->
 <button class="fab-help" id="btnOpenHelp">❓ મદદ</button>
 
 <!-- === DIMPLE LIQUID MENU === -->
@@ -365,7 +367,6 @@ input, textarea, button, a{
   <span id="queueCount" style="display:none;margin-left:6px;background:rgba(0,0,0,.2);padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700">📤 <span id="queueNum">0</span> pending</span>
 </div>
 
-<!-- === ADMIN MESSAGE BANNER === -->
 <div id="adminMsgArea"></div>
 
 <div id="app">
@@ -377,10 +378,10 @@ input, textarea, button, a{
 
 <script>
 /* ============================================================
-   CONFIG (સુરક્ષિત — પાસવર્ડ સર્વર પર ચેક થાય છે)
+   CONFIG
 ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
-const INBOX_TAG = "[FROM_CENTER]"; // બહેનો તરફથી Admin ને આવતા મેસેજની ઓળખ
+const INBOX_TAG = "[FROM_CENTER]";
 
 /* ============================================================
    HIDDEN / DELETED LOGS HELPER
@@ -453,7 +454,13 @@ function normalizeInv(invObj){
 /* ============================================================
    STATE & SMART CENTER NAME NORMALIZER
 ============================================================ */
-const DEFAULT_SAJO_LIST = ['આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા'];
+const DEFAULT_SAJO_LIST = [
+  'આકરૂ', 'ધંધુકા', 'વાગડ', 'હડાળા',
+  'ભીંડા', 'સૂર્યઘોડા', 'Makni', 'બહાદરપુર',
+  'પાંધરા', 'સંધાણા', 'મોટી બુમડી', 'અમરોલી',
+  'Dumali', 'Motimumli'
+];
+
 function getSavedSajos(){
   const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
   const cloudSajos = (typeof state !== 'undefined' && state.con && Array.isArray(state.con.centers))
@@ -521,19 +528,49 @@ function getCenterSajo(c){
 function getCentersForSajo(sajo){
   if(!sajo || sajo === "__NEW__") return [];
   const byCode = new Map();
+  const targetNorm = normalizeCenterKey(sajo);
+  const targetPref = sajoPrefix(sajo);
+
+  const isSameSajo = (sName, cCode) => {
+    if(sName){
+      if(sName === sajo || normalizeCenterKey(sName) === targetNorm) return true;
+    }
+    const pref = String(cCode || "").split("-")[0];
+    return pref && pref === targetPref;
+  };
+
   try {
     const localList = JSON.parse(localStorage.getItem('sajo_' + sajo + '_centers') || '[]');
     localList.forEach(c => { if(c && c.code && c.name) byCode.set(c.code, c.name); });
   } catch(_){}
+
   if(state && state.con && Array.isArray(state.con.centers)){
     state.con.centers.forEach(c => {
-      if(getCenterSajo(c) === sajo && c.centerCode){
+      if(c.centerCode && isSameSajo(c.sajoName, c.centerCode)){
         const nm = c.centerName || c.name;
         if(nm) byCode.set(c.centerCode, nm);
       }
     });
   }
-  return Array.from(byCode.entries()).map(([code, name]) => ({code, name})).sort((a,b) => a.name.localeCompare(b.name, 'gu'));
+
+  const hiddenSet = getHiddenLogIds();
+  if(state && Array.isArray(state.logData)){
+    state.logData.forEach(l => {
+      if(!l || !l.centerCode || hiddenSet.has(String(l.timestamp) + "|" + String(l.centerCode))) return;
+      const det = String(l.details || "");
+      const mSajo = det.match(/Sajo:\s*([^|]+)/);
+      const mCenter = det.match(/Center:\s*([^|]+)/);
+      const sName = mSajo && mSajo[1] ? mSajo[1].trim() : "";
+      const cName = mCenter && mCenter[1] ? mCenter[1].trim() : "";
+      if(cName && isSameSajo(sName, l.centerCode) && !byCode.has(l.centerCode)){
+        byCode.set(l.centerCode, cName);
+      }
+    });
+  }
+
+  return Array.from(byCode.entries())
+    .map(([code, name]) => ({code, name}))
+    .sort((a,b) => a.name.localeCompare(b.name, 'gu'));
 }
 
 function getCenterNameMap(){
@@ -572,6 +609,8 @@ function formatCenterDisplay(code, nameMap){
 let currentSajo = localStorage.getItem('current_sajo') || '';
 let centerCode = localStorage.getItem("anganwadi_center_code") || "";
 let currentCenterName = localStorage.getItem("anganwadi_center_name") || "";
+let currentCenterPin = localStorage.getItem("anganwadi_center_pin") || "";
+
 let state = {
   inv: normalizeInv(DEFAULT_INV),
   ben: {},
@@ -581,6 +620,7 @@ let state = {
   helpOpen: false,
   helpSending: false,
   sajoSyncing: false,
+  pinModal: null, // { mode: 'verify'|'create', sajo, name, code, err:'', loading:false }
   tab:0,
   calY: new Date().getFullYear(),
   calM: new Date().getMonth(),
@@ -627,7 +667,7 @@ async function cloudSaveWithRetry(data, retries = 3){
     try{
       setStatus(`⏳ Cloud save (${attempt}/${retries})...`, "#2563a8");
       const ctrl = new AbortController();
-      const tid = setTimeout(()=>ctrl.abort(), 8000);
+      const tid = setTimeout(()=>ctrl.abort(), 12000);
       const map = getCenterNameMap();
       const cName = currentCenterName || map[centerCode] || "";
       
@@ -639,6 +679,7 @@ async function cloudSaveWithRetry(data, retries = 3){
           centerCode: centerCode,
           centerName: cName,
           sajoName: currentSajo,
+          pin: currentCenterPin,
           inv: data.inv,
           ben: data.ben
         }),
@@ -753,7 +794,6 @@ function setStatus(msg, color="#1b8f57"){
 function renderAdminMsgBanner(){
   const area = document.getElementById("adminMsgArea");
   if(!area) return;
-  // બહેને પોતે મોકલેલા [FROM_CENTER] મેસેજ બહેનને બેનર તરીકે ન બતાવવા
   const visibleMsgs = (state.unreadMsgs || []).filter(m => !String(m.message || "").startsWith(INBOX_TAG));
   if(!centerCode || !visibleMsgs.length){
     area.innerHTML = "";
@@ -789,7 +829,6 @@ async function acknowledgeMessage(msgId){
   }catch(_){}
 }
 
-// બહેન તરફથી Admin ને ડાયરેક્ટ મેસેજ મોકલવો
 async function sendHelpMessageFromCenter(){
   const txtEl = document.getElementById("helpMsgInput");
   const nameEl = document.getElementById("helpGuestCenter");
@@ -894,20 +933,29 @@ async function fetchMessageHistory(silent=false){
 }
 
 /* ============================================================
-   CLOUD SAJO & CENTER AUTO-SYNC
+   CLOUD SAJO & CENTER AUTO-SYNC (60s ટાઈમઆઉટ)
 ============================================================ */
 const _hasURL = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_URL");
 let _sajoSyncedOnce = false;
 
 async function syncCloudSajos(){
-  if(!_hasURL || !isOnline || state.sajoSyncing) return;
+  if(_sajoSyncedOnce || !_hasURL || !isOnline || state.sajoSyncing) return;
+  _sajoSyncedOnce = true;
   state.sajoSyncing = true;
-  if(!centerCode) render();
+  render();
+
+  const safetyTimer = setTimeout(() => {
+    if(state.sajoSyncing){
+      state.sajoSyncing = false;
+      render();
+    }
+  }, 62000);
+
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 12000);
-    const [resCenters, resLogs] = await Promise.all([
-      fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`, {signal: ctrl.signal}),
+    const tid  = setTimeout(()=>ctrl.abort(), 60000);
+    const [r1, r2] = await Promise.allSettled([
+      fetch(`${APPS_SCRIPT_URL}?action=getAllCenters&t=${Date.now()}`, {signal: ctrl.signal}),
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: {"Content-Type": "text/plain;charset=utf-8"},
@@ -917,64 +965,180 @@ async function syncCloudSajos(){
     ]);
     clearTimeout(tid);
 
+    const resCenters = r1.status === "fulfilled" ? r1.value : null;
+    const resLogs    = r2.status === "fulfilled" ? r2.value : null;
+
     const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
     let listUpdated = false;
 
-    try{
-      const dataC = await resCenters.json();
-      if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
-        state.con.centers = dataC.centers;
-        dataC.centers.forEach(c => {
-          const sName = String(c.sajoName || "").trim();
-          const cName = String(c.centerName || c.name || "").trim();
-          const cCode = String(c.centerCode || "").trim();
-          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
-            custom.push(sName); listUpdated = true;
-          }
-          if(sName && cName && cCode){
-            const key = 'sajo_' + sName + '_centers';
-            const localList = JSON.parse(localStorage.getItem(key) || '[]');
-            if(!localList.some(x => x.code === cCode)){
-              localList.push({name: cName, code: cCode, createdAt: c.updatedAt || new Date().toISOString()});
-              localStorage.setItem(key, JSON.stringify(localList));
-            }
-          }
-        });
+    const addSajoAndCenter = (sName, cName, cCode, ts) => {
+      sName = String(sName || "").trim();
+      cName = String(cName || "").trim();
+      cCode = String(cCode || "").trim();
+      if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
+        custom.push(sName);
+        listUpdated = true;
       }
-    }catch(_){}
-
-    try{
-      const dataL = await resLogs.json();
-      if(dataL && Array.isArray(dataL.data)){
-        state.logData = dataL.data;
-        dataL.data.forEach(l => {
-          const det = String(l.details || "");
-          const mSajo = det.match(/Sajo:\s*([^|]+)/);
-          const mCenter = det.match(/Center:\s*([^|]+)/);
-          const sName = mSajo && mSajo[1] ? mSajo[1].trim() : "";
-          const cName = mCenter && mCenter[1] ? mCenter[1].trim() : "";
-          const cCode = String(l.centerCode || "").trim();
-
-          if(sName && !DEFAULT_SAJO_LIST.includes(sName) && !custom.includes(sName)){
-            custom.push(sName); listUpdated = true;
-          }
-          if(sName && cName && cCode){
-            const key = 'sajo_' + sName + '_centers';
-            const localList = JSON.parse(localStorage.getItem(key) || '[]');
-            if(!localList.some(x => x.code === cCode)){
-              localList.push({name: cName, code: cCode, createdAt: l.timestamp || new Date().toISOString()});
-              localStorage.setItem(key, JSON.stringify(localList));
-            }
-          }
-        });
+      if(sName && cName && cCode){
+        const key = 'sajo_' + sName + '_centers';
+        const localList = JSON.parse(localStorage.getItem(key) || '[]');
+        if(!localList.some(x => x.code === cCode)){
+          localList.push({name: cName, code: cCode, createdAt: ts || new Date().toISOString()});
+          localStorage.setItem(key, JSON.stringify(localList));
+        }
       }
-    }catch(_){}
+    };
+
+    if(resCenters){
+      try{
+        const dataC = await resCenters.json();
+        if(dataC && dataC.status === "ok" && Array.isArray(dataC.centers)){
+          state.con.centers = dataC.centers;
+          dataC.centers.forEach(c => {
+            addSajoAndCenter(c.sajoName, c.centerName || c.name, c.centerCode, c.updatedAt);
+          });
+        }
+      }catch(_){}
+    }
+
+    if(resLogs){
+      try{
+        const dataL = await resLogs.json();
+        if(dataL && Array.isArray(dataL.data)){
+          state.logData = dataL.data;
+          dataL.data.forEach(l => {
+            const det = String(l.details || "");
+            const mSajo = det.match(/Sajo:\s*([^|]+)/);
+            const mCenter = det.match(/Center:\s*([^|]+)/);
+            addSajoAndCenter(
+              mSajo && mSajo[1] ? mSajo[1] : "",
+              mCenter && mCenter[1] ? mCenter[1] : "",
+              l.centerCode,
+              l.timestamp
+            );
+          });
+        }
+      }catch(_){}
+    }
 
     if(listUpdated) localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
-    _sajoSyncedOnce = true;
   }catch(_){}
+
+  clearTimeout(safetyTimer);
   state.sajoSyncing = false;
-  if(!centerCode) render();
+  render();
+}
+
+/* ============================================================
+   PIN AUTHENTICATION & LOGIN FLOW
+============================================================ */
+async function initiateCenterLogin(sajo, finalName, finalCode){
+  if(!_hasURL || !isOnline){
+    // Offline fallback
+    completeLogin(sajo, finalName, finalCode, "", false);
+    return;
+  }
+
+  state.pinModal = { mode: 'checking', sajo, name: finalName, code: finalCode, err: '', loading: true };
+  render();
+
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 15000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?centerCode=${encodeURIComponent(finalCode)}&t=${Date.now()}`, {signal: ctrl.signal});
+    clearTimeout(tid);
+    const data = await res.json();
+
+    if(data.status === "need_pin"){
+      state.pinModal = { mode: 'verify', sajo, name: finalName, code: finalCode, err: '', loading: false };
+    } else if(data.status === "need_new_pin"){
+      state.pinModal = { mode: 'create', sajo, name: finalName, code: finalCode, err: '', loading: false };
+    } else {
+      // જો જૂનું Code.gs હોય જેમાં હજી PIN ફીચર નથી, તો સીધું લોગિન થવા દો
+      state.pinModal = null;
+      completeLogin(sajo, finalName, finalCode, "", data.status === "new_user");
+      return;
+    }
+  }catch(e){
+    state.pinModal = null;
+    alert("⚠️ સર્વર સાથે સંપર્ક થઈ શક્યો નહીં, ફરી પ્રયાસ કરો.");
+  }
+  render();
+}
+
+async function submitPinModal(){
+  const pm = state.pinModal;
+  if(!pm) return;
+  const p1 = (document.getElementById("pinInput1")?.value || "").trim();
+  const p2 = (document.getElementById("pinInput2")?.value || "").trim();
+
+  if(!/^\d{4}$/.test(p1)){
+    pm.err = "⚠️ ફક્ત 4 અંકનો PIN (દા.ત. 1234) લખો!";
+    render();
+    return;
+  }
+
+  if(pm.mode === 'create'){
+    if(p1 !== p2){
+      pm.err = "❌ બંને PIN સરખા નથી! ફરીથી લખો.";
+      render();
+      return;
+    }
+  }
+
+  pm.loading = true;
+  pm.err = "";
+  render();
+
+  try{
+    const ctrl = new AbortController();
+    const tid  = setTimeout(()=>ctrl.abort(), 15000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?centerCode=${encodeURIComponent(pm.code)}&pin=${encodeURIComponent(p1)}&t=${Date.now()}`, {signal: ctrl.signal});
+    clearTimeout(tid);
+    const data = await res.json();
+
+    if(data.status === "wrong_pin"){
+      pm.loading = false;
+      pm.err = data.msg || "❌ ખોટો PIN! ફરી પ્રયાસ કરો.";
+      render();
+      return;
+    }
+
+    const isNew = (data.status === "new_user");
+    const savedSajo = pm.sajo, savedName = pm.name, savedCode = pm.code;
+    state.pinModal = null;
+    completeLogin(savedSajo, savedName, savedCode, p1, isNew);
+  }catch(e){
+    pm.loading = false;
+    pm.err = "⚠️ નેટવર્ક એરર, ફરી પ્રયાસ કરો.";
+    render();
+  }
+}
+
+function completeLogin(sajo, finalName, finalCode, pin, isNewLogin){
+  const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
+  if(!custom.includes(sajo) && !DEFAULT_SAJO_LIST.includes(sajo)){
+    custom.push(sajo);
+    localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
+  }
+
+  const key = 'sajo_' + sajo + '_centers';
+  const centers = JSON.parse(localStorage.getItem(key) || '[]');
+  if(!centers.some(c => c.code === finalCode)){
+    centers.push({name: finalName, code: finalCode, createdAt: new Date().toISOString()});
+    localStorage.setItem(key, JSON.stringify(centers));
+  }
+
+  currentSajo = sajo;
+  centerCode = finalCode;
+  currentCenterName = finalName;
+  currentCenterPin = pin || "";
+  localStorage.setItem('current_sajo', sajo);
+  localStorage.setItem('anganwadi_center_code', centerCode);
+  localStorage.setItem('anganwadi_center_name', finalName);
+  localStorage.setItem('anganwadi_center_pin', currentCenterPin);
+  sendLog('LOGIN', `Sajo: ${sajo} | Center: ${finalName}`);
+  bootApp(isNewLogin);
 }
 
 /* ============================================================
@@ -1018,12 +1182,18 @@ async function syncCloud(isNewLogin=false){
   setStatus("⏳ Background sync...","#2563a8");
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 12000);
-    const res  = await fetch(`${APPS_SCRIPT_URL}?centerCode=${encodeURIComponent(centerCode)}`,{signal:ctrl.signal});
+    const tid  = setTimeout(()=>ctrl.abort(), 15000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?centerCode=${encodeURIComponent(centerCode)}&pin=${encodeURIComponent(currentCenterPin)}`,{signal:ctrl.signal});
     clearTimeout(tid);
     
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+
+    if(data.status === "wrong_pin" || data.status === "need_pin"){
+      alert("🔒 આ કેન્દ્રનો PIN બદલાઈ ગયો છે અથવા રીસેટ થયો છે. કૃપા કરીને ફરીથી લોગિન કરો.");
+      forceLogout();
+      return;
+    }
 
     if(data && Array.isArray(data.messages)){
       state.unreadMsgs = data.messages.filter(m => !String(m.message || "").startsWith(INBOX_TAG));
@@ -1044,7 +1214,7 @@ async function syncCloud(isNewLogin=false){
       throw new Error(data.msg || "unknown");
     }
   }catch(e){
-    const msg = e.name === "AbortError" ? "Timeout (12s)" : e.message;
+    const msg = e.name === "AbortError" ? "Timeout (15s)" : e.message;
     setStatus(`⚠️ Sync fail | ${msg}`, "#e67e22");
   }
 }
@@ -1069,7 +1239,7 @@ async function saveState(){
   setStatus("⏳ ક્લાઉડ save...","#2563a8");
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 12000);
+    const tid  = setTimeout(()=>ctrl.abort(), 15000);
     const map = getCenterNameMap();
     const cName = currentCenterName || map[centerCode] || "";
     
@@ -1081,6 +1251,7 @@ async function saveState(){
         centerCode: centerCode,
         centerName: cName,
         sajoName: currentSajo,
+        pin: currentCenterPin,
         inv: state.inv, 
         ben: state.ben
       }),
@@ -1102,6 +1273,25 @@ async function saveState(){
     addToSyncQueue(dataToSave);
     setStatus(`⚠️ Cloud fail: ${msg} | Queued (${syncQueue.length})`,"#f59e0b");
   }
+}
+
+function forceLogout(){
+  localStorage.removeItem("anganwadi_center_code");
+  localStorage.removeItem("anganwadi_center_name");
+  localStorage.removeItem("anganwadi_center_pin");
+  centerCode="";
+  currentCenterName="";
+  currentCenterPin="";
+  state.unreadMsgs=[];
+  state.inv=normalizeInv(DEFAULT_INV);
+  state.ben={};
+  invalidateCache();
+  const bar=document.getElementById("centerInfoBar"), btn=document.getElementById("btnLogoutHeader");
+  if(bar){bar.style.display="none";bar.innerHTML="";}
+  if(btn) btn.style.display="none";
+  document.getElementById("nav").style.display="none";
+  _sajoSyncedOnce = false;
+  render();
 }
 
 /* ============================================================
@@ -1146,8 +1336,8 @@ function showHeaderInfo(){
   if(bar && centerCode){
     bar.style.display="block";
     bar.innerHTML = cName
-      ? `🏢 કેન્દ્ર: <b style="color:#f39c12">${cName}</b> <span style="opacity:.8">(${centerCode})</span>`
-      : `🏢 કેન્દ્ર: <b style="color:#f39c12">${centerCode}</b>`;
+      ? `🏢 કેન્દ્ર: <b style="color:#f39c12">${cName}</b> <span style="opacity:.8">(${centerCode})</span> 🔒`
+      : `🏢 કેન્દ્ર: <b style="color:#f39c12">${centerCode}</b> 🔒`;
   }
   if(btn) btn.style.display = "block";
 }
@@ -1186,11 +1376,11 @@ async function fetchLogs(){
 
 async function fetchAllCenters(silent=false){
   if(!_hasURL){ if(!silent){ state.con.error = "Offline Test Mode માં Cloud URL સેટ નથી."; render(); } return; }
-  if(!silent){ state.con.loading = true; state.con.error = ""; render(); setStatus("⏳ બધા centers લોડ...","#2563a8"); }
+  if(!silent){ state.con.loading = true; state.con.error = ""; render(); setStatus("⏳ બધા centers લોડ થાય છે...","#2563a8"); }
   try{
     const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 20000);
-    const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters`,{signal:ctrl.signal});
+    const tid  = setTimeout(()=>ctrl.abort(), 60000);
+    const res  = await fetch(`${APPS_SCRIPT_URL}?action=getAllCenters&t=${Date.now()}`,{signal:ctrl.signal});
     clearTimeout(tid);
     const data = await res.json();
     if(data.status==="ok"){
@@ -1207,12 +1397,36 @@ async function fetchAllCenters(silent=false){
       if(!silent) setStatus(`✅ ${state.con.centers.length} centers loaded`);
     } else { throw new Error(data.msg||"unknown"); }
   }catch(e){
-    if(!silent){ state.con.error = e.name==="AbortError"?"Timeout (20s)":e.message; setStatus("❌ Consolidation fail","#cc3d3d"); }
+    if(!silent){ state.con.error = e.name==="AbortError"?"Timeout (60s)":e.message; setStatus("❌ Consolidation fail","#cc3d3d"); }
   }
   if(!silent) state.con.loading = false;
   render();
 }
 
+async function resetCenterPin(targetCode, targetName){
+  if(!confirm(`🔓 શું તમારે "${targetName}" (${targetCode}) નો PIN રીસેટ કરવો છે?\n\nરીસેટ કર્યા પછી તે કેન્દ્રની બહેન પહેલીવાર લોગિન કરશે ત્યારે નવો 4-અંકનો PIN સેટ કરી શકશે.`)) return;
+  setStatus("⏳ PIN રીસેટ થાય છે...", "#2563a8");
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({ action: "RESET_PIN", centerCode: targetCode })
+    });
+    const data = await res.json();
+    if(data.status === "ok"){
+      setStatus(`✅ ${targetName} નો PIN રીસેટ થઈ ગયો!`, "#1b8f57");
+      await fetchAllCenters(true);
+    } else {
+      alert("❌ " + (data.msg || "PIN reset failed"));
+    }
+  }catch(e){
+    alert("⚠️ નેટવર્ક એરર!");
+  }
+}
+
+/* ============================================================
+   ADMIN MESSAGE & CONSOLIDATION HTML
+============================================================ */
 function buildAdminMessageHTML(){
   const nameMap = getCenterNameMap();
   const codeSet = new Set();
@@ -1228,8 +1442,8 @@ function buildAdminMessageHTML(){
 
   const templates = [
     "બેન, તમે ઊઘડતી સિલક ગ્રામમાં નાખી છે, તે કિલોમાં નાખો.",
-    "બેન, આજની દૈનિક લાભાર્થી હાજરી એપમાં અપડેટ કરી દેજો.",
-    "બેન, આ મહિનાનું પત્રક-૪ અને સ્થાનિક ખર્ચ બિલ ચેક કરી લો."
+    "બેન, તમારા કેન્દ્રનો PIN રીસેટ કરી દીધો છે. હવે નવો 4-અંકનો PIN સેટ કરી લો.",
+    "બેન, આજની દૈનિક લાભાર્થી હાજરી એપમાં અપડેટ કરી દેજો."
   ];
 
   const allMsgs = (state.adminMsgHistory || []).slice().reverse();
@@ -1323,7 +1537,6 @@ function buildConsolidationHTML(){
         "<option value='" + s + "'" + (s===con.selSajo?" selected":"") + ">" + s + "</option>"
       ).join("");
 
-
   const yOpts = [con.selY-1, con.selY, con.selY+1].map(y =>
     "<option value='" + y + "'" + (y===con.selY?" selected":"") + ">" + y + "</option>"
   ).join("");
@@ -1363,7 +1576,7 @@ function buildConsolidationHTML(){
       const opening = (iv.o || 0) + (iv.r || 0);
       closing[it.id] = opening - (mu[it.id] || 0) / 1000;
     });
-    return { code: c.centerCode, sajo: getCenterSajo(c), mu, closing };
+    return { code: c.centerCode, sajo: getCenterSajo(c), hasPin: c.hasPin, mu, closing };
   }).sort((a,b) => b.mu.totalN - a.mu.totalN);
 
   const grand = { totalN:0, days:0 };
@@ -1403,10 +1616,15 @@ function buildConsolidationHTML(){
     const sajoBadge = con.selSajo === "all"
       ? " <span style='background:#ede9fe;color:#5b21b6;border-radius:8px;padding:1px 5px;font-size:9px;margin-left:4px;font-weight:700'>" + r.sajo + "</span>"
       : "";
+    const pinCtrl = r.hasPin
+      ? `<button class="btn-reset-pin" data-reset-pin="${r.code}" data-reset-name="${nameMap[r.code] || r.code}" title="PIN રીસેટ કરો">🔒 Reset PIN</button>`
+      : `<span style="font-size:10px;color:#94a3b8">🔓 બાકી</span>`;
+
     return "<tr>"
       + "<td class='con-c1'>"
       + "<span style='background:#ede9fe;color:#5b21b6;border-radius:10px;padding:1px 6px;font-size:10px;margin-right:4px'>" + (i+1) + "</span>"
       + formatCenterDisplay(r.code, nameMap) + sajoBadge + "</td>"
+      + "<td>" + pinCtrl + "</td>"
       + "<td style='font-weight:700;color:#2563a8'>" + r.mu.days + "</td>"
       + "<td style='font-weight:700;color:#1b8f57'>" + r.mu.totalN + "</td>"
       + "<td style='color:#64748b'>" + (r.mu.days ? fmt(r.mu.totalN/r.mu.days,1) : "—") + "</td>"
@@ -1423,7 +1641,7 @@ function buildConsolidationHTML(){
   const totalLabel = con.selSajo === "all" ? ("Grand Total") : ("Total — " + con.selSajo);
   const totalRow = "<tr class='con-total'>"
     + "<td class='con-c1'>🔢 " + totalLabel + " (" + rows.length + " કેન્દ્ર)</td>"
-    + "<td>" + grand.days + "</td><td>" + grand.totalN + "</td><td>—</td>"
+    + "<td>—</td><td>" + grand.days + "</td><td>" + grand.totalN + "</td><td>—</td>"
     + grandCols + "</tr>";
 
   const avgCols = ITEMS.map(it =>
@@ -1434,13 +1652,14 @@ function buildConsolidationHTML(){
   ).join("");
   const avgRow = "<tr class='con-avg'>"
     + "<td class='con-c1'>📊 સરેરાશ / center</td>"
-    + "<td>" + fmt(grand.days/n,1) + "</td><td>" + fmt(grand.totalN/n,1) + "</td><td>—</td>"
+    + "<td>—</td><td>" + fmt(grand.days/n,1) + "</td><td>" + fmt(grand.totalN/n,1) + "</td><td>—</td>"
     + avgCols + "</tr>";
 
   return toolbar
     + "<div class='con-table-wrap' style='max-height:520px'>"
     + "<table class='con-table'><thead>"
     + "<tr><th class='con-c1' rowspan='2'>🏢 કેન્દ્ર</th>"
+    + "<th rowspan='2'>🔑 PIN</th>"
     + "<th rowspan='2'>દિ.</th><th rowspan='2'>કુળ લ.</th>"
     + "<th rowspan='2'>સ./દિ.</th>"
     + invHeads + "</tr>"
@@ -1485,7 +1704,7 @@ function exportConsolidationCSV(){
 }
 
 /* ============================================================
-   USAGE RULES (પરિપત્ર તા. 23/11/2026 મુજબ - ૭ વસ્તુઓ)
+   USAGE RULES & BILLS
 ============================================================ */
 function calcUsage(dow, n){
   n = Number(n) || 0;
@@ -1582,9 +1801,6 @@ function invalidateCache(){ _muCache = null; _muCacheKey = ""; }
 
 const fmt = (n,d=0) => (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d);
 
-/* ============================================================
-   BILL CALCULATION HELPER
-============================================================ */
 function calcMonthBills(y, m, ben, curMU){
   let fruitBenCount = 0;
   const dim = new Date(y, m+1, 0).getDate();
@@ -1636,8 +1852,49 @@ function calcMonthBills(y, m, ben, curMU){
 }
 
 /* ============================================================
-   RENDER — PAGES
+   RENDER — PAGES & PIN MODAL
 ============================================================ */
+function renderPinModal(){
+  const pm = state.pinModal;
+  if(!pm) return "";
+
+  if(pm.mode === 'checking'){
+    return `<div class="modal-bg">
+      <div class="modal" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">🔒</div>
+        <h3>કેન્દ્રની સુરક્ષા તપાસ...</h3>
+        <p>${pm.name} (${pm.code})</p>
+        <div style="color:#2563a8;font-weight:700;font-size:13px">⏳ કૃપા કરીને રાહ જુઓ...</div>
+      </div>
+    </div>`;
+  }
+
+  const isCreate = (pm.mode === 'create');
+  return `<div class="modal-bg">
+    <div class="modal" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:6px">${isCreate ? '🆕🔑' : '🔒'}</div>
+      <h3>${isCreate ? 'નવો 4-અંકનો PIN બનાવો' : 'કેન્દ્રનો PIN દાખલ કરો'}</h3>
+      <p>
+        <b>${pm.name}</b> (${pm.code})<br>
+        <span style="font-size:11px;color:#0369a1">
+          ${isCreate
+            ? 'તમારા કેન્દ્રનો ડેટા સુરક્ષિત રાખવા માટે કોઈપણ 4 અંકનો PIN બનાવો (અને યાદ રાખો).'
+            : 'આ કેન્દ્ર સુરક્ષિત છે. આગળ વધવા 4-અંકનો PIN લખો.'}
+        </span>
+      </p>
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pinInput1" placeholder="• • • •" style="letter-spacing:8px;font-size:22px">
+      ${isCreate ? `<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pinInput2" placeholder="ફરીથી 4 અંક લખો" style="letter-spacing:4px;font-size:16px">` : ''}
+      ${pm.err ? `<div style="color:#cc3d3d;font-size:12px;font-weight:700;margin-bottom:10px">${pm.err}</div>` : ''}
+      <div class="modal-btns">
+        <button class="btn-cancel" id="btnCancelPin" ${pm.loading ? 'disabled' : ''}>રદ</button>
+        <button class="btn-save" id="btnSubmitPin" ${pm.loading ? 'disabled' : ''}>
+          ${pm.loading ? '⏳...' : (isCreate ? '✅ PIN સેટ કરો' : '🔓 ખોલો')}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
 function renderSetupPage(){
   if(!_sajoSyncedOnce && _hasURL && isOnline && !state.sajoSyncing){
     setTimeout(syncCloudSajos, 50);
@@ -1662,8 +1919,8 @@ function renderSetupPage(){
 
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System</h2>
-    <p style="font-size:11.5px;color:#b91c1c;background:#fef2f2;padding:6px 8px;border-radius:6px;border:1px solid #fecaca;margin-bottom:12px;font-weight:700">
-      ⚠️ ખાસ સૂચના: પહેલા તમારો સાચો <b>સેજો</b> પસંદ કરો અને નીચે યાદીમાંથી તમારું <b>કેન્દ્ર</b> પસંદ કરો (અથવા નવું નામ ગુજરાતીમાં લખો).
+    <p style="font-size:11.5px;color:#0f766e;background:#f0fdfa;padding:6px 8px;border-radius:6px;border:1px solid #99f6e4;margin-bottom:12px;font-weight:700">
+      🔒 દરેક કેન્દ્ર 4-અંકના PIN થી સુરક્ષિત છે. તમારો સેજો અને કેન્દ્ર પસંદ કરી આગળ વધો.
       ${state.sajoSyncing ? '<br><span style="color:#2563a8">🔄 ક્લાઉડ પરથી સેજા લોડ થઈ રહ્યા છે...</span>' : ''}
     </p>
     
@@ -1681,7 +1938,7 @@ function renderSetupPage(){
     <label style="font-size:11px;font-weight:700;color:#1a3c5e;margin-bottom:4px;display:block;text-align:left">🏢 ૨. તમારા કેન્દ્રનું નામ (ગુજરાતીમાં લખો):</label>
     <input type="text" id="centerNameInput" value="${typedCenter}" placeholder="દા.ત. ભલગામડા" autocomplete="off" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13px;box-sizing:border-box;margin-bottom:14px">
     
-    <button id="btnStart" style="width:100%;padding:11px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer">🚀 શરૂ કરો</button>
+    <button id="btnStart" style="width:100%;padding:11px;background:#2563a8;color:#fff;border:none;border-radius:6px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer">🚀 આગળ વધો (PIN)</button>
   </div>`;
 }
 
@@ -2124,7 +2381,7 @@ function renderAdminPage(){
     </div>
     <div class="admin-tabs">
       <button class="admin-tab-btn ${tab==='logs'?'active':''}" id="adminTabLogs">📋 Log Viewer</button>
-      <button class="admin-tab-btn ${tab==='consolidation'?'active':''}" id="adminTabCon">📊 એકત્રીકરણ</button>
+      <button class="admin-tab-btn ${tab==='consolidation'?'active':''}" id="adminTabCon">📊 એકત્રીકરણ / PIN</button>
       <button class="admin-tab-btn ${tab==='messages'?'active':''}" id="adminTabMsg">💬 મેસેજ / પ્રશ્નો</button>
     </div>
     ${tab === 'logs' ? `
@@ -2170,9 +2427,6 @@ function renderModal(){
   </div>`;
 }
 
-/* ============================================================
-   HELP DESK MODAL (નંબર વગર ડાયરેક્ટ Admin ને મેસેજ + માર્ગદર્શન)
-============================================================ */
 function renderHelpModal(){
   if(!state.helpOpen) return "";
   const map = getCenterNameMap();
@@ -2190,14 +2444,14 @@ function renderHelpModal(){
 
       <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:9px;font-size:11.5px;line-height:1.65;color:#334155;margin-bottom:12px">
         <b>📌 ઝડપી સમજ:</b><br>
+        • <b>PIN ભૂલી ગયા છો?</b> નીચે તમારા કેન્દ્રનું નામ લખી Admin ને મેસેજ મોકલો, તમારો PIN રીસેટ થઈ જશે.<br>
         • <b>ઈન્વેન્ટરી:</b> ઊઘડતી અને આવક <b>કિલોગ્રામ (kg)</b> માં નાખો (ગ્રામમાં નહીં).<br>
-        • <b>કેલેન્ડર:</b> જે-તે તારીખ પર ટેપ કરી દૈનિક લાભાર્થી સંખ્યા સેવ કરો.<br>
         • <b>નવો મહિનો:</b> ઈન્વેન્ટરીમાં <b>'🔄 ગયા મહિનાની બંધ સિલક લાવો'</b> દબાવો.
       </div>
 
       <div style="font-size:12.5px;font-weight:800;color:#1a3c5e;margin-bottom:6px">✍️ Admin ને સીધો મેસેજ / પ્રશ્ન મોકલો:</div>
       ${centerHeader}
-      <textarea id="helpMsgInput" rows="3" placeholder="અહીં તમારો પ્રશ્ન લખો (દા.ત. મારા કેન્દ્રનું નામ સુધારવું છે)..." style="width:100%;padding:9px;border:1.5px solid #0d9488;border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:10px;resize:vertical"></textarea>
+      <textarea id="helpMsgInput" rows="3" placeholder="અહીં તમારો પ્રશ્ન લખો (દા.ત. મારા કેન્દ્રનો PIN રીસેટ કરો)..." style="width:100%;padding:9px;border:1.5px solid #0d9488;border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:10px;resize:vertical"></textarea>
 
       <div class="modal-btns">
         <button class="btn-cancel" id="btnCancelHelp">બંધ કરો</button>
@@ -2224,7 +2478,10 @@ function render(){
       document.getElementById("nav").style.display = "none";
       document.getElementById("syncStatus").style.display = "none";
       document.getElementById("adminMsgArea").innerHTML = "";
-      app.innerHTML = renderSetupPage() + renderHelpModal();
+      app.innerHTML = renderSetupPage() + renderPinModal() + renderHelpModal();
+      if(state.pinModal && !state.pinModal.loading){
+        document.getElementById("pinInput1")?.focus();
+      }
       return;
     }
     document.querySelectorAll('#nav button').forEach(b=>{
@@ -2252,7 +2509,7 @@ function render(){
 }
 
 /* ============================================================
-   MODAL HELPERS
+   MODAL & CALENDAR HELPERS
 ============================================================ */
 function openModal(d){ const k=dkf(state.calY,state.calM,d); state.modal={y:state.calY,m:state.calM,d}; state.modalVal=state.ben[k]||""; render(); }
 function closeModal(){ state.modal=null; state.modalVal=""; render(); }
@@ -2508,12 +2765,19 @@ function initReportZoom(){
 document.addEventListener('click', e=>{
   const t=e.target;
 
-  // Help Modal Open / Close / Send
   if(t.id === 'btnOpenHelp'){ state.helpOpen = true; render(); return; }
   if(t.id === 'btnCloseHelp' || t.id === 'btnCancelHelp'){ state.helpOpen = false; render(); return; }
   if(t.id === 'btnSendHelp'){ sendHelpMessageFromCenter(); return; }
 
-  // Admin Quick Reply to Center
+  if(t.id === 'btnCancelPin'){ state.pinModal = null; render(); return; }
+  if(t.id === 'btnSubmitPin'){ submitPinModal(); return; }
+
+  const resetBtn = t.closest('[data-reset-pin]');
+  if(resetBtn){
+    resetCenterPin(resetBtn.dataset.resetPin, resetBtn.dataset.resetName);
+    return;
+  }
+
   const replyChip = t.closest('[data-reply-code]');
   if(replyChip){
     const sel = document.getElementById("msgTargetSelect");
@@ -2591,31 +2855,7 @@ document.addEventListener('click', e=>{
     const finalName = matchedCenter ? matchedCenter.name : rawName;
     const finalCode = matchedCenter ? matchedCenter.code : generateCenterCode(sajo, rawName);
 
-    if(!confirm(`📌 ખાસ કન્ફર્મ કરો:\n\n📍 સેજો: ${sajo}\n🏢 કેન્દ્ર: ${finalName}\n\nશું સેજો અને કેન્દ્ર બંને સાચા છે?`)){
-      return;
-    }
-
-    const custom = JSON.parse(localStorage.getItem('custom_sajo_list') || '[]');
-    if(!custom.includes(sajo) && !DEFAULT_SAJO_LIST.includes(sajo)){
-      custom.push(sajo);
-      localStorage.setItem('custom_sajo_list', JSON.stringify(custom));
-    }
-
-    const key = 'sajo_' + sajo + '_centers';
-    const centers = JSON.parse(localStorage.getItem(key) || '[]');
-    if(!centers.some(c => c.code === finalCode)){
-      centers.push({name: finalName, code: finalCode, createdAt: new Date().toISOString()});
-      localStorage.setItem(key, JSON.stringify(centers));
-    }
-
-    currentSajo = sajo;
-    centerCode = finalCode;
-    currentCenterName = finalName;
-    localStorage.setItem('current_sajo', sajo);
-    localStorage.setItem('anganwadi_center_code', centerCode);
-    localStorage.setItem('anganwadi_center_name', finalName);
-    sendLog('LOGIN', `Sajo: ${sajo} | Center: ${finalName}`);
-    bootApp(true);
+    initiateCenterLogin(sajo, finalName, finalCode);
     return;
   }
 
@@ -2682,20 +2922,7 @@ document.addEventListener('click', e=>{
   if(t.id==='btnLogoutHeader'||t.id==='btnLogout'){
     if(confirm("Logout કરવું છે?")){
       sendLog('LOGOUT',`Logout — ${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : centerCode}`);
-      localStorage.removeItem("anganwadi_center_code");
-      localStorage.removeItem("anganwadi_center_name");
-      centerCode="";
-      currentCenterName="";
-      state.unreadMsgs=[];
-      state.inv=normalizeInv(DEFAULT_INV);
-      state.ben={};
-      invalidateCache();
-      const bar=document.getElementById("centerInfoBar"), btn=document.getElementById("btnLogoutHeader");
-      if(bar){bar.style.display="none";bar.innerHTML="";}
-      if(btn) btn.style.display="none";
-      document.getElementById("nav").style.display="none";
-      _sajoSyncedOnce = false;
-      render();
+      forceLogout();
     } return;
   }
   const navBtn = t.closest('#nav button');
@@ -2744,11 +2971,14 @@ document.addEventListener('change', e=>{
 
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && state.helpOpen){ state.helpOpen=false; render(); return; }
+  if(state.pinModal && !state.pinModal.loading){
+    if(e.key==='Enter'){ e.preventDefault(); submitPinModal(); return; }
+    if(e.key==='Escape'){ state.pinModal=null; render(); return; }
+  }
   if(!state.modal) return;
   if(e.key==='Enter'){e.preventDefault();saveModal();}
   if(e.key==='Escape') closeModal();
 });
-
 
 /* ============================================================
    BOOT
@@ -2770,7 +3000,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.4.9';
+const CURRENT_VERSION='3.6.0';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
