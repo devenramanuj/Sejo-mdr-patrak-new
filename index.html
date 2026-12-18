@@ -258,12 +258,27 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .zoomable-outer{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
 .zoomable-inner{display:block;min-width:100%;zoom:1}
 @media print{
-  .header,.actions,.dimple-nav,.report-tabs,.cal-head button,.sync-status,.admin-msg-banner,.fab-help{display:none !important}
-  body{background:#fff;padding-bottom:0}
-  .card{box-shadow:none;border:1px solid #000}
-  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  tr.sun-row td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page { size: landscape; margin: 8mm; }
+  .header, .actions, .dimple-nav, .report-tabs, .cal-head, .sync-status,
+  .admin-msg-banner, .fab-help, .zoom-toolbar, .footer, footer,
+  #btnPDF, #btnExport, #btnImport, #btnLogout {
+    display: none !important;
+  }
+  body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  .container { max-width: 100% !important; padding: 0 !important; }
+  .card { box-shadow: none !important; border: none !important; margin: 0 !important; }
+  .section-head { background: #1a3c5e !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .zoomable-outer { overflow: visible !important; max-height: none !important; }
+  .zoomable-inner { zoom: 0.72 !important; }
+  #zoom2Outer { page-break-before: always; margin-top: 10px; }
+  #zoom2Inner { zoom: 1 !important; }
+  h4 { page-break-before: always; }
+  table { width: 100% !important; min-width: 0 !important; font-size: 9px !important; }
+  th, td { position: static !important; padding: 3px 2px !important; }
+  th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr.sun-row td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
 .admin-tabs{display:flex;gap:0;border-bottom:2px solid #d1dce8}
 .admin-tab-btn{flex:1;padding:10px;border:none;background:#f8fafc;color:#475569;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
 .admin-tab-btn.active{background:#fff;color:#5b21b6;border-bottom-color:#5b21b6}
