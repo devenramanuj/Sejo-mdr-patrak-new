@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f2442" />
-<meta name="description" content="My Daily Report - Anganwadi Food Tracking App (AWC STOCK 2-Page Clean 3-Level)" />
+<meta name="description" content="My Daily Report - Anganwadi Food Tracking App (AWC STOCK 2-Page Final Test)" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="My Daily Report" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f2442' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-weight='bold'>🌾</text></svg>" />
 <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27/%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline='middle'%20fill='%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22./%22,%22scope%22:%22./%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
-<title>Sajo MDR System — TEST v3.7.2 (AWC STOCK)</title>
+<title>Sajo MDR System — TEST v3.7.3 (AWC STOCK)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +92,7 @@ body{
 .setup-box input,.setup-box select{width:100%;padding:10px;font-size:14px;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:12px;font-family:inherit;font-weight:700}
 .setup-box button{background:#2563a8;color:#fff;border:none;padding:11px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
 tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
+tr.total-row td{background:#fef3c7 !important;font-weight:800;color:#92400e;border-top:1.5px solid #0f172a}
 
 /* === AWC STOCK 2-PAGE CLEAN 3-LEVEL FORMAT === */
 .awc-page{
@@ -112,10 +113,10 @@ tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
 }
 .awc-tbl th,.awc-tbl td{
   border:1px solid #0f172a;
-  padding:5px 7px;
+  padding:4.5px 6px;
   text-align:center;
   white-space:nowrap;
-  line-height:1.3;
+  line-height:1.25;
 }
 .awc-tbl th{
   background:#f1f5f9;
@@ -127,25 +128,71 @@ tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
 .awc-tbl tr.hdr-l1 th{background:#dbeafe;font-size:12px;font-weight:800;border-bottom:1.5px solid #0f172a}
 .awc-tbl tr.hdr-l2 th{background:#f1f5f9;font-size:10.5px}
 .awc-tbl tr.hdr-l3 th{background:#f8fafc;font-size:10px;font-weight:700}
-.awc-tbl .sum-lbl{background:#fef3c7;font-weight:800;text-align:left;padding-left:8px}
 .awc-tbl td.bold-col{font-weight:700;background:#f8fafc}
-.awc-sign{display:flex;justify-content:space-between;margin-top:16px;padding:0 24px;font-size:12px;font-weight:700}
+
+/* === OFFICIAL BOTTOM SUMMARY BOXES (IMAGE 1 & 2) === */
+.sum-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+  justify-content:space-between;
+}
+.sum-box{
+  flex:1;
+  min-width:185px;
+  border-collapse:collapse;
+  font-size:10px;
+}
+.sum-box th,.sum-box td{
+  border:1px solid #0f172a;
+  padding:3px 5px;
+  text-align:center;
+  white-space:nowrap;
+}
+.sum-box th.s-title{
+  background:#e2e8f0;
+  font-weight:800;
+  font-size:11px;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.sum-box th.s-sub{
+  background:#f1f5f9;
+  font-weight:700;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.sum-box td.s-lbl{
+  text-align:left;
+  font-weight:700;
+  background:#f8fafc;
+}
+.sum-box td.s-val{
+  text-align:right;
+  font-weight:700;
+  min-width:44px;
+}
+.awc-sign{display:flex;justify-content:space-between;margin-top:14px;padding:0 24px;font-size:11.5px;font-weight:700}
 
 /* === A3 LANDSCAPE 2-PAGE PRINT CSS === */
 @media print{
-  @page { size: A3 landscape; margin: 5mm 5mm 10mm 5mm; }
+  @page { size: A3 landscape; margin: 5mm 5mm 8mm 5mm; }
   .header, .dimple-nav, .report-tabs, .actions, .sync-status, .cal-head, .footer, .no-print { display:none !important; }
   body { background:#fff !important; padding:0 !important; margin:0 !important; }
   .container { max-width:100% !important; padding:0 !important; margin:0 !important; }
   .card { box-shadow:none !important; border:none !important; margin:0 !important; }
-  .awc-page { border:2px solid #0f172a !important; margin:0 !important; page-break-after:always; break-after:page; }
+  .awc-page { border:2px solid #0f172a !important; margin:0 !important; page-break-after:always; break-after:page; padding:6px !important; }
   .awc-page:last-child { page-break-after:auto; break-after:auto; }
   .awc-scroll { overflow:visible !important; }
-  .awc-tbl { width:100% !important; min-width:0 !important; font-size:7.5px !important; }
-  .awc-tbl th, .awc-tbl td { padding:3.5px 2px !important; white-space:normal !important; }
-  .awc-tbl tr.hdr-l1 th { font-size:8.5px !important; }
-  .awc-tbl tr.hdr-l2 th { font-size:7px !important; }
-  .awc-tbl tr.hdr-l3 th { font-size:6.5px !important; }
+  .awc-tbl { width:100% !important; min-width:0 !important; font-size:7.2px !important; }
+  .awc-tbl th, .awc-tbl td { padding:2.5px 1.5px !important; white-space:normal !important; }
+  .awc-tbl tr.hdr-l1 th { font-size:8px !important; }
+  .awc-tbl tr.hdr-l2 th { font-size:6.8px !important; }
+  .awc-tbl tr.hdr-l3 th { font-size:6.2px !important; }
+  .sum-grid { flex-wrap:nowrap !important; gap:6px !important; margin-top:8px !important; }
+  .sum-box { min-width:0 !important; font-size:7.8px !important; }
+  .sum-box th, .sum-box td { padding:2px 3px !important; }
 }
 .footer{text-align:center;padding:12px;color:#64748b;font-size:11px}
 </style>
@@ -154,7 +201,7 @@ tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
 
 <div class="header">
   <div style="display:flex;align-items:center;justify-content:space-between">
-    <h1 style="flex:1">🌾 Sajo MDR System <span style="font-size:11px;background:#f59e0b;color:#000;padding:1px 6px;border-radius:6px">TEST v3.7.2</span></h1>
+    <h1 style="flex:1">🌾 Sajo MDR System <span style="font-size:11px;background:#f59e0b;color:#000;padding:1px 6px;border-radius:6px">TEST v3.7.3</span></h1>
     <button class="logout-btn" id="btnLogoutHeader" style="display:none">🚪 Logout</button>
   </div>
   <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0"></div>
@@ -172,22 +219,22 @@ tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
 </nav>
 
 <div id="app"></div>
-<div class="footer">My Daily Report © 2026 | Test Build for AWC STOCK 2-Page (3-Level Format)</div>
+<div class="footer">My Daily Report © 2026 | Test Build for AWC STOCK 2-Page (3-Level + Official Summary Boxes)</div>
 
 <script>
 /* ============================================================
    CONFIG & CONSTANTS
 ============================================================ */
 const ITEMS = Object.freeze([
-  {id:"tal",     name:"તલ",          emoji:"⚪", bg:"#f1f5f9", color:"#334155"},
-  {id:"ghau",    name:"ઘઉં/સત્વઆટા", emoji:"🌾", bg:"#fff3cd", color:"#856404"},
+  {id:"tel",     name:"તેલ",         emoji:"🫙", bg:"#ffe0b2", color:"#e65100"},
+  {id:"ghau",    name:"સત્વઆટો/ઘઉં", emoji:"🌾", bg:"#fff3cd", color:"#856404"},
   {id:"chokha",  name:"ચોખા",        emoji:"🍚", bg:"#d1e7dd", color:"#0a3622"},
   {id:"mug",     name:"મગ",          emoji:"🫛", bg:"#dcfce7", color:"#166534"},
   {id:"dal",     name:"તુવેરદાળ",    emoji:"🥣", bg:"#fce4ec", color:"#880e4f"},
   {id:"chana",   name:"ચણા/બેસન",    emoji:"🫘", bg:"#e8d5f5", color:"#5b21b6"},
   {id:"shak",    name:"શાકભાજી",     emoji:"🥬", bg:"#dcfce7", color:"#15803d"},
   {id:"gol",     name:"ગોળ",         emoji:"🟫", bg:"#fef3c7", color:"#92400e"},
-  {id:"tel",     name:"તેલ",         emoji:"🫙", bg:"#ffe0b2", color:"#e65100"}
+  {id:"tal",     name:"તલ",          emoji:"⚪", bg:"#f1f5f9", color:"#334155"}
 ]);
 
 const DAYS_SHORT  = ["ર","સો","મં","બુ","ગુ","શુ","શ"];
@@ -195,9 +242,9 @@ const DAYS_FULL   = ["રવિવાર","સોમવાર","મંગળવ�
 const MONTHS_FULL = ["જાન્યુઆરી","ફેબ્રુઆરી","માર્ચ","એપ્રિલ","મે","જૂન","જુલાઈ","ઓગસ્ટ","સપ્ટેમ્બર","ઓક્ટોબર","નવેમ્બર","ડિસેમ્બર"];
 
 const DEFAULT_INV = {
-  tal:{o:0,r:0,t:0}, ghau:{o:500,r:200,t:0}, chokha:{o:300,r:100,t:0},
+  tel:{o:50,r:20,t:0}, ghau:{o:500,r:200,t:0}, chokha:{o:300,r:100,t:0},
   mug:{o:80,r:30,t:0}, dal:{o:80,r:30,t:0}, chana:{o:80,r:30,t:0},
-  shak:{o:0,r:0,t:0}, gol:{o:0,r:0,t:0}, tel:{o:50,r:20,t:0}
+  shak:{o:0,r:0,t:0}, gol:{o:0,r:0,t:0}, tal:{o:0,r:0,t:0}
 };
 
 function normalizeInv(invObj){
@@ -256,7 +303,7 @@ function fmt(n,d=0){ return (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d); }
 const dkf = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 
 /* ============================================================
-   USAGE CALC (પરિશિષ્ટ ૧ અને ૨ મુજબ)
+   USAGE CALC (ગોળ બપોરના 15g સહિત)
 ============================================================ */
 function calcUsage(dow, n){
   n = Number(n) || 0;
@@ -269,7 +316,7 @@ function calcUsage(dow, n){
   }
   if(dow === 2){ // મંગળ
     u.chanaM=30*n; u.telM=5*n; u.talM=7*n;
-    u.ghauA=50*n; u.dalA=20*n; u.shakA=10*n; u.telA=5*n; u.golA=5*n;
+    u.ghauA=50*n; u.dalA=20*n; u.shakA=10*n; u.telA=5*n; u.golA=15*n;
   }
   if(dow === 3){ // બુધ
     u.ghauM=30*n; u.mugM=10*n; u.telM=5*n; u.talM=5*n; u.golM=10*n;
@@ -305,34 +352,34 @@ function calcMonthUsage(y,m,ben){
 }
 
 /* ============================================================
-   PAGE-1 CONFIG (3-LEVEL: તલ [સવાર 1 + બપોર 3], ઘઉં, ચોખા, મગ, તુવેરદાળ)
+   PAGE-1 CONFIG (પહેલી inventory: તેલ)
 ============================================================ */
 const P1_CONFIG = [
   {
-    id: "tal", title: "તલ",
+    id: "tel", title: "તેલ",
     groups: [
       { lbl: "સવારના ૫ ગ્રામ", subs: [
-        { lbl: "લાભાર્થી", fn: (u,d) => ([3,5].includes(d) && u.talM) ? (u.talM/5) : "" },
-        { lbl: "વપરાશ",   fn: (u,d) => ([3,5].includes(d) && u.talM) ? u.talM : "" }
+        { lbl: "લાભાર્થી", fn: u => u.telM ? (u.telM/5) : "" },
+        { lbl: "વપરાશ",   fn: u => u.telM || "" }
       ]},
       { lbl: "બપોર ના ૫ ગ્રામ", subs: [
-        { lbl: "લાભાર્થી", fn: () => "" },
-        { lbl: "વપરાશ",   fn: () => "" }
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===2 && u.telA) ? (u.telA/5) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===2 && u.telA) ? u.telA : "" }
       ]},
       { lbl: "બપોર ના ૭ ગ્રામ", subs: [
-        { lbl: "લાભાર્થી", fn: () => "" },
-        { lbl: "વપરાશ",   fn: () => "" }
+        { lbl: "લાભાર્થી", fn: (u,d) => ([1,3,4,5].includes(d) && u.telA) ? (u.telA/7) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([1,3,4,5].includes(d) && u.telA) ? u.telA : "" }
       ]},
       { lbl: "બપોર ના ૮ ગ્રામ", subs: [
-        { lbl: "લાભાર્થી", fn: () => "" },
-        { lbl: "વપરાશ",   fn: () => "" }
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===6 && u.telA) ? (u.telA/8) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===6 && u.telA) ? u.telA : "" }
       ]},
-      { lbl: "કુલ વપરાશ", single: true, fn: u => u.tal || "", bold: true },
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.tel || "", bold: true },
       { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
-    id: "ghau", title: "ઘઉં / સત્વઆટા",
+    id: "ghau", title: "સત્વઆટો / ઘઉં",
     groups: [
       { lbl: "સવારના ૩૦ ગ્રામ", subs: [
         { lbl: "લાભાર્થી", fn: u => u.ghauM ? (u.ghauM/30) : "" },
@@ -398,7 +445,7 @@ const P1_CONFIG = [
 ];
 
 /* ============================================================
-   PAGE-2 CONFIG (3-LEVEL: ચણા/બેસન, શાકભાજી, ગોળ, તલ - સવારે જ)
+   PAGE-2 CONFIG (ચણા/બેસન, શાકભાજી, ગોળ [બ.15g], તલ સવારે જ)
 ============================================================ */
 const P2_CONFIG = [
   {
@@ -458,8 +505,8 @@ const P2_CONFIG = [
         { lbl: "લાભાર્થી", fn: (u,d) => ([3,6].includes(d) && u.golM) ? (u.golM/10) : "" },
         { lbl: "વપરાશ",   fn: (u,d) => ([3,6].includes(d) && u.golM) ? u.golM : "" }
       ]},
-      { lbl: "બપોર ના ૫ ગ્રામ", subs: [
-        { lbl: "લાભાર્થી", fn: (u,d) => (d===2 && u.golA) ? (u.golA/5) : "" },
+      { lbl: "બપોર ના ૧૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===2 && u.golA) ? (u.golA/15) : "" },
         { lbl: "વપરાશ",   fn: (u,d) => (d===2 && u.golA) ? u.golA : "" }
       ]},
       { lbl: "કુલ વપરાશ", single: true, fn: u => u.gol || "", bold: true },
@@ -487,25 +534,67 @@ const P2_CONFIG = [
   }
 ];
 
-function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
+/* ============================================================
+   OFFICIAL SUMMARY BOX BUILDER (IMAGE 1 & IMAGE 2)
+============================================================ */
+function buildSummaryBoxHTML(title, id, stockRows, slabRows, totG){
+  const iv = state.inv[id] || {o:0, r:0, t:0};
+  const totalKg = iv.o + iv.r + iv.t;
+  const usedKg  = (totG[id] || 0) / 1000;
+  const saveKg  = totalKg - usedKg;
+
+  const stockVals = {
+    "ઉઘડતો": fmt(iv.o, 3),
+    "આવેલ":  fmt(iv.r, 3),
+    "હેર-ફેર": fmt(iv.t, 3),
+    "કુલ":   fmt(totalKg, 3),
+    "વપરાશ": fmt(usedKg, 3),
+    "બચત":   fmt(saveKg, 3)
+  };
+
+  const maxRows = Math.max(stockRows.length, slabRows.length);
+  let trs = "";
+  for(let i=0; i<maxRows; i++){
+    const sLbl = stockRows[i] || "";
+    const sVal = sLbl ? stockVals[sLbl] : "";
+    const sl   = slabRows[i] || null;
+    trs += `<tr>
+      <td class="s-lbl">${sLbl}</td>
+      <td class="s-val">${sVal}</td>
+      <td class="s-lbl" style="text-align:center">${sl ? sl.lbl : ""}</td>
+      <td class="s-val">${sl ? sl.val : ""}</td>
+    </tr>`;
+  }
+
+  return `<table class="sum-box">
+    <thead>
+      <tr><th colspan="4" class="s-title">${title}</th></tr>
+      <tr><th colspan="2" class="s-sub">જથ્થો (kg)</th><th colspan="2" class="s-sub">લાભાર્થી</th></tr>
+    </thead>
+    <tbody>${trs}</tbody>
+  </table>`;
+}
+
+function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum){
   const runBal = {};
   const totG = {};
   const colSpanMap = {};
+  const slabTotals = {}; // લાભાર્થી સ્લેબના કુલ સરવાળા
   let totalCols = 0;
 
   cfgList.forEach(cfg => {
     const iv = state.inv[cfg.id] || {o:0, r:0, t:0};
     runBal[cfg.id] = iv.o + iv.r + iv.t;
     totG[cfg.id] = 0;
+    slabTotals[cfg.id] = {};
     const span = cfg.groups.reduce((s,g) => s + (g.single ? 1 : g.subs.length), 0);
     colSpanMap[cfg.id] = span;
     totalCols += span;
   });
 
-  // 3-Level Headers: તારીખ | વાર | F | M | કુલ + ઈન્વેન્ટરી
+  // 3-Level Headers
   let h1 = `<th rowspan="3">તારીખ</th><th rowspan="3">વાર</th><th rowspan="3">F</th><th rowspan="3">M</th><th rowspan="3">કુલ</th>`;
-  let h2 = "";
-  let h3 = "";
+  let h2 = "", h3 = "";
   cfgList.forEach(cfg => {
     h1 += `<th colspan="${colSpanMap[cfg.id]}">${cfg.title}</th>`;
     cfg.groups.forEach(g => {
@@ -519,6 +608,7 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
   });
 
   let rows = "";
+  let totalBen = 0;
   for(let d=1; d<=31; d++){
     if(d > dim){
       rows += `<tr><td><b>${d}</b></td><td>—</td><td></td><td></td><td></td>` + `<td></td>`.repeat(totalCols) + `</tr>`;
@@ -526,6 +616,7 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
     }
     const dow = new Date(y, m, d).getDay();
     const n = Number(state.ben[dkf(y, m, d)] || 0);
+    totalBen += n;
     const u = calcUsage(dow, n);
     let colsHtml = "";
     cfgList.forEach(cfg => {
@@ -539,17 +630,107 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
         } else {
           g.subs.forEach(sub => {
             const val = sub.fn(u, dow, runBal[cfg.id]);
+            if(sub.lbl === "લાભાર્થી" && val){
+              slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl] || 0) + Number(val);
+            }
             colsHtml += `<td>${val}</td>`;
           });
         }
       });
     });
-    const dayName = DAYS_SHORT[dow];
-    rows += `<tr class="${dow===0?'sun-row':''}"><td><b>${d}</b></td><td>${dayName}</td><td></td><td></td><td><b>${n||""}</b></td>${colsHtml}</tr>`;
+    rows += `<tr class="${dow===0?'sun-row':''}"><td><b>${d}</b></td><td>${DAYS_SHORT[dow]}</td><td></td><td></td><td><b>${n||""}</b></td>${colsHtml}</tr>`;
   }
 
-  const sumRow = (lbl, fn) => `<tr><td colspan="5" class="sum-lbl">${lbl}</td>` +
-    cfgList.map(cfg => `<td colspan="${colSpanMap[cfg.id]}" style="font-weight:700">${fn(cfg.id)}</td>`).join("") + `</tr>`;
+  // કુલ રો
+  let totalRowCols = "";
+  cfgList.forEach(cfg => {
+    cfg.groups.forEach(g => {
+      if(g.single){
+        if(g.lbl === "કુલ વપરાશ") totalRowCols += `<td>${fmt(totG[cfg.id])}</td>`;
+        else if(g.lbl === "બચત") totalRowCols += `<td>${fmt(runBal[cfg.id],3)}</td>`;
+        else totalRowCols += `<td></td>`;
+      } else {
+        g.subs.forEach(sub => {
+          if(sub.lbl === "લાભાર્થી") totalRowCols += `<td>${slabTotals[cfg.id][g.lbl] || ""}</td>`;
+          else totalRowCols += `<td></td>`;
+        });
+      }
+    });
+  });
+  rows += `<tr class="total-row"><td colspan="4"><b>કુલ</b></td><td><b>${totalBen}</b></td>${totalRowCols}</tr>`;
+
+  // Image 1 & Image 2 મુજબ નીચેની સમરી બોક્સ
+  let summaryHTML = "";
+  if(pageNum === 1){
+    summaryHTML = `<div class="sum-grid">
+      ${buildSummaryBoxHTML("તેલ", "tel",
+        ["ઉઘડતો","આવેલ","હેર-ફેર","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૦૫", val: slabTotals.tel["સવારના ૫ ગ્રામ"]||0},
+          {lbl:"બપોર ૦૫", val: slabTotals.tel["બપોર ના ૫ ગ્રામ"]||0},
+          {lbl:"બપોર ૦૭", val: slabTotals.tel["બપોર ના ૭ ગ્રામ"]||0},
+          {lbl:"બપોર ૦૮", val: slabTotals.tel["બપોર ના ૮ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("સત્વઆટો", "ghau",
+        ["ઉઘડતો","આવેલ","હેર-ફેર","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૩૦", val: slabTotals.ghau["સવારના ૩૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૫૦", val: slabTotals.ghau["બપોર ના ૫૦ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("ચોખા", "chokha",
+        ["ઉઘડતો","આવેલ","હેર-ફેર","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૩૦", val: slabTotals.chokha["સવારના ૩૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૫૦", val: slabTotals.chokha["બપોર ના ૫૦ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("મગ", "mug",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૧૦", val: slabTotals.mug["સવારના ૧૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૧૦", val: slabTotals.mug["બપોર ના ૧૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૧૫", val: slabTotals.mug["બપોર ના ૧૫ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("તુવેરદાળ", "dal",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"બપોર ૧૫", val: slabTotals.dal["બપોર ના ૧૫ ગ્રામ"]||0},
+          {lbl:"બપોર ૨૦", val: slabTotals.dal["બપોર ના ૨૦ ગ્રામ"]||0}
+        ], totG)}
+    </div>`;
+  } else {
+    summaryHTML = `<div class="sum-grid">
+      ${buildSummaryBoxHTML("ચણા / બેસન", "chana",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૧૦", val: slabTotals.chana["સવારના ૧૦ ગ્રામ"]||0},
+          {lbl:"સવાર ૩૦", val: slabTotals.chana["સવારના ૩૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૨૦", val: slabTotals.chana["બપોર ના ૨૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૧૫", val: slabTotals.chana["બપોર ના ૧૫ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("શાકભાજી", "shak",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૧૦", val: slabTotals.shak["સવારના ૧૦ ગ્રામ"]||0},
+          {lbl:"સવાર ૫",  val: slabTotals.shak["સવારના ૫ ગ્રામ"]||0},
+          {lbl:"બપોર ૧૦", val: slabTotals.shak["બપોર ના ૧૦ ગ્રામ"]||0},
+          {lbl:"બપોર ૧૫", val: slabTotals.shak["બપોર ના ૧૫ ગ્રામ"]||0},
+          {lbl:"બપોર ૨૦", val: slabTotals.shak["બપોર ના ૨૦ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("ગોળ", "gol",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"૧૦ ગ્રામ", val: slabTotals.gol["સવારના ૧૦ ગ્રામ"]||0},
+          {lbl:"૧૫ ગ્રામ", val: slabTotals.gol["બપોર ના ૧૫ ગ્રામ"]||0}
+        ], totG)}
+      ${buildSummaryBoxHTML("તલ સવારે જ", "tal",
+        ["ઉઘડતો","આવેલ","કુલ","વપરાશ","બચત"],
+        [
+          {lbl:"સવાર ૦૫", val: slabTotals.tal["સવારના ૫ ગ્રામ"]||0},
+          {lbl:"સવાર ૦૬", val: slabTotals.tal["સવારના ૬ ગ્રામ"]||0},
+          {lbl:"સવાર ૦૭", val: slabTotals.tal["સવારના ૭ ગ્રામ"]||0}
+        ], totG)}
+    </div>`;
+  }
 
   return `<div class="awc-page">
     <div class="awc-hdr">
@@ -567,17 +748,10 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
           <tr class="hdr-l2">${h2}</tr>
           <tr class="hdr-l3">${h3}</tr>
         </thead>
-        <tbody>
-          ${rows}
-          ${sumRow("ઉઘડતો (kg)", id => fmt(state.inv[id].o,3))}
-          ${sumRow("આવેલ (kg)", id => fmt(state.inv[id].r,3))}
-          ${sumRow("હેર-ફેર (kg)", id => fmt(state.inv[id].t,3))}
-          ${sumRow("કુલ જથ્થો (kg)", id => fmt(state.inv[id].o + state.inv[id].r + state.inv[id].t,3))}
-          ${sumRow("વપરાશ (kg)", id => fmt(totG[id]/1000,3))}
-          ${sumRow("બચત (kg)", id => fmt((state.inv[id].o + state.inv[id].r + state.inv[id].t) - totG[id]/1000,3))}
-        </tbody>
+        <tbody>${rows}</tbody>
       </table>
     </div>
+    ${summaryHTML}
     <div class="awc-sign"><span>આંગણવાડી કાર્યકરની સહી</span><span>મુખ્ય સેવિકાની સહી</span></div>
   </div>`;
 }
@@ -588,8 +762,8 @@ function buildAWCPagesHTML(){
   const cLabel = `${currentCenterName || 'ભલગામડા'} (${centerCode || '૦૫'})`;
   const mLabel = `${MONTHS_FULL[m]} ${y}`;
 
-  const p1 = buildConfigTableHTML(P1_CONFIG, "પેઈઝ-૧: માસિક જથ્થા વપરાશ પત્રક (તલ, ઘઉં, ચોખા, મગ, તુવેરદાળ)", y, m, dim, cLabel, mLabel);
-  const p2 = buildConfigTableHTML(P2_CONFIG, "પેઈઝ-૨: માસિક જથ્થા વપરાશ પત્રક (ચણા/બેસન, શાકભાજી, ગોળ, તલ)", y, m, dim, cLabel, mLabel);
+  const p1 = buildConfigTableHTML(P1_CONFIG, "પેઈઝ-૧: માસિક જથ્થા વપરાશ પત્રક (તેલ, સત્વઆટો, ચોખા, મગ, તુવેરદાળ)", y, m, dim, cLabel, mLabel, 1);
+  const p2 = buildConfigTableHTML(P2_CONFIG, "પેઈઝ-૨: માસિક જથ્થા વપરાશ પત્રક (ચણા/બેસન, શાકભાજી, ગોળ, તલ)", y, m, dim, cLabel, mLabel, 2);
   return p1 + p2;
 }
 
@@ -599,7 +773,7 @@ function buildAWCPagesHTML(){
 function renderSetup(){
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System (TEST)</h2>
-    <p style="font-size:12px;color:#475569;margin-bottom:12px">નવા સરકારી <b>AWC STOCK (2-Page, 3-Level)</b> ફોર્મેટનું ટેસ્ટિંગ વર્ઝન</p>
+    <p style="font-size:12px;color:#475569;margin-bottom:12px">નવા સરકારી <b>AWC STOCK (2-Page, 3-Level + Official Summary)</b> વર્ઝન</p>
     <input id="sajoIn" value="${currentSajo}" placeholder="સેજો (દા.ત. ધંધુકા)">
     <input id="cNameIn" value="${currentCenterName}" placeholder="કેન્દ્રનું નામ (દા.ત. ભલગામડા)">
     <input id="cCodeIn" value="${centerCode}" placeholder="કોડ નંબર (દા.ત. ૦૫)">
