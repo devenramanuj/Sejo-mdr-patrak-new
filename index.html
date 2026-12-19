@@ -257,6 +257,8 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .zoom-reset{background:#e2e8f0;color:#475569;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
 .zoomable-outer{overflow:auto;-webkit-overflow-scrolling:touch;width:100%}
 .zoomable-inner{display:block;min-width:100%;zoom:1}
+
+/* === 2-PAGE CLEAN PRINT CSS === */
 @media print{
   @page { size: landscape; margin: 8mm; }
   .header, .actions, .dimple-nav, .report-tabs, .cal-head, .sync-status,
@@ -269,11 +271,11 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
   .card { box-shadow: none !important; border: none !important; margin: 0 !important; }
   .section-head { background: #1a3c5e !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .zoomable-outer { overflow: visible !important; max-height: none !important; }
-  .zoomable-inner { zoom: 0.72 !important; }
+  .zoomable-inner { zoom: 0.65 !important; }
   #zoom2Outer { page-break-before: always; margin-top: 10px; }
   #zoom2Inner { zoom: 1 !important; }
   h4 { page-break-before: always; }
-  table { width: 100% !important; min-width: 0 !important; font-size: 9px !important; }
+  table { width: 100% !important; min-width: 0 !important; font-size: 8.5px !important; }
   th, td { position: static !important; padding: 3px 2px !important; }
   th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   tr.sun-row td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -432,7 +434,7 @@ function updateDimpleMenu(){
 window.addEventListener('resize', updateDimpleMenu);
 
 /* ============================================================
-   CONSTANTS (કુલ ૭ વસ્તુઓ)
+   CONSTANTS (કુલ ૧૦ વસ્તુઓ - પરિશિષ્ટ ૧ અને ૨ મુજબ)
 ============================================================ */
 const ITEMS = Object.freeze([
   {id:"ghau",    name:"ઘઉં",     emoji:"🌾", bg:"#fff3cd", color:"#856404"},
@@ -441,7 +443,10 @@ const ITEMS = Object.freeze([
   {id:"tel",     name:"તેલ",     emoji:"🫙", bg:"#ffe0b2", color:"#e65100"},
   {id:"chana",   name:"ચણા",     emoji:"🫘", bg:"#e8d5f5", color:"#5b21b6"},
   {id:"dal",     name:"દાળ",     emoji:"🥣", bg:"#fce4ec", color:"#880e4f"},
-  {id:"chanadal",name:"ચણાદાળ", emoji:"🟡", bg:"#e0f2fe", color:"#01579b"}
+  {id:"chanadal",name:"ચણાદાળ", emoji:"🟡", bg:"#e0f2fe", color:"#01579b"},
+  {id:"shak",    name:"શાક",     emoji:"🥬", bg:"#dcfce7", color:"#15803d"},
+  {id:"tal",     name:"તલ",      emoji:"⚪", bg:"#f1f5f9", color:"#334155"},
+  {id:"gol",     name:"ગોળ",     emoji:"🟫", bg:"#fef3c7", color:"#92400e"}
 ]);
 const DAYS_SHORT  = ["ર","સો","મં","બુ","ગુ","શુ","શ"];
 const DAYS_TBL    = ["રવિ","સોમ","મંગળ","બુધ","ગુ","શુ","શ"];
@@ -454,7 +459,10 @@ const DEFAULT_INV = {
   tel:{o:50,r:20},
   chana:{o:80,r:30},
   dal:{o:80,r:30},
-  chanadal:{o:80,r:30}
+  chanadal:{o:80,r:30},
+  shak:{o:0,r:0},
+  tal:{o:0,r:0},
+  gol:{o:0,r:0}
 };
 
 function normalizeInv(invObj){
@@ -635,7 +643,7 @@ let state = {
   helpOpen: false,
   helpSending: false,
   sajoSyncing: false,
-  pinModal: null, // { mode: 'verify'|'create', sajo, name, code, err:'', loading:false }
+  pinModal: null,
   tab:0,
   calY: new Date().getFullYear(),
   calM: new Date().getMonth(),
@@ -1049,7 +1057,6 @@ async function syncCloudSajos(){
 ============================================================ */
 async function initiateCenterLogin(sajo, finalName, finalCode){
   if(!_hasURL || !isOnline){
-    // Offline fallback
     completeLogin(sajo, finalName, finalCode, "", false);
     return;
   }
@@ -1069,7 +1076,6 @@ async function initiateCenterLogin(sajo, finalName, finalCode){
     } else if(data.status === "need_new_pin"){
       state.pinModal = { mode: 'create', sajo, name: finalName, code: finalCode, err: '', loading: false };
     } else {
-      // જો જૂનું Code.gs હોય જેમાં હજી PIN ફીચર નથી, તો સીધું લોગિન થવા દો
       state.pinModal = null;
       completeLogin(sajo, finalName, finalCode, "", data.status === "new_user");
       return;
@@ -1582,7 +1588,7 @@ function buildConsolidationHTML(){
   if(!filteredCenters.length) return toolbar
     + "<div class='con-loading' style='color:#64748b'>📭 આ સેજા (" + con.selSajo + ") માટે કોઈ કેન્દ્ર data નથી</div>";
 
-    const rows = filteredCenters.map(c => {
+  const rows = filteredCenters.map(c => {
     const mu  = calcMonthUsage(con.selY, con.selM, c.ben || {});
     const inv = normalizeInv(c.inv || {});
     const closing = {};
@@ -1593,7 +1599,6 @@ function buildConsolidationHTML(){
     });
     return { code: c.centerCode, sajo: getCenterSajo(c), hasPin: c.hasPin, pin: c.pin, mu, closing };
   }).sort((a,b) => b.mu.totalN - a.mu.totalN);
-
 
   const grand = { totalN:0, days:0 };
   ITEMS.forEach(it => {
@@ -1632,10 +1637,9 @@ function buildConsolidationHTML(){
     const sajoBadge = con.selSajo === "all"
       ? " <span style='background:#ede9fe;color:#5b21b6;border-radius:8px;padding:1px 5px;font-size:9px;margin-left:4px;font-weight:700'>" + r.sajo + "</span>"
       : "";
-        const pinCtrl = r.hasPin
+    const pinCtrl = r.hasPin
       ? `<span style="font-weight:800;color:#166534;background:#dcfce7;padding:2px 6px;border-radius:4px;margin-right:4px">🔑 ${r.pin || '****'}</span><button class="btn-reset-pin" data-reset-pin="${r.code}" data-reset-name="${nameMap[r.code] || r.code}" title="PIN રીસેટ કરો">🔄</button>`
       : `<span style="font-size:10px;color:#94a3b8">🔓 બાકી</span>`;
-
 
     return "<tr>"
       + "<td class='con-c1'>"
@@ -1721,7 +1725,7 @@ function exportConsolidationCSV(){
 }
 
 /* ============================================================
-   USAGE RULES & BILLS
+   USAGE RULES & WEEKLY MENU (પરિશિષ્ટ ૧ અને ૨ મુજબ)
 ============================================================ */
 function calcUsage(dow, n){
   n = Number(n) || 0;
@@ -1729,51 +1733,74 @@ function calcUsage(dow, n){
   ITEMS.forEach(it=>{ u[it.id]=0; u[it.id+"M"]=0; u[it.id+"A"]=0; u[it.id+"nM"]=0; u[it.id+"nA"]=0; });
   if(!n || dow === 0) return u;
 
-  if(dow === 1){
+  if(dow === 1){ // સોમવાર
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.telM    = 5*n;  u.telnM    = n;
+    u.shakM   = 10*n; u.shaknM   = n;
+    u.talM    = 6*n;  u.talnM    = n;
+
     u.chokhaA = 50*n; u.chokhanA = n;
     u.mugA    = 10*n; u.mugnA    = n;
     u.dalA    = 15*n; u.dalnA    = n;
+    u.shakA   = 20*n; u.shaknA   = n;
     u.telA    = 7*n;  u.telnA    = n;
   }
-  if(dow === 2){
+  if(dow === 2){ // મંગળવાર
     u.chanadalM = 30*n; u.chanadalnM = n;
     u.telM      = 5*n;  u.telnM      = n;
+    u.talM      = 7*n;  u.talnM      = n;
+
     u.ghauA = 50*n; u.ghaunA = n;
     u.dalA  = 20*n; u.dalnA  = n;
+    u.shakA = 10*n; u.shaknA = n;
     u.telA  = 5*n;  u.telnA  = n;
+    u.golA  = 5*n;  u.golnA  = n;
   }
-  if(dow === 3){
+  if(dow === 3){ // બુધવાર
     u.ghauM   = 30*n; u.ghaunM   = n;
     u.mugM    = 10*n; u.mugnM    = n;
     u.telM    = 5*n;  u.telnM    = n;
+    u.talM    = 5*n;  u.talnM    = n;
+    u.golM    = 10*n; u.golnM    = n;
+
     u.chokhaA = 50*n; u.chokhanA = n;
     u.chanaA  = 20*n; u.chananA  = n;
+    u.shakA   = 10*n; u.shaknA   = n;
     u.telA    = 7*n;  u.telnA    = n;
   }
-  if(dow === 4){
+  if(dow === 4){ // ગુરુવાર
     u.chokhaM   = 30*n; u.chokhanM   = n;
     u.chanadalM = 10*n; u.chanadalnM = n;
     u.telM      = 5*n;  u.telnM      = n;
+    u.talM      = 7*n;  u.talnM      = n;
+
     u.ghauA = 50*n; u.ghaunA = n;
     u.mugA  = 15*n; u.mugnA  = n;
+    u.shakA = 20*n; u.shaknA = n;
     u.telA  = 7*n;  u.telnA  = n;
   }
-  if(dow === 5){
+  if(dow === 5){ // શુક્રવાર
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.chanaM = 10*n; u.chananM = n;
     u.telM   = 5*n;  u.telnM   = n;
-    u.chokhaA = 50*n; u.chokhanA = n;
-    u.dalA    = 20*n; u.dalnA    = n;
-    u.telA    = 7*n;  u.telnA    = n;
+    u.shakM  = 5*n;  u.shaknM  = n;
+    u.talM   = 5*n;  u.talnM   = n;
+
+    u.ghauA = 50*n; u.ghaunA = n;
+    u.dalA  = 20*n; u.dalnA  = n;
+    u.shakA = 10*n; u.shaknA = n;
+    u.telA  = 7*n;  u.telnA  = n;
   }
-  if(dow === 6){
+  if(dow === 6){ // શનિવાર
     u.ghauM  = 30*n; u.ghaunM  = n;
     u.mugM   = 10*n; u.mugnM   = n;
     u.telM   = 5*n;  u.telnM   = n;
+    u.talM   = 7*n;  u.talnM   = n;
+    u.golM   = 10*n; u.golnM   = n;
+
     u.ghauA  = 50*n; u.ghaunA  = n;
-    u.chanaA = 20*n; u.chananA = n;
+    u.chanaA = 15*n; u.chananA = n;
+    u.shakA  = 15*n; u.shaknA  = n;
     u.telA   = 8*n;  u.telnA   = n;
   }
 
@@ -1786,15 +1813,25 @@ const aftU = (id,u) => u[id+"A"] || 0;
 function dayHint(d){
   const h=[
     "🔴 રવિ — રજા (સ+બ બંધ)",
-    "સ:ઘઉ30+તે5 (+ફળ) | બ:ચો50+મગ10+દા15+તે7",
-    "સ:ચદ30+તે5 | બ:ઘઉ50+દા20+તે5",
-    "સ:ઘઉ30+મગ10+તે5 | બ:ચો50+ચ20+તે7",
-    "સ:ચો30+ચદ10+તે5 (+ફળ) | બ:ઘઉ50+મગ15+તે7",
-    "સ:ઘઉ30+ચ10+તે5 | બ:ચો50+દા20+તે7",
-    "સ:ઘઉ30+મગ10+તે5 | બ:ઘઉ50+ચ20+તે8"
+    "સ:ઘઉ30+તે5+શાક10+તલ6 (+ફળ) | બ:ચો50+મગ10+દા15+શાક20+તે7",
+    "સ:ચદ30+તે5+તલ7 | બ:ઘઉ50+દા20+શાક10+તે5+ગોળ5",
+    "સ:ઘઉ30+મગ10+તે5+તલ5+ગોળ10 | બ:ચો50+ચ20+શાક10+તે7",
+    "સ:ચો30+ચદ10+તે5+તલ7 (+ફળ) | બ:ઘઉ50+મગ15+શાક20+તે7",
+    "સ:ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ:ઘઉ50+દા20+શાક10+તે7",
+    "સ:ઘઉ30+મગ10+તે5+તલ7+ગોળ10 | બ:ઘઉ50+ચ15+શાક15+તે8"
   ];
   return h[d] || "";
 }
+
+const WEEKLY_MENU = [
+  { d: 1, day: "સોમવાર",  mor: "વેજીટેબલ મુઠીયા અને ફળ",              aft: "મિક્સ દાળ, ભાત, શાક" },
+  { d: 2, day: "મંગળવાર", mor: "બેસનના ચિલ્લા",                        aft: "વેજીટેબલ દાળ ઢોકળી" },
+  { d: 3, day: "બુધવાર",  mor: "મીઠા પુડલા/ભાખરી/કંસાર અને મગ મસાલા", aft: "વેજીટેબલ ચણા પુલાવ" },
+  { d: 4, day: "ગુરુવાર", mor: "વેજીટેબલ ઢોકળા/હાંડવો/ડંગેલા અને ફળ",  aft: "લચકા મગ અને આલુ-પરાઠા" },
+  { d: 5, day: "શુક્રવાર", mor: "પરાઠા અને ગ્રેવીવાળા ચણા",             aft: "વેજીટેબલ ખીચડી" },
+  { d: 6, day: "શનિવાર",  mor: "મગ મસાલા અને સુખડી",                   aft: "દૂધી-ભાજીના થેપલા અને ગ્રેવીવાળા ચણા" }
+];
+
 const dkf = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 
 let _muCache = null, _muCacheKey = "";
@@ -1985,14 +2022,14 @@ function renderInventoryPage(curMU){
     <div class="card">
       <div class="section-head" style="font-size:12px">📋 ભોજન નિયમ (પરિપત્ર તા. ૨૩/૧૧/૨૦૨૬ — અમલ ૧/૧૨/૨૦૨૬ થી)</div>
       <div class="section-body" style="font-size:11px;line-height:2">
-        <b>સવાર:</b> ઘઉં 30g (સો/બુ/શુ/શ) | ચોખા 30g+ચદ 10g (ગુ) | ચદ 30g (મં) | મગ 10g (બુ/શ) | ચણા 10g (શુ) | તેલ 5g<br>
-        <b>બપોર:</b> ઘઉં/ચોખા 50g | દાળ 15-20g | મગ 10-15g | ચણા 20g | તેલ 5-8g | 🔴 રવિ: બધું બંધ<br>
-        <span class="rule-chip">સો: સ.ઘઉ30+તે5 (+ફળ) | બ.ચો50+મગ10+દા15+તે7</span>
-        <span class="rule-chip">મં: સ.ચદ30+તે5 | બ.ઘઉ50+દા20+તે5</span>
-        <span class="rule-chip">બુ: સ.ઘઉ30+મગ10+તે5 | બ.ચો50+ચ20+તે7</span>
-        <span class="rule-chip">ગુ: સ.ચો30+ચદ10+તે5 (+ફળ) | બ.ઘઉ50+મગ15+તે7</span>
-        <span class="rule-chip">શુ: સ.ઘઉ30+ચ10+તે5 | બ.ચો50+દા20+તે7</span>
-        <span class="rule-chip">શ: સ.ઘઉ30+મગ10+તે5 | બ.ઘઉ50+ચ20+તે8</span>
+        <b>સવાર:</b> ઘઉં 30g (સો/બુ/શુ/શ) | ચોખા 30g+ચદ 10g (ગુ) | ચદ 30g (મં) | મગ 10g (બુ/શ) | ચણા 10g (શુ) | તેલ 5g | શાક, તલ, ગોળ (વાર મુજબ)<br>
+        <b>બપોર:</b> ઘઉં/ચોખા 50g | દાળ 15-20g | મગ 10-15g | ચણા 15-20g | શાક 10-20g | તેલ 5-8g | ગોળ 5g (મં) | 🔴 રવિ: બધું બંધ<br>
+        <span class="rule-chip">સો: સ.ઘઉ30+તે5+શાક10+તલ6 (+ફળ) | બ.ચો50+મગ10+દા15+શાક20+તે7</span>
+        <span class="rule-chip">મં: સ.ચદ30+તે5+તલ7 | બ.ઘઉ50+દા20+શાક10+તે5+ગોળ5</span>
+        <span class="rule-chip">બુ: સ.ઘઉ30+મગ10+તે5+તલ5+ગોળ10 | બ.ચો50+ચ20+શાક10+તે7</span>
+        <span class="rule-chip">ગુ: સ.ચો30+ચદ10+તે5+તલ7 (+ફળ) | બ.ઘઉ50+મગ15+શાક20+તે7</span>
+        <span class="rule-chip">શુ: સ.ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ.ઘઉ50+દા20+શાક10+તે7</span>
+        <span class="rule-chip">શ: સ.ઘઉ30+મગ10+તે5+તલ7+ગોળ10 | બ.ઘઉ50+ચ15+શાક15+તે8</span>
       </div>
     </div>
   </div>`;
@@ -2041,7 +2078,54 @@ function renderDashboardPage(curMU){
   const stateTotal = bills.filter(b=>b.group==="STATE").reduce((s,b)=>s+b.total,0);
   const totalBills = snaTotal + stateTotal;
   const attendance = curMU.days > 0 ? Math.round((curMU.totalN / (curMU.days * 25)) * 100) : 0;
-  
+
+  // આજનો વાર અને સાપ્તાહિક મેનૂ
+  const todayDow = new Date().getDay();
+  const todayMenu = WEEKLY_MENU.find(x => x.d === todayDow);
+  const todayBox = todayMenu
+    ? `<div style="padding:10px;background:#f0fdf4;border:1.5px solid #22c55e;border-radius:8px;margin-bottom:10px">
+         <div style="font-size:11px;font-weight:800;color:#15803d;margin-bottom:4px">🍽️ આજનું મેનૂ (${todayMenu.day})</div>
+         <div style="font-size:12px;color:#1e293b;line-height:1.6">
+           <b>સવાર:</b> ${todayMenu.mor}<br>
+           <b>બપોર:</b> ${todayMenu.aft}
+         </div>
+       </div>`
+    : `<div style="padding:10px;background:#fef2f2;border:1.5px solid #ef4444;border-radius:8px;margin-bottom:10px;font-size:12px;font-weight:700;color:#991b1b">
+         🔴 આજે રવિવાર છે — આંગણવાડી રજા (સવાર + બપોર બંધ)
+       </div>`;
+
+  const menuRows = WEEKLY_MENU.map(m => {
+    const isToday = (m.d === todayDow);
+    const bg = isToday ? "background:#fef9c3;font-weight:700;" : "";
+    return `<tr style="${bg}">
+      <td style="text-align:left;white-space:nowrap;font-weight:700;color:${isToday?'#92400e':'#1a3c5e'}">${isToday ? '👉 ' : ''}${m.day}</td>
+      <td style="text-align:left;white-space:normal;font-size:10.5px">${m.mor}</td>
+      <td style="text-align:left;white-space:normal;font-size:10.5px">${m.aft}</td>
+    </tr>`;
+  }).join("");
+
+  const menuCardHTML = `
+    <div class="card" style="margin-top:10px">
+      <div class="section-head" style="background:linear-gradient(135deg,#0f766e,#0d9488);font-size:13px">
+        🍲 સાપ્તાહિક ભોજન મેનૂ (પરિશિષ્ટ ૧ અને ૨)
+      </div>
+      <div class="section-body" style="padding:10px">
+        ${todayBox}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:left">વાર</th>
+                <th style="text-align:left">સવારનો નાસ્તો</th>
+                <th style="text-align:left">બપોરનું ભોજન</th>
+              </tr>
+            </thead>
+            <tbody>${menuRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+
   return `<div class="container tab-content">
     <div class="card">
       <div class="section-head" style="background:linear-gradient(135deg,#1e40af,#2563a8)">📊 ડેશબોર્ડ — ${MONTHS_FULL[state.calM]} ${state.calY}</div>
@@ -2089,6 +2173,7 @@ function renderDashboardPage(curMU){
         </div>
       </div>
     </div>
+    ${menuCardHTML}
   </div>`;
 }
 
@@ -2283,7 +2368,7 @@ function renderReportPage(){
     <div class="section-body" style="padding:8px">
       <div class="zoomable-outer" id="zoomOuter" style="max-height:500px">
         <div class="zoomable-inner" id="zoomInner">
-          <table style="min-width:1600px">
+          <table style="min-width:2100px">
             <thead>
               <tr><th class="sticky-c1" rowspan="2">તારીખ</th><th class="sticky-c2" rowspan="2">વાર</th><th class="sticky-c3" rowspan="2">સં.</th>${invHeads}</tr>
               <tr>${subHeads}</tr>
@@ -2541,7 +2626,7 @@ function prevMonth(){ state.calM--; if(state.calM<0){state.calM=11;state.calY--;
 function nextMonth(){ state.calM++; if(state.calM>11){state.calM=0;state.calY++;} render(); }
 
 /* ============================================================
-   SHARE / EXPORT / IMPORT / PDF
+   SHARE / EXPORT / IMPORT / PDF (Gujarati Font Fixed)
 ============================================================ */
 function shareReport(){
   const today=new Date(), todayK=dkf(today.getFullYear(),today.getMonth(),today.getDate());
@@ -2578,6 +2663,15 @@ function generateMonthlyPDF(){
     alert('❌ PDF library loading... ફરી પ્રયાસ કરો');
     return;
   }
+
+  pdfMake.fonts = {
+    Gujarati: {
+      normal: 'https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansGujarati/NotoSansGujarati-Regular.ttf',
+      bold: 'https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansGujarati/NotoSansGujarati-Bold.ttf',
+      italics: 'https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansGujarati/NotoSansGujarati-Regular.ttf',
+      bolditalics: 'https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansGujarati/NotoSansGujarati-Bold.ttf'
+    }
+  };
   
   const curMU = calcMonthUsage(state.calY, state.calM, state.ben);
   const monthName = MONTHS_FULL[state.calM];
@@ -2595,25 +2689,31 @@ function generateMonthlyPDF(){
     const used = (curMU[it.id] || 0) / 1000;
     return [it.name, fmt(opening,3), fmt(used,3), fmt(opening - used, 3)];
   });
-  const billRows = bills.map(b => [b.name, b.qty.toString(), '₹' + fmt(b.rate, 2), '₹' + fmt(b.total, 2)]);
+  const billRows = bills.map(b => [
+    b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim(),
+    b.qty.toString(),
+    'Rs. ' + fmt(b.rate, 2),
+    'Rs. ' + fmt(b.total, 2)
+  ]);
   const mealRows = [];
   for(let d=1; d<=dim; d++){
     const k = dkf(state.calY, state.calM, d);
     const n = Number(state.ben[k] || 0);
     const dow = new Date(state.calY, state.calM, d).getDay();
-    if(n > 0) mealRows.push([d + ' ' + DAYS_TBL[dow], n.toString(), '✓']);
+    if(n > 0) mealRows.push([d + ' ' + DAYS_TBL[dow], n.toString(), 'OK']);
   }
-  if(mealRows.length === 0) mealRows.push(['(No data)', '−', '−']);
+  if(mealRows.length === 0) mealRows.push(['(No data)', '-', '-']);
   
   const docDefinition = {
     pageSize: 'A4',
-    pageMargins: [30, 30, 30, 60],
+    pageMargins: [30, 35, 30, 45],
+    defaultStyle: { font: 'Gujarati', fontSize: 10 },
     header: {
-      text: '🌾 My Daily Report - ' + monthName + ' ' + state.calY,
+      text: 'My Daily Report - ' + monthName + ' ' + state.calY,
       alignment: 'center',
       fontSize: 14,
       bold: true,
-      margin: [0, 10, 0, 10]
+      margin: [0, 12, 0, 10]
     },
     footer: (currentPage, pageCount) => ({
       text: currentPage + ' / ' + pageCount,
@@ -2621,15 +2721,15 @@ function generateMonthlyPDF(){
       fontSize: 9
     }),
     content: [
-      {text: '📋 Center Details', style: 'heading'},
+      {text: 'Center Details', style: 'heading'},
       {
         columns: [
           {text: 'કેન્દ્ર: ' + cLabel, fontSize: 10},
           {text: 'તારીખ: ' + today.toLocaleDateString('gu-IN'), fontSize: 10, alignment: 'right'}
         ],
-        margin: [0, 0, 0, 12]
+        margin: [0, 0, 0, 10]
       },
-      {text: '📊 Monthly Summary', style: 'heading'},
+      {text: 'Monthly Summary', style: 'heading'},
       {
         table: {
           headerRows: 1,
@@ -2639,9 +2739,9 @@ function generateMonthlyPDF(){
             [curMU.days.toString(), curMU.totalN.toString(), fmt(curMU.days ? curMU.totalN/curMU.days : 0, 1)]
           ]
         },
-        margin: [0, 0, 0, 12]
+        margin: [0, 0, 0, 10]
       },
-      {text: '💰 (A) સ્થાનિક ખર્ચ Bills Summary (નિયમ નં. ૭ મુજબ)', style: 'heading'},
+      {text: '(A) સ્થાનિક ખર્ચ Bills Summary (નિયમ નં. 7 મુજબ)', style: 'heading'},
       {
         table: {
           headerRows: 1,
@@ -2649,14 +2749,14 @@ function generateMonthlyPDF(){
           body: [
             ['બિલ વિગત', 'સંખ્યા', 'દર', 'કુલ'],
             ...billRows,
-            ['બિલ-૧: SNA સ્પર્શ ટોટલ (₹5.10)', '', '', '₹' + fmt(snaTotal, 2)],
-            ['બિલ-૨: સ્ટેટ ટોપઅપ ટોટલ (₹3.40)', '', '', '₹' + fmt(stateTotal, 2)],
-            ['કુલ રકમ (બિલ-૧ + બિલ-૨)', '', '', '₹' + fmt(grandTotal, 2)]
+            ['બિલ-1: SNA સ્પર્શ ટોટલ (Rs. 5.10)', '', '', 'Rs. ' + fmt(snaTotal, 2)],
+            ['બિલ-2: સ્ટેટ ટોપઅપ ટોટલ (Rs. 3.40)', '', '', 'Rs. ' + fmt(stateTotal, 2)],
+            ['કુલ રકમ (બિલ-1 + બિલ-2)', '', '', 'Rs. ' + fmt(grandTotal, 2)]
           ]
         },
-        margin: [0, 0, 0, 12]
+        margin: [0, 0, 0, 10]
       },
-      {text: '📦 Inventory Status (પત્રક-૪)', style: 'heading'},
+      {text: 'Inventory Status (પત્રક-4)', style: 'heading'},
       {
         table: {
           headerRows: 1,
@@ -2666,9 +2766,9 @@ function generateMonthlyPDF(){
             ...invRows
           ]
         },
-        margin: [0, 0, 0, 12]
+        margin: [0, 0, 0, 10]
       },
-      {text: '📅 Daily Meal Record', style: 'heading'},
+      {text: 'Daily Meal Record', style: 'heading'},
       {
         table: {
           headerRows: 1,
@@ -2676,17 +2776,17 @@ function generateMonthlyPDF(){
           body: [
             ['તારીખ', 'લાભાર્થી', 'સેવા'],
             ...mealRows,
-            ['કુલ દિવસ', curMU.days.toString(), '✓']
+            ['કુલ દિવસ', curMU.days.toString(), 'OK']
           ]
         },
         margin: [0, 0, 0, 20]
       },
-      {text: 'અધિકૃત હસ્તાક્ષર', style: 'heading', margin: [0, 30, 0, 25]},
+      {text: 'અધિકૃત હસ્તાક્ષર', style: 'heading', margin: [0, 25, 0, 20]},
       {text: '_'.repeat(40), fontSize: 10, margin: [0, 0, 0, 5]},
       {text: 'Center-in-Charge / મુખ્ય સેવિકા', fontSize: 9, color: '#666'}
     ],
     styles: {
-      heading: {fontSize: 11, bold: true, margin: [0, 10, 0, 8], color: '#1a3c5e'}
+      heading: {fontSize: 11, bold: true, margin: [0, 8, 0, 6], color: '#1a3c5e'}
     }
   };
   
@@ -3017,7 +3117,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.6.0';
+const CURRENT_VERSION='3.6.2';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
