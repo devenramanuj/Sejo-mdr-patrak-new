@@ -2796,8 +2796,13 @@ function renderAdminPage(){
     if(fa&&l.action!==fa) return false;
     if(fd&&!String(l.timestamp||"").startsWith(fd)) return false;
     return true;
-  });
-  const uniqueCenters=[...new Set(logs.map(l=>l.centerCode).filter(Boolean))];
+  });  const allCenterCodes = new Set([
+    ...logs.map(l => l.centerCode).filter(Boolean),
+    ...(state.con.centers || []).map(c => c.centerCode).filter(Boolean),
+    ...Object.keys(nameMap)
+  ]);
+  const uniqueCenters = Array.from(allCenterCodes);
+
   const today=new Date().toISOString().slice(0,10);
   const actions=[...new Set(logs.map(l=>l.action).filter(Boolean))];
   const tableRows=filtered.length>0?filtered.slice().reverse().map(l=>{
