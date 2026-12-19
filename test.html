@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f2442" />
-<meta name="description" content="My Daily Report - Anganwadi Food Tracking App (AWC STOCK 2-Page Test)" />
+<meta name="description" content="My Daily Report - Anganwadi Food Tracking App (AWC STOCK 2-Page Clean 3-Level)" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="My Daily Report" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f2442' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-weight='bold'>🌾</text></svg>" />
 <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22My%20Daily%20Report%22,%22short_name%22:%22MDR%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27/%3E%3Crect%20fill=%27%230f2442%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2780%27%20text-anchor=%27middle%27%20dominant-baseline='middle'%20fill='%27%23fff%27%20font-weight=%27bold%27%3E🌾%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}],%22start_url%22:%22./%22,%22scope%22:%22./%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait-primary%22,%22theme_color%22:%22%230f2442%22,%22background_color%22:%22%23f0f4f8%22}" />
-<title>Sajo MDR System — TEST (AWC STOCK 2-Page)</title>
+<title>Sajo MDR System — TEST v3.7.2 (AWC STOCK)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,41 +85,67 @@ body{
 .report-tabs button.active{background:#2563a8;color:#fff;border-color:#2563a8}
 .actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#f8fafc;border-top:1px solid #d1dce8}
 .actions button{padding:8px 14px;border:none;border-radius:6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:12px;color:#fff}
-.btn-print{background:#1a3c5e}.btn-share{background:#1b8f57}
+.btn-print{background:#1a3c5e}
 .sync-status{text-align:center;padding:3px 6px;font-size:10px;font-weight:600;color:#1b8f57;background:#e8f5e9}
 .logout-btn{background:rgba(204,61,61,.9);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .setup-box{max-width:400px;margin:24px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #d1dce8;text-align:center}
 .setup-box input,.setup-box select{width:100%;padding:10px;font-size:14px;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:12px;font-family:inherit;font-weight:700}
 .setup-box button{background:#2563a8;color:#fff;border:none;padding:11px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;width:100%;font-family:inherit}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:10px}
-th,td{border:1px solid #94a3b8;padding:4px 3px;text-align:center;white-space:nowrap}
-th{background:#1a3c5e;color:#fff;font-weight:700}
 tr.sun-row td{background:#fff0f0 !important;color:#991b1b}
-tr.total-row td{background:#fef3c7 !important;font-weight:800;color:#92400e;border-top:2px solid #f59e0b}
 
-/* === AWC STOCK 2-PAGE OFFICIAL FORMAT === */
-.awc-page{background:#fff;border:1.5px solid #0f172a;padding:8px;margin-bottom:14px}
-.awc-hdr{text-align:center;border-bottom:1.5px solid #0f172a;padding-bottom:6px;margin-bottom:6px}
-.awc-hdr-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;margin-top:4px;padding:0 4px}
-.awc-tbl{width:100%;border-collapse:collapse;font-size:7.2px;table-layout:fixed}
-.awc-tbl th,.awc-tbl td{border:1px solid #0f172a;padding:3px 1px;text-align:center;white-space:normal;word-wrap:break-word}
-.awc-tbl th{background:#e2e8f0;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.awc-tbl .sum-lbl{background:#f8fafc;font-weight:700;text-align:left;padding-left:4px}
-.awc-sign{display:flex;justify-content:space-between;margin-top:16px;padding:0 24px;font-size:11px;font-weight:700}
+/* === AWC STOCK 2-PAGE CLEAN 3-LEVEL FORMAT === */
+.awc-page{
+  background:#fff;
+  border:2px solid #0f172a;
+  padding:10px;
+  margin-bottom:16px;
+}
+.awc-hdr{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px}
+.awc-hdr-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;margin-top:4px;padding:0 4px}
+.awc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%}
+.awc-tbl{
+  border-collapse:collapse;
+  width:max-content;
+  min-width:100%;
+  font-size:11px;
+  table-layout:auto;
+}
+.awc-tbl th,.awc-tbl td{
+  border:1px solid #0f172a;
+  padding:5px 7px;
+  text-align:center;
+  white-space:nowrap;
+  line-height:1.3;
+}
+.awc-tbl th{
+  background:#f1f5f9;
+  color:#0f172a;
+  font-weight:700;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.awc-tbl tr.hdr-l1 th{background:#dbeafe;font-size:12px;font-weight:800;border-bottom:1.5px solid #0f172a}
+.awc-tbl tr.hdr-l2 th{background:#f1f5f9;font-size:10.5px}
+.awc-tbl tr.hdr-l3 th{background:#f8fafc;font-size:10px;font-weight:700}
+.awc-tbl .sum-lbl{background:#fef3c7;font-weight:800;text-align:left;padding-left:8px}
+.awc-tbl td.bold-col{font-weight:700;background:#f8fafc}
+.awc-sign{display:flex;justify-content:space-between;margin-top:16px;padding:0 24px;font-size:12px;font-weight:700}
 
 /* === A3 LANDSCAPE 2-PAGE PRINT CSS === */
 @media print{
-  @page { size: A3 landscape; margin: 6mm 5mm 10mm 5mm; }
+  @page { size: A3 landscape; margin: 5mm 5mm 10mm 5mm; }
   .header, .dimple-nav, .report-tabs, .actions, .sync-status, .cal-head, .footer, .no-print { display:none !important; }
   body { background:#fff !important; padding:0 !important; margin:0 !important; }
   .container { max-width:100% !important; padding:0 !important; margin:0 !important; }
   .card { box-shadow:none !important; border:none !important; margin:0 !important; }
   .awc-page { border:2px solid #0f172a !important; margin:0 !important; page-break-after:always; break-after:page; }
   .awc-page:last-child { page-break-after:auto; break-after:auto; }
-  .awc-tbl { font-size:7.2px !important; }
-  .awc-tbl th, .awc-tbl td { padding:4px 1px !important; line-height:1.25 !important; }
-  .table-wrap { overflow:visible !important; }
+  .awc-scroll { overflow:visible !important; }
+  .awc-tbl { width:100% !important; min-width:0 !important; font-size:7.5px !important; }
+  .awc-tbl th, .awc-tbl td { padding:3.5px 2px !important; white-space:normal !important; }
+  .awc-tbl tr.hdr-l1 th { font-size:8.5px !important; }
+  .awc-tbl tr.hdr-l2 th { font-size:7px !important; }
+  .awc-tbl tr.hdr-l3 th { font-size:6.5px !important; }
 }
 .footer{text-align:center;padding:12px;color:#64748b;font-size:11px}
 </style>
@@ -128,7 +154,7 @@ tr.total-row td{background:#fef3c7 !important;font-weight:800;color:#92400e;bord
 
 <div class="header">
   <div style="display:flex;align-items:center;justify-content:space-between">
-    <h1 style="flex:1">🌾 Sajo MDR System <span style="font-size:11px;background:#f59e0b;color:#000;padding:1px 6px;border-radius:6px">TEST v3.7.1</span></h1>
+    <h1 style="flex:1">🌾 Sajo MDR System <span style="font-size:11px;background:#f59e0b;color:#000;padding:1px 6px;border-radius:6px">TEST v3.7.2</span></h1>
     <button class="logout-btn" id="btnLogoutHeader" style="display:none">🚪 Logout</button>
   </div>
   <div id="centerInfoBar" style="display:none;text-align:center;font-size:12px;color:#e2e8f0"></div>
@@ -146,14 +172,12 @@ tr.total-row td{background:#fef3c7 !important;font-weight:800;color:#92400e;bord
 </nav>
 
 <div id="app"></div>
-<div class="footer">My Daily Report © 2026 | Test Build for AWC STOCK 2-Page Format</div>
+<div class="footer">My Daily Report © 2026 | Test Build for AWC STOCK 2-Page (3-Level Format)</div>
 
 <script>
 /* ============================================================
    CONFIG & CONSTANTS
 ============================================================ */
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgOQGde2pzwb9f9raZRX7uvce20pUCsc8E9oFtWK8T_5AfdP7x0VltOG_GXAGCHcDtwg/exec";
-
 const ITEMS = Object.freeze([
   {id:"tal",     name:"તલ",          emoji:"⚪", bg:"#f1f5f9", color:"#334155"},
   {id:"ghau",    name:"ઘઉં/સત્વઆટા", emoji:"🌾", bg:"#fff3cd", color:"#856404"},
@@ -161,9 +185,9 @@ const ITEMS = Object.freeze([
   {id:"mug",     name:"મગ",          emoji:"🫛", bg:"#dcfce7", color:"#166534"},
   {id:"dal",     name:"તુવેરદાળ",    emoji:"🥣", bg:"#fce4ec", color:"#880e4f"},
   {id:"chana",   name:"ચણા/બેસન",    emoji:"🫘", bg:"#e8d5f5", color:"#5b21b6"},
-  {id:"tel",     name:"તેલ",         emoji:"🫙", bg:"#ffe0b2", color:"#e65100"},
+  {id:"shak",    name:"શાકભાજી",     emoji:"🥬", bg:"#dcfce7", color:"#15803d"},
   {id:"gol",     name:"ગોળ",         emoji:"🟫", bg:"#fef3c7", color:"#92400e"},
-  {id:"shak",    name:"શાક/મસાલા",   emoji:"🥬", bg:"#dcfce7", color:"#15803d"}
+  {id:"tel",     name:"તેલ",         emoji:"🫙", bg:"#ffe0b2", color:"#e65100"}
 ]);
 
 const DAYS_SHORT  = ["ર","સો","મં","બુ","ગુ","શુ","શ"];
@@ -173,7 +197,7 @@ const MONTHS_FULL = ["જાન્યુઆરી","ફેબ્રુઆરી"
 const DEFAULT_INV = {
   tal:{o:0,r:0,t:0}, ghau:{o:500,r:200,t:0}, chokha:{o:300,r:100,t:0},
   mug:{o:80,r:30,t:0}, dal:{o:80,r:30,t:0}, chana:{o:80,r:30,t:0},
-  tel:{o:50,r:20,t:0}, gol:{o:0,r:0,t:0}, shak:{o:0,r:0,t:0}
+  shak:{o:0,r:0,t:0}, gol:{o:0,r:0,t:0}, tel:{o:50,r:20,t:0}
 };
 
 function normalizeInv(invObj){
@@ -205,7 +229,6 @@ let state = {
   inv: normalizeInv(DEFAULT_INV),
   ben: {},
   tab: 3,
-  rptTab: "awc2",
   calY: new Date().getFullYear(),
   calM: new Date().getMonth(),
   modal: null,
@@ -282,127 +305,184 @@ function calcMonthUsage(y,m,ben){
 }
 
 /* ============================================================
-   PAGE-1 CONFIG (પહેલી inventory: તલ - 10 કોલમ, તુવેરદાળ - 6 કોલમ)
+   PAGE-1 CONFIG (3-LEVEL: તલ [સવાર 1 + બપોર 3], ઘઉં, ચોખા, મગ, તુવેરદાળ)
 ============================================================ */
 const P1_CONFIG = [
   {
     id: "tal", title: "તલ",
-    cols: [
-      { lbl: "સ.5g લા.", fn: (u,d) => ([3,5].includes(d) && u.talM) ? (u.talM/5) : "" },
-      { lbl: "સ.5g વ.",  fn: (u,d) => ([3,5].includes(d) && u.talM) ? u.talM : "" },
-      { lbl: "સ.6g લા.", fn: (u,d) => (d===1 && u.talM) ? (u.talM/6) : "" },
-      { lbl: "સ.6g વ.",  fn: (u,d) => (d===1 && u.talM) ? u.talM : "" },
-      { lbl: "સ.7g લા.", fn: (u,d) => ([2,4,6].includes(d) && u.talM) ? (u.talM/7) : "" },
-      { lbl: "સ.7g વ.",  fn: (u,d) => ([2,4,6].includes(d) && u.talM) ? u.talM : "" },
-      { lbl: "બ. વ.",    fn: u => u.talA || "" },
-      { lbl: "અન્ય",     fn: () => "" },
-      { lbl: "કુલ(g)",   fn: u => u.tal || "", bold: true },
-      { lbl: "બચત",      fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "સવારના ૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([3,5].includes(d) && u.talM) ? (u.talM/5) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([3,5].includes(d) && u.talM) ? u.talM : "" }
+      ]},
+      { lbl: "બપોર ના ૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: () => "" },
+        { lbl: "વપરાશ",   fn: () => "" }
+      ]},
+      { lbl: "બપોર ના ૭ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: () => "" },
+        { lbl: "વપરાશ",   fn: () => "" }
+      ]},
+      { lbl: "બપોર ના ૮ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: () => "" },
+        { lbl: "વપરાશ",   fn: () => "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.tal || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
     id: "ghau", title: "ઘઉં / સત્વઆટા",
-    cols: [
-      { lbl: "સ.30g લા.", fn: u => u.ghauM ? (u.ghauM/30) : "" },
-      { lbl: "સ.30g વ.",  fn: u => u.ghauM || "" },
-      { lbl: "બ.50g લા.", fn: u => u.ghauA ? (u.ghauA/50) : "" },
-      { lbl: "બ.50g વ.",  fn: u => u.ghauA || "" },
-      { lbl: "કુલ(g)",    fn: u => u.ghau || "", bold: true },
-      { lbl: "બચત",       fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "સવારના ૩૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: u => u.ghauM ? (u.ghauM/30) : "" },
+        { lbl: "વપરાશ",   fn: u => u.ghauM || "" }
+      ]},
+      { lbl: "બપોર ના ૫૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: u => u.ghauA ? (u.ghauA/50) : "" },
+        { lbl: "વપરાશ",   fn: u => u.ghauA || "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.ghau || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
     id: "chokha", title: "ચોખા",
-    cols: [
-      { lbl: "સ.30g લા.", fn: u => u.chokhaM ? (u.chokhaM/30) : "" },
-      { lbl: "સ.30g વ.",  fn: u => u.chokhaM || "" },
-      { lbl: "બ.50g લા.", fn: u => u.chokhaA ? (u.chokhaA/50) : "" },
-      { lbl: "બ.50g વ.",  fn: u => u.chokhaA || "" },
-      { lbl: "કુલ(g)",    fn: u => u.chokha || "", bold: true },
-      { lbl: "બચત",       fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "સવારના ૩૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: u => u.chokhaM ? (u.chokhaM/30) : "" },
+        { lbl: "વપરાશ",   fn: u => u.chokhaM || "" }
+      ]},
+      { lbl: "બપોર ના ૫૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: u => u.chokhaA ? (u.chokhaA/50) : "" },
+        { lbl: "વપરાશ",   fn: u => u.chokhaA || "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.chokha || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
     id: "mug", title: "મગ",
-    cols: [
-      { lbl: "સ.10g લા.", fn: u => u.mugM ? (u.mugM/10) : "" },
-      { lbl: "સ.10g વ.",  fn: u => u.mugM || "" },
-      { lbl: "બ.10g લા.", fn: (u,d) => (d===1 && u.mugA) ? (u.mugA/10) : "" },
-      { lbl: "બ.10g વ.",  fn: (u,d) => (d===1 && u.mugA) ? u.mugA : "" },
-      { lbl: "બ.15g લા.", fn: (u,d) => (d===4 && u.mugA) ? (u.mugA/15) : "" },
-      { lbl: "બ.15g વ.",  fn: (u,d) => (d===4 && u.mugA) ? u.mugA : "" },
-      { lbl: "કુલ(g)",    fn: u => u.mug || "", bold: true },
-      { lbl: "બચત",       fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "સવારના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: u => u.mugM ? (u.mugM/10) : "" },
+        { lbl: "વપરાશ",   fn: u => u.mugM || "" }
+      ]},
+      { lbl: "બપોર ના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===1 && u.mugA) ? (u.mugA/10) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===1 && u.mugA) ? u.mugA : "" }
+      ]},
+      { lbl: "બપોર ના ૧૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===4 && u.mugA) ? (u.mugA/15) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===4 && u.mugA) ? u.mugA : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.mug || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
     id: "dal", title: "તુવેરદાળ",
-    cols: [
-      { lbl: "15g લા.", fn: (u,d) => (d===1 && u.dalA) ? (u.dalA/15) : "" },
-      { lbl: "15g વ.",  fn: (u,d) => (d===1 && u.dalA) ? u.dalA : "" },
-      { lbl: "20g લા.", fn: (u,d) => ([2,5].includes(d) && u.dalA) ? (u.dalA/20) : "" },
-      { lbl: "20g વ.",  fn: (u,d) => ([2,5].includes(d) && u.dalA) ? u.dalA : "" },
-      { lbl: "કુલ(g)",  fn: u => u.dal || "", bold: true },
-      { lbl: "બચત",     fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "બપોર ના ૧૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===1 && u.dalA) ? (u.dalA/15) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===1 && u.dalA) ? u.dalA : "" }
+      ]},
+      { lbl: "બપોર ના ૨૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([2,5].includes(d) && u.dalA) ? (u.dalA/20) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([2,5].includes(d) && u.dalA) ? u.dalA : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.dal || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   }
 ];
 
 /* ============================================================
-   PAGE-2 CONFIG (ચણા/બેસન, તેલ, ગોળ, શાક)
+   PAGE-2 CONFIG (3-LEVEL: ચણા/બેસન, શાકભાજી, ગોળ, તલ - સવારે જ)
 ============================================================ */
 const P2_CONFIG = [
   {
-    id: "chana", title: "ચણા / બેસન",
-    cols: [
-      { lbl: "સ.10g લા.", fn: (u,d) => (d===5 && u.chanaM) ? (u.chanaM/10) : "" },
-      { lbl: "સ.10g વ.",  fn: (u,d) => (d===5 && u.chanaM) ? u.chanaM : "" },
-      { lbl: "સ.30g લા.", fn: (u,d) => (d===2 && u.chanaM) ? (u.chanaM/30) : "" },
-      { lbl: "સ.30g વ.",  fn: (u,d) => (d===2 && u.chanaM) ? u.chanaM : "" },
-      { lbl: "બ.15g લા.", fn: (u,d) => (d===6 && u.chanaA) ? (u.chanaA/15) : "" },
-      { lbl: "બ.15g વ.",  fn: (u,d) => (d===6 && u.chanaA) ? u.chanaA : "" },
-      { lbl: "બ.20g લા.", fn: (u,d) => (d===3 && u.chanaA) ? (u.chanaA/20) : "" },
-      { lbl: "બ.20g વ.",  fn: (u,d) => (d===3 && u.chanaA) ? u.chanaA : "" },
-      { lbl: "કુલ(g)",    fn: u => u.chana || "", bold: true },
-      { lbl: "બચત",       fn: (u,d,bal) => fmt(bal,3), bold: true }
+    id: "chana", title: "ચણા/બેસન",
+    groups: [
+      { lbl: "સવારના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===5 && u.chanaM) ? (u.chanaM/10) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===5 && u.chanaM) ? u.chanaM : "" }
+      ]},
+      { lbl: "સવારના ૩૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===2 && u.chanaM) ? (u.chanaM/30) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===2 && u.chanaM) ? u.chanaM : "" }
+      ]},
+      { lbl: "બપોર ના ૨૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===3 && u.chanaA) ? (u.chanaA/20) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===3 && u.chanaA) ? u.chanaA : "" }
+      ]},
+      { lbl: "બપોર ના ૧૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===6 && u.chanaA) ? (u.chanaA/15) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===6 && u.chanaA) ? u.chanaA : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.chana || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
-    id: "tel", title: "તેલ",
-    cols: [
-      { lbl: "સ.5g લા.", fn: u => u.telM ? (u.telM/5) : "" },
-      { lbl: "સ.5g વ.",  fn: u => u.telM || "" },
-      { lbl: "બ.5g લા.", fn: (u,d) => (d===2 && u.telA) ? (u.telA/5) : "" },
-      { lbl: "બ.5g વ.",  fn: (u,d) => (d===2 && u.telA) ? u.telA : "" },
-      { lbl: "બ.7g લા.", fn: (u,d) => ([1,3,4,5].includes(d) && u.telA) ? (u.telA/7) : "" },
-      { lbl: "બ.7g વ.",  fn: (u,d) => ([1,3,4,5].includes(d) && u.telA) ? u.telA : "" },
-      { lbl: "બ.8g લા.", fn: (u,d) => (d===6 && u.telA) ? (u.telA/8) : "" },
-      { lbl: "બ.8g વ.",  fn: (u,d) => (d===6 && u.telA) ? u.telA : "" },
-      { lbl: "કુલ(g)",   fn: u => u.tel || "", bold: true },
-      { lbl: "બચત",      fn: (u,d,bal) => fmt(bal,3), bold: true }
+    id: "shak", title: "શાકભાજી",
+    groups: [
+      { lbl: "સવારના ૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===5 && u.shakM) ? (u.shakM/5) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===5 && u.shakM) ? u.shakM : "" }
+      ]},
+      { lbl: "સવારના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===1 && u.shakM) ? (u.shakM/10) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===1 && u.shakM) ? u.shakM : "" }
+      ]},
+      { lbl: "બપોર ના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([2,3,5].includes(d) && u.shakA) ? (u.shakA/10) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([2,3,5].includes(d) && u.shakA) ? u.shakA : "" }
+      ]},
+      { lbl: "બપોર ના ૧૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===6 && u.shakA) ? (u.shakA/15) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===6 && u.shakA) ? u.shakA : "" }
+      ]},
+      { lbl: "બપોર ના ૨૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([1,4].includes(d) && u.shakA) ? (u.shakA/20) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([1,4].includes(d) && u.shakA) ? u.shakA : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.shak || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
     id: "gol", title: "ગોળ",
-    cols: [
-      { lbl: "સ.10g લા.", fn: (u,d) => ([3,6].includes(d) && u.golM) ? (u.golM/10) : "" },
-      { lbl: "સ.10g વ.",  fn: (u,d) => ([3,6].includes(d) && u.golM) ? u.golM : "" },
-      { lbl: "બ.5g લા.",  fn: (u,d) => (d===2 && u.golA) ? (u.golA/5) : "" },
-      { lbl: "બ.5g વ.",   fn: (u,d) => (d===2 && u.golA) ? u.golA : "" },
-      { lbl: "કુલ(g)",    fn: u => u.gol || "", bold: true },
-      { lbl: "બચત",       fn: (u,d,bal) => fmt(bal,3), bold: true }
+    groups: [
+      { lbl: "સવારના ૧૦ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([3,6].includes(d) && u.golM) ? (u.golM/10) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([3,6].includes(d) && u.golM) ? u.golM : "" }
+      ]},
+      { lbl: "બપોર ના ૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===2 && u.golA) ? (u.golA/5) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===2 && u.golA) ? u.golA : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.gol || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   },
   {
-    id: "shak", title: "શાક / મસાલા",
-    cols: [
-      { lbl: "સ.5g",   fn: (u,d) => (d===5 && u.shakM) ? u.shakM : "" },
-      { lbl: "સ.10g",  fn: (u,d) => (d===1 && u.shakM) ? u.shakM : "" },
-      { lbl: "બ.10g",  fn: (u,d) => ([2,3,5].includes(d) && u.shakA) ? u.shakA : "" },
-      { lbl: "બ.15g",  fn: (u,d) => (d===6 && u.shakA) ? u.shakA : "" },
-      { lbl: "બ.20g",  fn: (u,d) => ([1,4].includes(d) && u.shakA) ? u.shakA : "" },
-      { lbl: "કુલ(g)", fn: u => u.shak || "", bold: true },
-      { lbl: "બચત",    fn: (u,d,bal) => fmt(bal,3), bold: true }
+    id: "tal", title: "તલ (સવારે જ)",
+    groups: [
+      { lbl: "સવારના ૫ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([3,5].includes(d) && u.talM) ? (u.talM/5) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([3,5].includes(d) && u.talM) ? u.talM : "" }
+      ]},
+      { lbl: "સવારના ૬ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => (d===1 && u.talM) ? (u.talM/6) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => (d===1 && u.talM) ? u.talM : "" }
+      ]},
+      { lbl: "સવારના ૭ ગ્રામ", subs: [
+        { lbl: "લાભાર્થી", fn: (u,d) => ([2,4,6].includes(d) && u.talM) ? (u.talM/7) : "" },
+        { lbl: "વપરાશ",   fn: (u,d) => ([2,4,6].includes(d) && u.talM) ? u.talM : "" }
+      ]},
+      { lbl: "કુલ વપરાશ", single: true, fn: u => u.tal || "", bold: true },
+      { lbl: "બચત",       single: true, fn: (u,d,bal) => fmt(bal,3), bold: true }
     ]
   }
 ];
@@ -410,17 +490,38 @@ const P2_CONFIG = [
 function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
   const runBal = {};
   const totG = {};
+  const colSpanMap = {};
+  let totalCols = 0;
+
   cfgList.forEach(cfg => {
     const iv = state.inv[cfg.id] || {o:0, r:0, t:0};
     runBal[cfg.id] = iv.o + iv.r + iv.t;
     totG[cfg.id] = 0;
+    const span = cfg.groups.reduce((s,g) => s + (g.single ? 1 : g.subs.length), 0);
+    colSpanMap[cfg.id] = span;
+    totalCols += span;
+  });
+
+  // 3-Level Headers: તારીખ | વાર | F | M | કુલ + ઈન્વેન્ટરી
+  let h1 = `<th rowspan="3">તારીખ</th><th rowspan="3">વાર</th><th rowspan="3">F</th><th rowspan="3">M</th><th rowspan="3">કુલ</th>`;
+  let h2 = "";
+  let h3 = "";
+  cfgList.forEach(cfg => {
+    h1 += `<th colspan="${colSpanMap[cfg.id]}">${cfg.title}</th>`;
+    cfg.groups.forEach(g => {
+      if(g.single){
+        h2 += `<th rowspan="2">${g.lbl}</th>`;
+      } else {
+        h2 += `<th colspan="${g.subs.length}">${g.lbl}</th>`;
+        g.subs.forEach(sub => { h3 += `<th>${sub.lbl}</th>`; });
+      }
+    });
   });
 
   let rows = "";
-  const totalEmpty = cfgList.reduce((s,c)=>s+c.cols.length, 0);
   for(let d=1; d<=31; d++){
     if(d > dim){
-      rows += `<tr><td><b>${d}</b></td><td>—</td>` + `<td></td>`.repeat(totalEmpty) + `</tr>`;
+      rows += `<tr><td><b>${d}</b></td><td>—</td><td></td><td></td><td></td>` + `<td></td>`.repeat(totalCols) + `</tr>`;
       continue;
     }
     const dow = new Date(y, m, d).getDay();
@@ -431,18 +532,24 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
       const usedG = u[cfg.id] || 0;
       totG[cfg.id] += usedG;
       runBal[cfg.id] -= usedG / 1000;
-      cfg.cols.forEach(col => {
-        const val = col.fn(u, dow, runBal[cfg.id]);
-        colsHtml += `<td${col.bold ? ' style="font-weight:700"' : ''}>${val}</td>`;
+      cfg.groups.forEach(g => {
+        if(g.single){
+          const val = g.fn(u, dow, runBal[cfg.id]);
+          colsHtml += `<td class="${g.bold ? 'bold-col' : ''}">${val}</td>`;
+        } else {
+          g.subs.forEach(sub => {
+            const val = sub.fn(u, dow, runBal[cfg.id]);
+            colsHtml += `<td>${val}</td>`;
+          });
+        }
       });
     });
-    rows += `<tr class="${dow===0?'sun-row':''}"><td><b>${d}</b></td><td>${n||""}</td>${colsHtml}</tr>`;
+    const dayName = DAYS_SHORT[dow];
+    rows += `<tr class="${dow===0?'sun-row':''}"><td><b>${d}</b></td><td>${dayName}</td><td></td><td></td><td><b>${n||""}</b></td>${colsHtml}</tr>`;
   }
 
-  const headTop = cfgList.map(cfg => `<th colspan="${cfg.cols.length}">${cfg.title}</th>`).join("");
-  const headSub = cfgList.map(cfg => cfg.cols.map(c => `<th style="font-size:6.2px">${c.lbl}</th>`).join("")).join("");
-  const sumRow = (lbl, fn) => `<tr><td colspan="2" class="sum-lbl">${lbl}</td>` +
-    cfgList.map(cfg => `<td colspan="${cfg.cols.length}" style="font-weight:700">${fn(cfg.id)}</td>`).join("") + `</tr>`;
+  const sumRow = (lbl, fn) => `<tr><td colspan="5" class="sum-lbl">${lbl}</td>` +
+    cfgList.map(cfg => `<td colspan="${colSpanMap[cfg.id]}" style="font-weight:700">${fn(cfg.id)}</td>`).join("") + `</tr>`;
 
   return `<div class="awc-page">
     <div class="awc-hdr">
@@ -453,21 +560,24 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel){
         <span>માહે: <u>${mLabel}</u></span>
       </div>
     </div>
-    <table class="awc-tbl" style="font-size:6.8px !important">
-      <thead>
-        <tr><th rowspan="2" style="width:20px">તા.</th><th rowspan="2" style="width:24px">લા.</th>${headTop}</tr>
-        <tr>${headSub}</tr>
-      </thead>
-      <tbody>
-        ${rows}
-        ${sumRow("ઉઘડતો (kg)", id => fmt(state.inv[id].o,3))}
-        ${sumRow("આવેલ (kg)", id => fmt(state.inv[id].r,3))}
-        ${sumRow("હેર-ફેર (kg)", id => fmt(state.inv[id].t,3))}
-        ${sumRow("કુલ જથ્થો (kg)", id => fmt(state.inv[id].o + state.inv[id].r + state.inv[id].t,3))}
-        ${sumRow("વપરાશ (kg)", id => fmt(totG[id]/1000,3))}
-        ${sumRow("બચત (kg)", id => fmt((state.inv[id].o + state.inv[id].r + state.inv[id].t) - totG[id]/1000,3))}
-      </tbody>
-    </table>
+    <div class="awc-scroll">
+      <table class="awc-tbl">
+        <thead>
+          <tr class="hdr-l1">${h1}</tr>
+          <tr class="hdr-l2">${h2}</tr>
+          <tr class="hdr-l3">${h3}</tr>
+        </thead>
+        <tbody>
+          ${rows}
+          ${sumRow("ઉઘડતો (kg)", id => fmt(state.inv[id].o,3))}
+          ${sumRow("આવેલ (kg)", id => fmt(state.inv[id].r,3))}
+          ${sumRow("હેર-ફેર (kg)", id => fmt(state.inv[id].t,3))}
+          ${sumRow("કુલ જથ્થો (kg)", id => fmt(state.inv[id].o + state.inv[id].r + state.inv[id].t,3))}
+          ${sumRow("વપરાશ (kg)", id => fmt(totG[id]/1000,3))}
+          ${sumRow("બચત (kg)", id => fmt((state.inv[id].o + state.inv[id].r + state.inv[id].t) - totG[id]/1000,3))}
+        </tbody>
+      </table>
+    </div>
     <div class="awc-sign"><span>આંગણવાડી કાર્યકરની સહી</span><span>મુખ્ય સેવિકાની સહી</span></div>
   </div>`;
 }
@@ -479,8 +589,7 @@ function buildAWCPagesHTML(){
   const mLabel = `${MONTHS_FULL[m]} ${y}`;
 
   const p1 = buildConfigTableHTML(P1_CONFIG, "પેઈઝ-૧: માસિક જથ્થા વપરાશ પત્રક (તલ, ઘઉં, ચોખા, મગ, તુવેરદાળ)", y, m, dim, cLabel, mLabel);
-  const p2 = buildConfigTableHTML(P2_CONFIG, "પેઈઝ-૨: માસિક જથ્થા વપરાશ પત્રક (ચણા/બેસન, તેલ, ગોળ, શાક)", y, m, dim, cLabel, mLabel);
-
+  const p2 = buildConfigTableHTML(P2_CONFIG, "પેઈઝ-૨: માસિક જથ્થા વપરાશ પત્રક (ચણા/બેસન, શાકભાજી, ગોળ, તલ)", y, m, dim, cLabel, mLabel);
   return p1 + p2;
 }
 
@@ -490,7 +599,7 @@ function buildAWCPagesHTML(){
 function renderSetup(){
   return `<div class="setup-box">
     <h2>🌾 Sajo MDR System (TEST)</h2>
-    <p style="font-size:12px;color:#475569;margin-bottom:12px">નવા સરકારી <b>AWC STOCK (2-Page)</b> ફોર્મેટનું ટેસ્ટિંગ વર્ઝન</p>
+    <p style="font-size:12px;color:#475569;margin-bottom:12px">નવા સરકારી <b>AWC STOCK (2-Page, 3-Level)</b> ફોર્મેટનું ટેસ્ટિંગ વર્ઝન</p>
     <input id="sajoIn" value="${currentSajo}" placeholder="સેજો (દા.ત. ધંધુકા)">
     <input id="cNameIn" value="${currentCenterName}" placeholder="કેન્દ્રનું નામ (દા.ત. ભલગામડા)">
     <input id="cCodeIn" value="${centerCode}" placeholder="કોડ નંબર (દા.ત. ૦૫)">
@@ -569,14 +678,14 @@ function renderReport(){
   return `<div class="container">
     <div class="card no-print">
       <div class="report-tabs">
-        <button data-rpt="awc2" class="active">📄 સરકારી AWC Stock (2 પેજ)</button>
+        <button class="active">📄 સરકારી AWC Stock (2 પેજ)</button>
       </div>
       <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY}</h3><button id="nextM">›</button></div>
       <div class="actions">
         <button class="btn-print" id="btnPrint">🖨️ Print A3 (2 પેજ)</button>
       </div>
     </div>
-    <div class="table-wrap">${buildAWCPagesHTML()}</div>
+    ${buildAWCPagesHTML()}
   </div>`;
 }
 
