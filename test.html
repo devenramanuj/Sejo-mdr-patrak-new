@@ -259,26 +259,51 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .zoomable-inner{display:block;min-width:100%;zoom:1}
 
 /* === 2-PAGE CLEAN PRINT CSS === */
+/* === A3 FULL-PAGE CLEAN PRINT CSS === */
 @media print{
-  @page { size: landscape; margin: 8mm; }
+  @page { size: A3 landscape; margin: 6mm 6mm 18mm 6mm; }
   .header, .actions, .dimple-nav, .report-tabs, .cal-head, .sync-status,
   .admin-msg-banner, .fab-help, .zoom-toolbar, .footer, footer,
   #btnPDF, #btnExport, #btnImport, #btnLogout {
     display: none !important;
   }
   body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
-  .container { max-width: 100% !important; padding: 0 !important; }
+  .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
   .card { box-shadow: none !important; border: none !important; margin: 0 !important; }
-  .section-head { background: #1a3c5e !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section-head {
+    background: #1a3c5e !important;
+    color: #fff !important;
+    padding: 8px 12px !important;
+    font-size: 15px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .zoomable-outer { overflow: visible !important; max-height: none !important; }
-  .zoomable-inner { zoom: 0.65 !important; }
+  #zoomInner { zoom: 0.96 !important; }
   #zoom2Outer { page-break-before: always; margin-top: 10px; }
-  #zoom2Inner { zoom: 1 !important; }
-  h4 { page-break-before: always; }
-  table { width: 100% !important; min-width: 0 !important; font-size: 8.5px !important; }
-  th, td { position: static !important; padding: 3px 2px !important; }
-  th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  tr.sun-row td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #zoom2Inner { zoom: 1.05 !important; }
+  h4 { page-break-before: always; font-size: 16px !important; }
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 10.5px !important;
+    border-collapse: collapse !important;
+  }
+  th, td {
+    position: static !important;
+    padding: 6.5px 3px !important;
+    line-height: 1.35 !important;
+    border: 1px solid #94a3b8 !important;
+  }
+  th {
+    font-size: 10px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  tr.sun-row td, tr.total-row td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 
 .admin-tabs{display:flex;gap:0;border-bottom:2px solid #d1dce8}
