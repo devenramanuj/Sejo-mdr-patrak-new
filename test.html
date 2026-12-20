@@ -3537,49 +3537,61 @@ if(STORED_VERSION!==CURRENT_VERSION){
       <title>AWC Stock Report</title>
       ${styles}
       <style>
-        @page { size: A3 landscape; margin: 5mm; }
-        body { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
-        .awc-page {
-          width: 100% !important;
-          margin: 0 !important;
-          padding: 8px !important;
-          border: 2px solid #000 !important;
-          box-sizing: border-box !important;
-          page-break-after: always !important;
-          break-after: page !important;
-        }
-        .awc-page:last-of-type {
-          page-break-after: auto !important;
-          break-after: auto !important;
-        }
-        .awc-hdr { padding-bottom: 6px !important; margin-bottom: 6px !important; }
-        .awc-hdr-row { font-size: 13px !important; color: #000 !important; }
-        .awc-tbl { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; }
-        .awc-tbl th, .awc-tbl td {
-          padding: 5px 2px !important;
-          font-size: 9.5px !important;
-          line-height: 1.25 !important;
-          color: #000 !important;
-          border: 1px solid #000 !important;
-          white-space: normal !important;
-        }
-        .sum-grid-wrap { margin-top: 10px !important; overflow: visible !important; }
-        .sum-grid { min-width: 0 !important; width: 100% !important; gap: 6px !important; }
-        .sum-grid.cols-5 { grid-template-columns: repeat(5, 1fr) !important; }
-        .sum-grid.cols-4 { grid-template-columns: repeat(4, 1fr) !important; }
-        .sum-box th, .sum-box td {
-          padding: 4.5px 4px !important;
-          font-size: 9.5px !important;
-          line-height: 1.25 !important;
-          color: #000 !important;
-          font-weight: 700 !important;
-          border: 1px solid #000 !important;
-        }
-        .awc-sign {
-          margin-top: 22px !important;
-          font-size: 13px !important;
-          color: #000 !important;
-        }
+        @page { size: A3 landscape; margin: 4mm; }
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+}
+.awc-page {
+  width: 100% !important;
+  height: 286mm !important;        /* A3 landscape (297mm) - 8mm margin = 289mm */
+  max-height: 286mm !important;
+  overflow: hidden !important;     /* આનાથી 3જું કોરું પેજ ક્યારેય નહીં બને */
+  margin: 0 !important;
+  padding: 6px !important;
+  border: 2px solid #000 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  page-break-after: always !important;
+  break-after: page !important;
+}
+.awc-page:last-of-type {
+  page-break-after: auto !important;
+  break-after: auto !important;
+}
+.awc-hdr { padding-bottom: 4px !important; margin-bottom: 4px !important; }
+.awc-hdr-row { font-size: 12px !important; color: #000 !important; }
+.awc-tbl { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; }
+.awc-tbl th, .awc-tbl td {
+  padding: 3.5px 2px !important;
+  font-size: 8.8px !important;
+  line-height: 1.15 !important;
+  color: #000 !important;
+  border: 1px solid #000 !important;
+  white-space: normal !important;
+}
+.sum-grid-wrap { margin-top: 6px !important; overflow: visible !important; }
+.sum-grid { min-width: 0 !important; width: 100% !important; gap: 6px !important; }
+.sum-grid.cols-5 { grid-template-columns: repeat(5, 1fr) !important; }
+.sum-grid.cols-4 { grid-template-columns: repeat(4, 1fr) !important; }
+.sum-box th, .sum-box td {
+  padding: 3px 4px !important;
+  font-size: 8.8px !important;
+  line-height: 1.15 !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  border: 1px solid #000 !important;
+}
+.awc-sign {
+  margin-top: 8px !important;
+  font-size: 12px !important;
+  color: #000 !important;
+}
+
       </style>
     </head>
     <body>${content}</body>
