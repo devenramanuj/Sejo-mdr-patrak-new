@@ -3542,6 +3542,95 @@ if(STORED_VERSION!==CURRENT_VERSION){
     caches.keys().then(names=>names.forEach(n=>caches.delete(n)));
   }
 }
+  function printAwcTwoPages() {
+  const pages = document.querySelectorAll('.awc-page');
+  if (!pages.length) {
+    alert('પહેલા AWC Stock (2 પેજ) ટેબ ખોલો.');
+    return;
+  }
+
+  let oldFrame = document.getElementById('awcPrintFrame');
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'awcPrintFrame';
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = '0';
+  document.body.appendChild(iframe);
+
+  const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
+  const content = Array.from(pages).map(p => p.outerHTML).join('\n');
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(`
+    <!DOCTYPE html>
+    <html lang="gu">
+    <head>
+      <meta charset="UTF-8">
+      <title>AWC Stock Report</title>
+      ${styles}
+      <style>
+        @page { size: A3 landscape; margin: 5mm; }
+        body { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+        .awc-page {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 8px !important;
+          border: 2px solid #000 !important;
+          box-sizing: border-box !important;
+          page-break-after: always !important;
+          break-after: page !important;
+        }
+        .awc-page:last-of-type {
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+        .awc-hdr { padding-bottom: 6px !important; margin-bottom: 6px !important; }
+        .awc-hdr-row { font-size: 13px !important; color: #000 !important; }
+        .awc-tbl { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; }
+        .awc-tbl th, .awc-tbl td {
+          padding: 5px 2px !important;
+          font-size: 9.5px !important;
+          line-height: 1.25 !important;
+          color: #000 !important;
+          border: 1px solid #000 !important;
+          white-space: normal !important;
+        }
+        .sum-grid-wrap { margin-top: 10px !important; overflow: visible !important; }
+        .sum-grid { min-width: 0 !important; width: 100% !important; gap: 6px !important; }
+        .sum-grid.cols-5 { grid-template-columns: repeat(5, 1fr) !important; }
+        .sum-grid.cols-4 { grid-template-columns: repeat(4, 1fr) !important; }
+        .sum-box th, .sum-box td {
+          padding: 4.5px 4px !important;
+          font-size: 9.5px !important;
+          line-height: 1.25 !important;
+          color: #000 !important;
+          font-weight: 700 !important;
+          border: 1px solid #000 !important;
+        }
+        .awc-sign {
+          margin-top: 22px !important;
+          font-size: 13px !important;
+          color: #000 !important;
+        }
+      </style>
+    </head>
+    <body>${content}</body>
+    </html>
+  `);
+  doc.close();
+
+  setTimeout(() => {
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+  }, 400);
+}
+
 </script>
   <footer style="text-align: center; margin: 20px 0; clear: both; display: block; position: relative; z-index: 9999;">
     <a href="privacy.html" target="_blank" style="color: #666; text-decoration: none; font-size: 14px; font-weight: bold;">Privacy Policy</a>
