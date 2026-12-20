@@ -2680,13 +2680,29 @@ function renderReportPage(){
           <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
             <b>ઘટક :</b><br><span style="font-size:14px;font-weight:700">ધંધુકા</span>
           </td>
-          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>આંગણવાડી કાર્યકરનું નામ :</b><br><span style="font-size:14px;font-weight:700">નિતાબેન દેવેન્દ્રભાઈ રામાનુજ</span>
+                  <tr>
+          <td style="width:22%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>જિલ્લો :</b><br><span style="font-size:14px;font-weight:700">અમદાવાદ</span>
           </td>
-          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>આંગણવાડીનો કોડ નંબર :</b><br><span style="font-size:14px;font-weight:700">૦૫</span>
+          <td style="width:52%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>આંગણવાડી કેન્દ્રનું નામ :</b><br><span style="font-size:14px;font-weight:700">${cNamePrint || centerCode} આં. કેન્દ્ર</span>
+          </td>
+          <td style="width:26%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>માસ / વર્ષ :</b><br><span style="font-size:14px;font-weight:700">${MONTHS_FULL[state.calM]} / ${state.calY}</span>
           </td>
         </tr>
+        <tr>
+          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>ઘટક (સેજો) :</b><br><span style="font-size:14px;font-weight:700">${currentSajo || 'ધંધુકા'}</span>
+          </td>
+          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>આંગણવાડી કાર્યકરનું નામ :</b><br><span style="font-size:14px;font-weight:700">______________________</span>
+          </td>
+          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
+            <b>આંગણવાડીનો કોડ નંબર :</b><br><span style="font-size:14px;font-weight:700">${centerCode || '—'}</span>
+          </td>
+        </tr>
+
       </table>
     </div>
     <div class="section-head">📊 માસિક પત્રક-૪ — ${MONTHS_FULL[state.calM]} ${state.calY}</div>
