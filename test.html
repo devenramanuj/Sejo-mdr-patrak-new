@@ -481,51 +481,58 @@ input, textarea, button, a{ -webkit-user-select: text; }
   .print-only-header { display: none !important; }
 @media print {
   @page {
+  @media print {
+  @page {
     size: A3 landscape;
-    margin: 4mm;
+    margin: 2mm;
   }
   html, body {
     margin: 0 !important;
     padding: 0 !important;
-    width: 100% !important;
-    height: auto !important;
     background: #fff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  /* ઉપરના બધા બટનો, ટેબ્સ, હેડર અને નીચેનું મેનૂ છુપાવવા */
-  .no-print, .dimple-nav, .fab-help, .header, .sync-status,
-  .report-tabs, .cal-head, .actions, .footer, footer,
-  button, #btnLogout, #centerInfoBar, .logout-btn {
+  /* ઉપરની ટેબ્સ, બટનો, ખાલી જગ્યા અને નીચેનું મેનૂ બધું જ સંપૂર્ણ ગાયબ કરવા */
+  body > *:not(.container),
+  .header, #centerInfoBar, .sync-status, .fab-help, .dimple-nav,
+  .report-tabs, .cal-head, .actions, .no-print, button, .footer, footer {
     display: none !important;
-  }
-  .print-only-header { display: block !important; }
-  /* ફક્ત 2 જ પેજ બને તે માટે */
-  .awc-page {
-    width: 100% !important;
-    padding: 4px !important;
+    height: 0 !important;
     margin: 0 !important;
+    padding: 0 !important;
+  }
+  .container, .tab-content, .card, .section-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .awc-page {
+    margin: 0 !important;
+    padding: 3px !important;
     border: 1.5px solid #0f172a !important;
-    box-sizing: border-box !important;
     page-break-after: always !important;
     break-after: page !important;
+    page-break-inside: avoid !important;
   }
   .awc-page:last-of-type {
     page-break-after: auto !important;
     break-after: auto !important;
   }
   .awc-tbl th, .awc-tbl td {
-    padding: 1.5px 1px !important;
-    font-size: 7px !important;
-    line-height: 1.1 !important;
+    padding: 1.2px 1px !important;
+    font-size: 6.8px !important;
+    line-height: 1.08 !important;
   }
-  .sum-grid-wrap { margin-top: 4px !important; }
+  .sum-grid-wrap { margin-top: 3px !important; }
   .sum-box th, .sum-box td {
-    padding: 1.5px 2px !important;
-    font-size: 7px !important;
-    line-height: 1.1 !important;
+    padding: 1px 2px !important;
+    font-size: 6.8px !important;
   }
-  .awc-sign { margin-top: 6px !important; font-size: 9px !important; }
+  .awc-sign { margin-top: 5px !important; font-size: 8.5px !important; }
 }
 
 
