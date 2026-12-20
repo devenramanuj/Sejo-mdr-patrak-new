@@ -2655,7 +2655,7 @@ function renderReportPage(){
   const cNamePrint = currentCenterName || (getCenterNameMap()[centerCode] || "");
 
   const monthlyHtml=`<div class="card">
-    <div class="print-only-header" style="padding:0 !important;border:2px solid #0f172a !important;border-radius:0 !important;background:#fff !important">
+        <div class="print-only-header" style="padding:0 !important;border:2px solid #0f172a !important;border-radius:0 !important;background:#fff !important">
       <div style="padding:8px 12px;border-bottom:1.5px solid #0f172a;text-align:center;line-height:1.4">
         <div style="font-size:13.5px;font-weight:700;color:#0f172a">
           ગુજરાત સરકારના મહિલા અને બાળ વિકાસ વિભાગ સંચાલિત સંકલિત બાળ વિકાસ સેવા યોજના
@@ -2666,22 +2666,6 @@ function renderReportPage(){
       </div>
       <table style="width:100% !important;border-collapse:collapse !important;margin:0 !important;font-size:13px !important">
         <tr>
-          <td style="width:22%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>જિલ્લો :</b><br><span style="font-size:14px;font-weight:700">અમદાવાદ</span>
-          </td>
-          <td style="width:52%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>આંગણવાડી કેન્દ્રનું નામ :</b><br><span style="font-size:14px;font-weight:700">${cNamePrint || 'ભલગામડા'} આં. કેન્દ્ર</span>
-          </td>
-          <td style="width:26%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>માસ / વર્ષ :</b><br><span style="font-size:14px;font-weight:700">${MONTHS_FULL[state.calM]} / ${state.calY}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
-            <b>ઘટક :</b><br><span style="font-size:14px;font-weight:700">ધંધુકા</span>
-          </td>
-        <tr>
-                  <tr>
           <td style="width:22%;border:1px solid #0f172a !important;padding:6px 10px !important;text-align:left !important;vertical-align:top">
             <b>જિલ્લો :</b><br><span style="font-size:14px;font-weight:700">અમદાવાદ</span>
           </td>
@@ -2703,6 +2687,9 @@ function renderReportPage(){
             <b>આંગણવાડીનો કોડ નંબર :</b><br><span style="font-size:14px;font-weight:700">${centerCode || '—'}</span>
           </td>
         </tr>
+      </table>
+    </div>
+
 
 
       </table>
