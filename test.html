@@ -3542,54 +3542,7 @@ if(STORED_VERSION!==CURRENT_VERSION){
     caches.keys().then(names=>names.forEach(n=>caches.delete(n)));
   }
 }
-function printAwcTwoPages() {
-  const pages = document.querySelectorAll('.awc-page');
-  if (!pages.length) { window.print(); return; }
-
-  const printWin = window.open('', '_blank');
-  const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
-  const content = Array.from(pages).map(p => p.outerHTML).join('\n');
-
-  printWin.document.write(`
-    <!DOCTYPE html>
-    <html lang="gu">
-    <head>
-      <meta charset="UTF-8">
-      <title>AWC Stock Report</title>
-      ${styles}
-      <style>
-        @page { size: A3 landscape; margin: 4mm; }
-        body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
-        .awc-page {
-          width: 100% !important;
-          margin: 0 !important;
-          padding: 4px !important;
-          border: 1.5px solid #0f172a !important;
-          box-sizing: border-box !important;
-          page-break-after: always !important;
-          break-after: page !important;
-        }
-        .awc-page:last-of-type {
-          page-break-after: auto !important;
-          break-after: auto !important;
-        }
-        .awc-tbl th, .awc-tbl td { padding: 1.5px 1px !important; font-size: 7px !important; line-height: 1.1 !important; }
-        .sum-box th, .sum-box td { padding: 1.5px 2px !important; font-size: 7px !important; }
-      </style>
-    </head>
-    <body>
-      ${content}
-      <script>
-        window.onload = function() {
-          setTimeout(function() { window.print(); window.close(); }, 300);
-        };
-      <\/script>
-    </body>
-    </html>
-  `);
-  printWin.document.close();
-}
-
+function
 </script>
   <footer style="text-align: center; margin: 20px 0; clear: both; display: block; position: relative; z-index: 9999;">
     <a href="privacy.html" target="_blank" style="color: #666; text-decoration: none; font-size: 14px; font-weight: bold;">Privacy Policy</a>
