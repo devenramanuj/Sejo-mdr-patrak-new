@@ -138,7 +138,7 @@ body{
 .msg-chip{display:inline-block;background:#f3e8ff;color:#5b21b6;border:1px solid #d8b4fe;border-radius:14px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;margin:3px 3px 3px 0}
 .msg-chip:hover{background:#e9d5ff}
 
-.card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #d1dce8;overflow:hidden}
+.card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #d1dce8;}
 .section-head{background:linear-gradient(135deg,#1a3c5e,#2563a8);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .section-body{padding:12px}
 .skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px;height:120px;margin:12px}
@@ -436,12 +436,30 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
 .con-toolbar button.btn-export-con{background:#1b8f57}
 .con-loading{text-align:center;padding:30px;color:#5b21b6;font-size:14px;font-weight:700}
 .con-error{text-align:center;padding:20px;color:#cc3d3d;font-size:13px}
-.con-table-wrap{display:block;width:100%;max-width:100%;overflow-x:scroll !important;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.con-table{width:max-content !important;min-width:100%;border-collapse:collapse;font-size:11px}
-.con-table th{background:#3b0764;color:#fff;padding:8px 6px;text-align:center;white-space:nowrap;position:sticky;top:0;z-index:2;border:1px solid rgba(255,255,255,.15)}
-.con-table th.con-c1{position:sticky;left:0;z-index:5;background:#3b0764;width:1%;min-width:auto;white-space:nowrap;text-align:left;padding:8px 8px}
-.con-table td{padding:6px;text-align:center;border:1px solid #e2e8f0;white-space:nowrap}
-.con-table td.con-c1{position:sticky;left:0;z-index:3;background:#fff;font-weight:700;width:1%;min-width:auto;white-space:nowrap;text-align:left;padding:6px 8px;box-shadow:2px 0 4px rgba(0,0,0,.06)}
+.con-table-wrap{
+  display:block;
+  width:100%;
+  overflow-x:auto !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  position:relative;
+  z-index:1;
+}
+.con-table{
+  width:max-content !important;
+  min-width:100%;
+  border-collapse:collapse;
+  font-size:11px;
+}
+.con-table th.con-c1,
+.con-table td.con-c1{
+  position:static !important; /* sticky ના કારણે મોબાઈલમાં સ્ક્રોલ જામ થાય છે */
+  white-space:nowrap;
+  text-align:left;
+  padding:6px 8px;
+}
+.con-table th.con-c1{ background:#3b0764; }
+.con-table td.con-c1{ background:#fff; font-weight:700; }
 .con-table tr:nth-child(even) td{background:#f8fafc}
 .con-table tr:nth-child(even) td.con-c1{background:#f8fafc}
 .con-table tr.con-total td{background:#fef3c7 !important;font-weight:800;color:#92400e;border-top:2px solid #f59e0b}
