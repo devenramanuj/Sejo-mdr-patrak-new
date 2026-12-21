@@ -2429,8 +2429,8 @@ function buildNewPatrak4HTML(){
     n: 0,
     ghauM:0, ghauA:0, ghau:0,
     chokhaM:0, chokhaA:0, chokha:0,
-    telM:0, telA:0, tel:0,
-    chanaM:0, chanaA:0, chana:0,
+    telM:0, telA5:0, telA7:0, telA8:0, tel:0,
+    chanaM10:0, chanaM30:0, chanaA15:0, chanaA20:0, chana:0,
     mugM:0, mugA:0, mug:0,
     dalA:0
   };
@@ -2443,8 +2443,21 @@ function buildNewPatrak4HTML(){
 
     const gM = u.ghauM||0, gA = u.ghauA||0, gT = u.ghau||0;
     const cM = u.chokhaM||0, cA = u.chokhaA||0, cT = u.chokha||0;
-    const tM = u.telM||0, tA = u.telA||0, tT = u.tel||0;
-    const chM = (u.chanaM||0)+(u.chanadalM||0), chA = (u.chanaA||0)+(u.chanadalA||0), chT = chM + chA;
+
+    // તેલ પેટા કોલમ: સવાર ૫g | બપોર ૫g (મંગળ) | બપોર ૭g (સોમ,બુધ,ગુરુ,શુક્ર) | બપોર ૮g (શનિ)
+    const tM = u.telM||0;
+    const tA5 = (dow === 2 && u.telA) ? u.telA : 0;
+    const tA7 = ([1,3,4,5].includes(dow) && u.telA) ? u.telA : 0;
+    const tA8 = (dow === 6 && u.telA) ? u.telA : 0;
+    const tT = u.tel||0;
+
+    // ચણા + ચણાદાળ પેટા કોલમ: સવાર ૧૦g (શુક્ર) | સવાર ૩૦g (મંગળ) | સવાર ૧૦g (ગુરુ-ચણાદાળ) | બપોર ૧૫g (શનિ) | બપોર ૨૦g (બુધ)
+    const chM10 = ((dow === 5 && u.chanaM) ? u.chanaM : 0) + ((dow === 4 && u.chanadalM) ? u.chanadalM : 0);
+    const chM30 = (dow === 2 && u.chanadalM) ? u.chanadalM : 0;
+    const chA15 = (dow === 6 && u.chanaA) ? u.chanaA : 0;
+    const chA20 = (dow === 3 && u.chanaA) ? u.chanaA : 0;
+    const chT = chM10 + chM30 + chA15 + chA20;
+
     const mM = u.mugM||0, mA = u.mugA||0, mT = u.mug||0;
     const dA = u.dalA||0;
 
@@ -2458,13 +2471,10 @@ function buildNewPatrak4HTML(){
     tot.n += n;
     tot.ghauM += gM; tot.ghauA += gA; tot.ghau += gT;
     tot.chokhaM += cM; tot.chokhaA += cA; tot.chokha += cT;
-    tot.telM += tM; tot.telA += tA; tot.tel += tT;
-    tot.chanaM += chM; tot.chanaA += chA; tot.chana += chT;
+    tot.telM += tM; tot.telA5 += tA5; tot.telA7 += tA7; tot.telA8 += tA8; tot.tel += tT;
+    tot.chanaM10 += chM10; tot.chanaM30 += chM30; tot.chanaA15 += chA15; tot.chanaA20 += chA20; tot.chana += chT;
     tot.mugM += mM; tot.mugA += mA; tot.mug += mT;
     tot.dalA += dA;
-
-    const telRate = dow===2 ? "5" : ([1,3,4,5].includes(dow) ? "7" : (dow===6 ? "8" : ""));
-    const telACell = tA ? `${tA}` + (telRate ? `<span style="font-size:8.5px;color:#475569">(${telRate})</span>` : "") : "";
 
     rows += `<tr class="${dow===0?'sun-row':''}">
       <td><b>${d}</b></td>
@@ -2472,8 +2482,8 @@ function buildNewPatrak4HTML(){
       <td><b>${n||""}</b></td>
       <td>${gM||""}</td><td>${gA||""}</td><td class="bold-col">${gT||""}</td><td class="bold-col">${fmt(bGhau,3)}</td>
       <td>${cM||""}</td><td>${cA||""}</td><td class="bold-col">${cT||""}</td><td class="bold-col">${fmt(bChokha,3)}</td>
-      <td>${tM||""}</td><td>${telACell}</td><td class="bold-col">${tT||""}</td><td class="bold-col">${fmt(bTel,3)}</td>
-      <td>${chM||""}</td><td>${chA||""}</td><td class="bold-col">${chT||""}</td><td class="bold-col">${fmt(bChana,3)}</td>
+      <td>${tM||""}</td><td>${tA5||""}</td><td>${tA7||""}</td><td>${tA8||""}</td><td class="bold-col">${tT||""}</td><td class="bold-col">${fmt(bTel,3)}</td>
+      <td>${chM10||""}</td><td>${chM30||""}</td><td>${chA15||""}</td><td>${chA20||""}</td><td class="bold-col">${chT||""}</td><td class="bold-col">${fmt(bChana,3)}</td>
       <td>${mM||""}</td><td>${mA||""}</td><td class="bold-col">${mT||""}</td><td class="bold-col">${fmt(bMug,3)}</td>
       <td class="bold-col">${dA||""}</td><td class="bold-col">${fmt(bDal,3)}</td>
     </tr>`;
@@ -2485,8 +2495,8 @@ function buildNewPatrak4HTML(){
     <td><b>${tot.n}</b></td>
     <td><b>${tot.ghauM}</b></td><td><b>${tot.ghauA}</b></td><td><b>${tot.ghau}</b></td><td><b>${fmt(bGhau,3)}</b></td>
     <td><b>${tot.chokhaM}</b></td><td><b>${tot.chokhaA}</b></td><td><b>${tot.chokha}</b></td><td><b>${fmt(bChokha,3)}</b></td>
-    <td><b>${tot.telM}</b></td><td><b>${tot.telA}</b></td><td><b>${tot.tel}</b></td><td><b>${fmt(bTel,3)}</b></td>
-    <td><b>${tot.chanaM}</b></td><td><b>${tot.chanaA}</b></td><td><b>${tot.chana}</b></td><td><b>${fmt(bChana,3)}</b></td>
+    <td><b>${tot.telM}</b></td><td><b>${tot.telA5}</b></td><td><b>${tot.telA7}</b></td><td><b>${tot.telA8}</b></td><td><b>${tot.tel}</b></td><td><b>${fmt(bTel,3)}</b></td>
+    <td><b>${tot.chanaM10}</b></td><td><b>${tot.chanaM30}</b></td><td><b>${tot.chanaA15}</b></td><td><b>${tot.chanaA20}</b></td><td><b>${tot.chana}</b></td><td><b>${fmt(bChana,3)}</b></td>
     <td><b>${tot.mugM}</b></td><td><b>${tot.mugA}</b></td><td><b>${tot.mug}</b></td><td><b>${fmt(bMug,3)}</b></td>
     <td><b>${tot.dalA}</b></td><td><b>${fmt(bDal,3)}</b></td>
   </tr>`;
@@ -2504,23 +2514,32 @@ function buildNewPatrak4HTML(){
       <table class="awc-tbl">
         <thead>
           <tr class="hdr-l1">
-            <th rowspan="2">તારીખ</th>
-            <th colspan="2">લાભાર્થી</th>
-            <th colspan="4">આટો (ઘઉં)<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sGhau.o,3)} | આવક: ${fmt(sGhau.r,3)} | કુલ: ${fmt(sGhau.tot,3)} kg</span></th>
-            <th colspan="4">ચોખા<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sChokha.o,3)} | આવક: ${fmt(sChokha.r,3)} | કુલ: ${fmt(sChokha.tot,3)} kg</span></th>
-            <th colspan="4">તેલ<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sTel.o,3)} | આવક: ${fmt(sTel.r,3)} | કુલ: ${fmt(sTel.tot,3)} kg</span></th>
-            <th colspan="4">ચણા + ચણાદાળનો લોટ<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sChanaTot.o,3)} | આવક: ${fmt(sChanaTot.r,3)} | કુલ: ${fmt(sChanaTot.tot,3)} kg</span></th>
-            <th colspan="4">મગ<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sMug.o,3)} | આવક: ${fmt(sMug.r,3)} | કુલ: ${fmt(sMug.tot,3)} kg</span></th>
-            <th colspan="2">તુવેર દાળ<br><span style="font-size:9px;font-weight:600">ઉઘડતી: ${fmt(sDal.o,3)} | આવક: ${fmt(sDal.r,3)} | કુલ: ${fmt(sDal.tot,3)} kg</span></th>
+            <th rowspan="3">તારીખ</th>
+            <th colspan="2" rowspan="2">લાભાર્થી</th>
+            <th colspan="4">આટો (ઘઉં)<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sGhau.o,3)} | આવક: ${fmt(sGhau.r,3)} | કુલ: ${fmt(sGhau.tot,3)} kg</span></th>
+            <th colspan="4">ચોખા<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sChokha.o,3)} | આવક: ${fmt(sChokha.r,3)} | કુલ: ${fmt(sChokha.tot,3)} kg</span></th>
+            <th colspan="6">તેલ<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sTel.o,3)} | આવક: ${fmt(sTel.r,3)} | કુલ: ${fmt(sTel.tot,3)} kg</span></th>
+            <th colspan="6">ચણા + ચણાદાળનો લોટ<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sChanaTot.o,3)} | આવક: ${fmt(sChanaTot.r,3)} | કુલ: ${fmt(sChanaTot.tot,3)} kg</span></th>
+            <th colspan="4">મગ<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sMug.o,3)} | આવક: ${fmt(sMug.r,3)} | કુલ: ${fmt(sMug.tot,3)} kg</span></th>
+            <th colspan="2">તુવેર દાળ<br><span style="font-size:8.5px;font-weight:600">ઉઘડતી: ${fmt(sDal.o,3)} | આવક: ${fmt(sDal.r,3)} | કુલ: ${fmt(sDal.tot,3)} kg</span></th>
           </tr>
           <tr class="hdr-l2">
+            <th rowspan="2">સવારનો<br>વપરાશ</th><th rowspan="2">બપોરનો<br>વપરાશ</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">સવારનો<br>વપરાશ</th><th rowspan="2">બપોરનો<br>વપરાશ</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">સવારનો<br>વપરાશ (5g)</th>
+            <th colspan="3">બપોરનો વપરાશ</th>
+            <th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th colspan="2">સવારનો વપરાશ</th>
+            <th colspan="2">બપોરનો વપરાશ</th>
+            <th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">સવારનો<br>વપરાશ</th><th rowspan="2">બપોરનો<br>વપરાશ</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">બપોરનો<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+          </tr>
+          <tr class="hdr-l3">
             <th>સવાર</th><th>બપોર</th>
-            <th>સવારનો<br>વપરાશ</th><th>બપોરનો<br>વપરાશ</th><th>કુલ<br>વપરાશ</th><th>બંધ<br>સિલક</th>
-            <th>સવારનો<br>વપરાશ</th><th>બપોરનો<br>વપરાશ</th><th>કુલ<br>વપરાશ</th><th>બંધ<br>સિલક</th>
-            <th>સવારનો<br>વપરાશ</th><th>બપોરનો વપરાશ<br>(૫/૭/૮ ગ્રામ)</th><th>કુલ<br>વપરાશ</th><th>બંધ<br>સિલક</th>
-            <th>સવારનો<br>વપરાશ</th><th>બપોરનો<br>વપરાશ</th><th>કુલ<br>વપરાશ</th><th>બંધ<br>સિલક</th>
-            <th>સવારનો<br>વપરાશ</th><th>બપોરનો<br>વપરાશ</th><th>કુલ<br>વપરાશ</th><th>બંધ<br>સિલક</th>
-            <th>બપોરનો<br>વપરાશ</th><th>બંધ<br>સિલક</th>
+            <th>5g</th><th>7g</th><th>8g</th>
+            <th>10g</th><th>30g</th>
+            <th>15g</th><th>20g</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
