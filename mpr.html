@@ -1344,13 +1344,18 @@ function bootApp(isNewLogin=false){
 
 function loadLocalFallback(){
   const raw = localStorage.getItem("mdr_offline_" + centerCode);
-  if(!raw) return;
-  try{
-    const d = JSON.parse(raw);
-    if(d.inv) state.inv = normalizeInv(d.inv);
-    if(d.ben) state.ben = d.ben;
-    if(d.p3) state.p3 = d.p3;
-  }catch(_){}
+  if(raw){
+    try{
+      const d = JSON.parse(raw);
+      if(d.inv) state.inv = normalizeInv(d.inv);
+      if(d.ben) state.ben = d.ben;
+      if(d.p3) state.p3 = d.p3;
+    }catch(_){}
+  }
+  const rawP3 = localStorage.getItem("mdr_p3_" + centerCode);
+  if(rawP3){
+    try{ state.p3 = JSON.parse(rawP3) || state.p3; }catch(_){}
+  }
 }
 
 async function syncCloud(isNewLogin=false){
@@ -1381,7 +1386,7 @@ async function syncCloud(isNewLogin=false){
     if(data && data.status !== "new_user" && data.status !== "error"){
       if(data.inv) state.inv = normalizeInv(data.inv);
       if(data.ben) state.ben = data.ben;
-      localStorage.setItem("mdr_offline_" + centerCode, JSON.stringify({inv:state.inv, ben:state.ben}));
+      localStorage.setItem("mdr_offline_" + centerCode, JSON.stringify({inv:state.inv, ben:state.ben, p3:state.p3}));
       setStatus(`☁️ Synced — ${centerCode}`);
       render();
     } else if(data.status === "new_user"){
@@ -1402,6 +1407,7 @@ async function saveState(){
   
   const dataToSave = {inv: state.inv, ben: state.ben, p3: state.p3, timestamp: new Date().toISOString()};
   localStorage.setItem("mdr_offline_" + centerCode, JSON.stringify(dataToSave));
+  localStorage.setItem("mdr_p3_" + centerCode, JSON.stringify(state.p3 || {}));
   
   if(!_hasURL){ 
     setStatus(`💾 Local save OK — ${new Date().toLocaleTimeString('gu-IN')}`, "#1b8f57"); 
@@ -3631,6 +3637,7 @@ document.addEventListener('input', e=>{
   if(t.matches('input[data-p3]')){
     if(!state.p3) state.p3 = {};
     state.p3[t.dataset.p3] = t.value;
+    if(centerCode) localStorage.setItem("mdr_p3_" + centerCode, JSON.stringify(state.p3));
     scheduleSave();
   }
   if(t.matches('input[data-inv]')){
