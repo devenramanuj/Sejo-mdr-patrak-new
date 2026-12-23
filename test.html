@@ -2025,15 +2025,16 @@ function calcMonthBills(y, m, ben, curMU){
       total: curMU.totalN * 2.19,
       note: `${curMU.totalN} લાભાર્થી × ₹2.19 (સવાર: ₹${fmt(curMU.totalN*0.88,2)} + બપોર: ₹${fmt(curMU.totalN*1.31,2)})`
     },
-    {
+        {
       group: "SNA",
       name: "🍎 ૨. ફળ બિલ (અઠવાડિયામાં ૨ દિવસ)",
-      desc: "સોમવાર અને ગુરુવાર (સ. ₹2.00)",
+      desc: "સોમવાર અને ગુરુવાર (₹6.25 × 8 દિવસ = ₹50)",
       qty: fruitBenCount,
-      rate: 2.00,
-      total: fruitBenCount * 2.00,
-      note: `${fruitBenCount} લાભાર્થી × ₹2.00 (માસિક ૮ દિવસ મુજબ)`
+      rate: 6.25,
+      total: fruitBenCount * 6.25,
+      note: `${fruitBenCount} લાભાર્થી × ₹6.25 (પરિપત્ર મુજબ માસિક ૮ દિવસ)`
     },
+
     {
       group: "SNA",
       name: "⚪ ૩. તલ બિલ",
