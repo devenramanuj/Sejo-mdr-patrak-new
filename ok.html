@@ -4029,8 +4029,7 @@ document.addEventListener('click', e=>{
     const buyDel = t.closest('[data-buy-del]');
   if(buyDel){ delPurchase(buyDel.dataset.buyDel); return; }
 
-  const delBtn = t.closest('.btn-del-log');
-  if(delBtn){
+  
   if(t.id==='btnBuyShare'){ shareBuys(); return; }
   if(t.id==='btnShareM'){ shareMonthly(); return; }
   if(t.id==='btnPDF'){ generateMonthlyPDF(); return; }
