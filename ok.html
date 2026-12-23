@@ -4026,8 +4026,11 @@ document.addEventListener('click', e=>{
   if(t.id==='btnPrint'){ window.print(); return; }
   if(t.id==='btnShare'){ shareReport(); return; }
   if(t.id==='btnBuyAdd'){ addPurchase(); return; }
-  const buyDel=t.closest('[data-buy-del]');
+    const buyDel = t.closest('[data-buy-del]');
   if(buyDel){ delPurchase(buyDel.dataset.buyDel); return; }
+
+  const delBtn = t.closest('.btn-del-log');
+  if(delBtn){
   if(t.id==='btnBuyShare'){ shareBuys(); return; }
   if(t.id==='btnShareM'){ shareMonthly(); return; }
   if(t.id==='btnPDF'){ generateMonthlyPDF(); return; }
