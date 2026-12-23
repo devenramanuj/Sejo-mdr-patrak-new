@@ -3883,8 +3883,12 @@ document.addEventListener('click', e=>{
     return;
   }
 
+    const buyDel = t.closest('[data-buy-del]');
+  if(buyDel){ delPurchase(buyDel.dataset.buyDel); return; }
+
   const delBtn = t.closest('.btn-del-log');
   if(delBtn){
+
     const ts = delBtn.dataset.ts;
     const code = delBtn.dataset.code;
     if(!confirm(`આ લોગ એન્ટ્રી (${code}) Admin Panel માંથી દૂર કરવી છે?`)) return;
