@@ -735,7 +735,7 @@ const INBOX_TAG = "[FROM_CENTER]";
 
 const PAY_AMOUNT = 99;
 const PAY_UPI_ID = "9276505035@upi";
-const PAY_UPI_NAME = "Devendrakumar Jankidas Ramanuj";
+const PAY_UPI_NAME = "D.j.r";
 const PAY_WA_NUMBER = "919276505035";
 
 function getPaidMonthKey(code, y, m){
@@ -780,7 +780,7 @@ function renderPayModal(){
   const map = getCenterNameMap();
   const cName = currentCenterName || map[centerCode] || "નવું કેન્દ્ર";
   const mLabel = `${MONTHS_FULL[state.calM]} ${state.calY}`;
-  const upiUri = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=${encodeURIComponent(PAY_UPI_NAME)}&am=${PAY_AMOUNT}&cu=INR&tn=${encodeURIComponent('MDR-' + centerCode)}`;
+  const upiUri = `upi://pay?pa=${PAY_UPI_ID}&pn=${encodeURIComponent(PAY_UPI_NAME)}&am=${PAY_AMOUNT}&cu=INR&tn=MDR99`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
   const waMsg = `નમસ્તે, મારું કેન્દ્ર *${cName} (${centerCode})* છે. મેં *${mLabel}* ના રિપોર્ટ અને A3 PDF માટે *₹${PAY_AMOUNT}* મોકલી દીધા છે, મારો રિપોર્ટ અનલોક કરી દો.`;
   const waUrl = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
@@ -4507,7 +4507,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.9.5';
+const CURRENT_VERSION='3.9.6';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
