@@ -4566,9 +4566,18 @@ html, body {
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
   page-break-after: always !important;
   break-after: page !important;
+}
+.awc-scroll {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.awc-tbl {
+  flex: 1 !important;
 }
 .awc-page:last-of-type {
   page-break-after: auto !important;
@@ -4578,8 +4587,8 @@ html, body {
 .awc-hdr-row { font-size: 12px !important; color: #000 !important; }
 .awc-tbl { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; }
 .awc-tbl th, .awc-tbl td {
-  padding: 3.5px 2px !important;
-  font-size: 8.8px !important;
+  padding: 5.5px 2px !important;
+  font-size: 9.2px !important;
   line-height: 1.15 !important;
   color: #000 !important;
   border: 1px solid #000 !important;
