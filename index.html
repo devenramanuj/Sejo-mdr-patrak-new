@@ -835,7 +835,7 @@ function wrapIfLocked(innerHtml, label){
       <div class="pay-lock-card">
         <div style="font-size:32px;margin-bottom:4px">🔒</div>
         <h3>${label || "રિપોર્ટ તૈયાર છે!"}</h3>
-        <p>પત્રક4,બિલો અને A3 પ્રિન્ટ અને PDF જોવા માટે <b>માત્ર ₹${PAY_AMOUNT}/-</b> પેમેન્ટ કરીને અનલોક કરો.</p>
+        <p>આંકડા, A3 પ્રિન્ટ અને PDF જોવા માટે <b>માત્ર ₹${PAY_AMOUNT}/-</b> પેમેન્ટ કરીને અનલોક કરો.</p>
         <button class="btn-pay-open" data-open-pay="1">🔓 ₹${PAY_AMOUNT} પે કરીને અનલોક કરો</button>
       </div>
     </div>
@@ -2947,11 +2947,203 @@ function buildNewPatrak4HTML(){
   </div>`;
 }
 
-function buildAWCPagesHTML(){
+function buildAwcSummaryPagesHTML(){
   const y=state.calY, m=state.calM, dim=new Date(y,m+1,0).getDate();
   const cLabel=`${currentCenterName||'ભલગામડા'} (${centerCode||'૦૫'})`, mLabel=`${MONTHS_FULL[m]} ${y}`;
   return buildConfigTableHTML(P1_CONFIG,"પેઈઝ-૧: માસિક જથ્થા વપરાશ પત્રક (સત્વઆટો/ઘઉં, ચોખા, તેલ, મગ, તુવેરદાળ)",y,m,dim,cLabel,mLabel,1)
        + buildConfigTableHTML(P2_CONFIG,"પેઈઝ-૨: માસિક જથ્થા વપરાશ પત્રક (ચણા/બેસન, શાકભાજી, ગોળ, તલ)",y,m,dim,cLabel,mLabel,2);
+}
+
+
+function buildAwcCdpoPagesHTML(){
+  const y = state.calY, m = state.calM;
+  const dim = new Date(y, m + 1, 0).getDate();
+  const cName = currentCenterName || (getCenterNameMap()[centerCode] || "");
+  const cLabel = cName ? `${cName} (${centerCode})` : (centerCode || '—');
+  const mLabel = `${MONTHS_FULL[m]} / ${y}`;
+
+  const getStock = (id) => {
+    const iv = state.inv[id] || {o:0, r:0, t:0};
+    return { o: Number(iv.o)||0, r: Number(iv.r)||0, t: Number(iv.t)||0, tot: (Number(iv.o)||0)+(Number(iv.r)||0)+(Number(iv.t)||0) };
+  };
+
+  // Page 1 (Patrak-4 K): ઘઉં, ચોખા, તેલ, મગ, તુવેરદાળ
+  const sGhau = getStock('ghau'), sChokha = getStock('chokha'), sTel = getStock('tel'), sMug = getStock('mug'), sDal = getStock('dal');
+  let bGhau = sGhau.tot, bChokha = sChokha.tot, bTel = sTel.tot, bMug = sMug.tot, bDal = sDal.tot;
+  const t1 = { n:0, gM:0, gA:0, gT:0, cM:0, cA:0, cT:0, tM:0, tA5:0, tA7:0, tA8:0, tT:0, mM:0, mA10:0, mA15:0, mT:0, dA15:0, dA20:0, dT:0 };
+  let rows1 = "";
+
+  // Page 2 (Patrak-4 S): ચણા+ચણાદાળનો લોટ, ગોળ (મંગળ બપોર 15g), તલ, બાલશક્તિ/માતૃશક્તિ/પૂર્ણાશક્તિ પેકેટ
+  const chIv = getStock('chana'), chdIv = getStock('chanadal');
+  const sChTot = { o: chIv.o + chdIv.o, r: chIv.r + chdIv.r, tot: chIv.tot + chdIv.tot };
+  const sGol = getStock('gol'), sTal = getStock('tal');
+  let bCh = sChTot.tot, bGol = sGol.tot, bTal = sTal.tot;
+  const t2 = { n:0, chM10:0, chM30:0, chA15:0, chA20:0, chT:0, goM:0, goA:0, goT:0, ta5:0, ta6:0, ta7:0, taT:0 };
+  let rows2 = "";
+
+  for(let d = 1; d <= 31; d++){
+    if(d > dim){
+      rows1 += `<tr><td><b>${d}</b></td><td>—</td>` + `<td></td>`.repeat(22) + `</tr>`;
+      rows2 += `<tr><td><b>${d}</b></td><td>—</td>` + `<td></td>`.repeat(28) + `</tr>`;
+      continue;
+    }
+    const dow = new Date(y, m, d).getDay();
+    const n = Number(state.ben[dkf(y, m, d)] || 0);
+    const u = calcUsage(dow, n);
+    const cls = dow === 0 ? 'sun-row' : '';
+
+    // Page 1 math
+    const gM=u.ghauM||0, gA=u.ghauA||0, gT=u.ghau||0;
+    const cM=u.chokhaM||0, cA=u.chokhaA||0, cT=u.chokha||0;
+    const teM=u.telM||0, teA5=(dow===2&&u.telA)?u.telA:0, teA7=([1,3,4,5].includes(dow)&&u.telA)?u.telA:0, teA8=(dow===6&&u.telA)?u.telA:0, teT=u.tel||0;
+    const mM=u.mugM||0, mA10=(dow===1&&u.mugA)?u.mugA:0, mA15=(dow===4&&u.mugA)?u.mugA:0, mT=u.mug||0;
+    const dA15=(dow===1&&u.dalA)?u.dalA:0, dA20=([2,5].includes(dow)&&u.dalA)?u.dalA:0, dT=u.dalA||0;
+    bGhau -= gT/1000; bChokha -= cT/1000; bTel -= teT/1000; bMug -= mT/1000; bDal -= dT/1000;
+    t1.n+=n; t1.gM+=gM; t1.gA+=gA; t1.gT+=gT; t1.cM+=cM; t1.cA+=cA; t1.cT+=cT;
+    t1.tM+=teM; t1.tA5+=teA5; t1.tA7+=teA7; t1.tA8+=teA8; t1.tT+=teT;
+    t1.mM+=mM; t1.mA10+=mA10; t1.mA15+=mA15; t1.mT+=mT; t1.dA15+=dA15; t1.dA20+=dA20; t1.dT+=dT;
+
+    rows1 += `<tr class="${cls}">
+      <td><b>${d}</b></td><td>${DAYS_SHORT[dow]}</td>
+      <td><b>${n||""}</b></td><td><b>${n||""}</b></td>
+      <td>${gM||""}</td><td>${gA||""}</td><td class="bold-col">${gT||""}</td><td class="bold-col">${fmt(bGhau,3)}</td>
+      <td>${cM||""}</td><td>${cA||""}</td><td class="bold-col">${cT||""}</td><td class="bold-col">${fmt(bChokha,3)}</td>
+      <td>${teM||""}</td><td>${teA5||""}</td><td>${teA7||""}</td><td>${teA8||""}</td><td class="bold-col">${teT||""}</td><td class="bold-col">${fmt(bTel,3)}</td>
+      <td>${mM||""}</td><td>${mA10||""}</td><td>${mA15||""}</td><td class="bold-col">${mT||""}</td><td class="bold-col">${fmt(bMug,3)}</td>
+      <td>${dA15||""}</td><td>${dA20||""}</td><td class="bold-col">${dT||""}</td><td class="bold-col">${fmt(bDal,3)}</td>
+    </tr>`;
+
+    // Page 2 math
+    const chM10=((dow===5&&u.chanaM)?u.chanaM:0)+((dow===4&&u.chanadalM)?u.chanadalM:0);
+    const chM30=(dow===2&&u.chanadalM)?u.chanadalM:0;
+    const chA15=(dow===6&&u.chanaA)?u.chanaA:0;
+    const chA20=(dow===3&&u.chanaA)?u.chanaA:0;
+    const chT=chM10+chM30+chA15+chA20;
+    const goM=u.golM||0, goA=u.golA||0, goT=u.gol||0; // મંગળ બપોર 15g રાખેલ છે
+    const ta5=([3,5].includes(dow)&&u.talM)?u.talM:0, ta6=(dow===1&&u.talM)?u.talM:0, ta7=([2,4,6].includes(dow)&&u.talM)?u.talM:0, taT=u.tal||0;
+    bCh -= chT/1000; bGol -= goT/1000; bTal -= taT/1000;
+    t2.n+=n; t2.chM10+=chM10; t2.chM30+=chM30; t2.chA15+=chA15; t2.chA20+=chA20; t2.chT+=chT;
+    t2.goM+=goM; t2.goA+=goA; t2.goT+=goT; t2.ta5+=ta5; t2.ta6+=ta6; t2.ta7+=ta7; t2.taT+=taT;
+
+    rows2 += `<tr class="${cls}">
+      <td><b>${d}</b></td><td>${DAYS_SHORT[dow]}</td>
+      <td><b>${n||""}</b></td><td><b>${n||""}</b></td>
+      <td>${chM10||""}</td><td>${chM30||""}</td><td>${chA15||""}</td><td>${chA20||""}</td><td class="bold-col">${chT||""}</td><td class="bold-col">${fmt(bCh,3)}</td>
+      <td>${goM||""}</td><td>${goA||""}</td><td class="bold-col">${goT||""}</td><td class="bold-col">${fmt(bGol,3)}</td>
+      <td>${ta5||""}</td><td>${ta6||""}</td><td>${ta7||""}</td><td class="bold-col">${taT||""}</td><td class="bold-col">${fmt(bTal,3)}</td>
+      <td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td>
+    </tr>`;
+  }
+
+  rows1 += `<tr class="total-row">
+    <td colspan="2"><b>કુલ</b></td><td><b>${t1.n}</b></td><td><b>${t1.n}</b></td>
+    <td><b>${t1.gM}</b></td><td><b>${t1.gA}</b></td><td><b>${t1.gT}</b></td><td><b>${fmt(bGhau,3)}</b></td>
+    <td><b>${t1.cM}</b></td><td><b>${t1.cA}</b></td><td><b>${t1.cT}</b></td><td><b>${fmt(bChokha,3)}</b></td>
+    <td><b>${t1.tM}</b></td><td><b>${t1.tA5}</b></td><td><b>${t1.tA7}</b></td><td><b>${t1.tA8}</b></td><td><b>${t1.tT}</b></td><td><b>${fmt(bTel,3)}</b></td>
+    <td><b>${t1.mM}</b></td><td><b>${t1.mA10}</b></td><td><b>${t1.mA15}</b></td><td><b>${t1.mT}</b></td><td><b>${fmt(bMug,3)}</b></td>
+    <td><b>${t1.dA15}</b></td><td><b>${t1.dA20}</b></td><td><b>${t1.dT}</b></td><td><b>${fmt(bDal,3)}</b></td>
+  </tr>`;
+
+  rows2 += `<tr class="total-row">
+    <td colspan="2"><b>કુલ</b></td><td><b>${t2.n}</b></td><td><b>${t2.n}</b></td>
+    <td><b>${t2.chM10}</b></td><td><b>${t2.chM30}</b></td><td><b>${t2.chA15}</b></td><td><b>${t2.chA20}</b></td><td><b>${t2.chT}</b></td><td><b>${fmt(bCh,3)}</b></td>
+    <td><b>${t2.goM}</b></td><td><b>${t2.goA}</b></td><td><b>${t2.goT}</b></td><td><b>${fmt(bGol,3)}</b></td>
+    <td><b>${t2.ta5}</b></td><td><b>${t2.ta6}</b></td><td><b>${t2.ta7}</b></td><td><b>${t2.taT}</b></td><td><b>${fmt(bTal,3)}</b></td>
+    <td colspan="5"></td><td colspan="4"></td><td colspan="4"></td>
+  </tr>`;
+
+  const hdrTop = (sub) => `<div class="awc-hdr">
+    <div style="font-size:13px;font-weight:800">ગુજરાત સરકારના મહિલા અને બાળ વિકાસ વિભાગ સંચાલિત સંકલિત બાળ વિકાસ સેવા યોજના</div>
+    <div style="font-size:14.5px;font-weight:900;margin-top:2px">આંગણવાડી કક્ષાએ ખાદ્યસામગ્રીની આવક અને માસિક વપરાશના હિસાબો દર્શાવતું પત્રક નંબર-૪ (${sub})</div>
+    <div class="awc-hdr-row">
+      <span>જિલ્લો: <u>અમદાવાદ</u></span>
+      <span>ઘટક/સેજો: <u>${currentSajo||'—'}</u></span>
+      <span>આંગણવાડી કેન્દ્ર: <u>${cLabel}</u></span>
+      <span>માસ/વર્ષ: <u>${mLabel}</u></span>
+    </div>
+  </div>`;
+
+  const signFooter = `<div class="awc-sign" style="margin-top:10px">
+    <span>આંગણવાડી કાર્યકરનું નામ &amp; સહી: _____________________</span>
+    <span>મુખ્ય સેવિકાનું નામ &amp; સહી: _____________________</span>
+    <span>તારીખ: _____________</span>
+  </div>`;
+
+  const page1 = `<div class="awc-page">
+    ${hdrTop("પેજ-૧ / Patrak-4 K")}
+    <div class="awc-scroll">
+      <table class="awc-tbl">
+        <thead>
+          <tr class="hdr-l1">
+            <th rowspan="3">તારીખ</th><th rowspan="3">વાર</th>
+            <th colspan="2" rowspan="2">૩ થી ૬ ના લાભાર્થીની સંખ્યા</th>
+            <th colspan="4">ઘઉં (આટો) ઉઘડતી: ${fmt(sGhau.o,3)} | આવક: ${fmt(sGhau.r,3)}</th>
+            <th colspan="4">ચોખા ઉઘડતી: ${fmt(sChokha.o,3)} | આવક: ${fmt(sChokha.r,3)}</th>
+            <th colspan="6">તેલ ઉઘડતી: ${fmt(sTel.o,3)} | આવક: ${fmt(sTel.r,3)}</th>
+            <th colspan="5">મગ ઉઘડતી: ${fmt(sMug.o,3)} | આવક: ${fmt(sMug.r,3)}</th>
+            <th colspan="4">તુવેર દાળ ઉઘડતી: ${fmt(sDal.o,3)} | આવક: ${fmt(sDal.r,3)}</th>
+          </tr>
+          <tr class="hdr-l2">
+            <th>સવાર<br>30g</th><th>બપોર<br>50g</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th>સવાર<br>30g</th><th>બપોર<br>50g</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th>સવાર<br>5g</th><th colspan="3">બપોર (મંગળ 5 / 7 / શનિ 8g)</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th>સવાર<br>10g</th><th colspan="2">બપોર</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th colspan="2">બપોર</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+          </tr>
+          <tr class="hdr-l3">
+            <th>સવાર</th><th>બપોર</th>
+            <th>(ગ્રા)</th><th>(ગ્રા)</th>
+            <th>(ગ્રા)</th><th>(ગ્રા)</th>
+            <th>(ગ્રા)</th><th>5g</th><th>7g</th><th>8g</th>
+            <th>(ગ્રા)</th><th>10g</th><th>15g</th>
+            <th>15g</th><th>20g</th>
+          </tr>
+        </thead>
+        <tbody>${rows1}</tbody>
+      </table>
+    </div>
+    ${signFooter}
+  </div>`;
+
+  const page2 = `<div class="awc-page">
+    ${hdrTop("પેજ-૨ / Patrak-4 S")}
+    <div class="awc-scroll">
+      <table class="awc-tbl">
+        <thead>
+          <tr class="hdr-l1">
+            <th rowspan="3">તારીખ</th><th rowspan="3">વાર</th>
+            <th colspan="2" rowspan="2">૩ થી ૬ ના લાભાર્થીની સંખ્યા</th>
+            <th colspan="6">ચણા + ચણાદાળનો લોટ ઉઘડતી: ${fmt(sChTot.o,3)} | આવક: ${fmt(sChTot.r,3)}</th>
+            <th colspan="4">ગોળ ઉઘડતી: ${fmt(sGol.o,3)} | આવક: ${fmt(sGol.r,3)}</th>
+            <th colspan="5">તલ ઉઘડતી: ${fmt(sTal.o,3)} | આવક: ${fmt(sTal.r,3)}</th>
+            <th colspan="5">બાલ શક્તિ પેકેટ વિતરણ<br>ઉઘડતી: _____ | આવક: _____</th>
+            <th colspan="4">માતૃ શક્તિ પેકેટ<br>ઉઘડતી: _____ | આવક: _____</th>
+            <th colspan="4">પૂર્ણ શક્તિ પેકેટ<br>ઉઘડતી: _____ | આવક: _____</th>
+          </tr>
+          <tr class="hdr-l2">
+            <th colspan="2">સવાર</th><th colspan="2">બપોર</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th>સવાર<br>10g</th><th>બપોર<br>15g</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th colspan="3">સવાર (ગ્રા.)</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">૭ માસ-૩<br>બાળકો</th><th rowspan="2">૭ માસ-૩<br>અતિકુ.</th><th rowspan="2">૩-૬ વર્ષ<br>અતિકુ.</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">સગર્ભા</th><th rowspan="2">ધાત્રી</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+            <th rowspan="2">૧૫-૧૮<br>ન જતી</th><th rowspan="2">૧૫-૧૮<br>જતી</th><th rowspan="2">કુલ<br>વપરાશ</th><th rowspan="2">બંધ<br>સિલક</th>
+          </tr>
+          <tr class="hdr-l3">
+            <th>સવાર</th><th>બપોર</th>
+            <th>10g</th><th>30g</th><th>15g</th><th>20g</th>
+            <th>બુ/શ</th><th>મંગળ</th>
+            <th>5g</th><th>6g</th><th>7g</th>
+          </tr>
+        </thead>
+        <tbody>${rows2}</tbody>
+      </table>
+    </div>
+    ${signFooter}
+  </div>`;
+
+  return page1 + page2;
 }
 
 /* ============================================================
@@ -3613,16 +3805,26 @@ function renderReportPage(){
     <div class="actions"><button class="btn-print" id="btnPrint">🖨️ Print</button><button class="btn-share" id="btnShareM">📤 Share</button></div>
   </div>`;
 
-  const awc2Html = `
+  const awcSummaryHtml = `
     <div class="card no-print">
-      <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY}</h3><button id="nextM">›</button></div>
+      <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY} — પત્રક4 (સારાંશ સાથે)</h3><button id="nextM">›</button></div>
       <div class="actions">
         <button class="btn-print" onclick="printAwcTwoPages()">🖨️ Print A3 (2 પેજ)</button>
-
         <button class="btn-share" id="btnShareM">📤 Share</button>
       </div>
     </div>
-    ${buildAWCPagesHTML()}
+    ${buildAwcSummaryPagesHTML()}
+  `;
+
+  const awcCdpoHtml = `
+    <div class="card no-print">
+      <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY} — પત્રક4 (CDPO)</h3><button id="nextM">›</button></div>
+      <div class="actions">
+        <button class="btn-print" onclick="printAwcTwoPages()">🖨️ Print A3 (2 પેજ)</button>
+        <button class="btn-share" id="btnShareM">📤 Share</button>
+      </div>
+    </div>
+    ${buildAwcCdpoPagesHTML()}
   `;
 
   const mprThrHtml = `
@@ -3648,10 +3850,10 @@ function renderReportPage(){
 
   return `<div class="container tab-content">
     <div class="card no-print"><div class="report-tabs">
-      <button data-rpt="awc2"  class="${state.rptTab==='awc2'?'active':''}">📄 પત્રક4 (2 page)</button>
-      <button data-rpt="newp4" class="${state.rptTab==='newp4'?'active':''}">📋 પત્રક4 (1 page)</button>
+      <button data-rpt="awc2" class="${state.rptTab==='awc2'?'active':''}">📄 પત્રક4 (સારાંશ સાથે)</button>
+      <button data-rpt="cdpo" class="${state.rptTab==='cdpo'?'active':''}">📋 પત્રક4 (CDPO)</button>
     </div></div>
-    ${wrapIfLocked(state.rptTab==='newp4' ? newP4Html : awc2Html, MONTHS_FULL[state.calM] + ' ' + state.calY + ' રિપોર્ટ તૈયાર છે!')}
+    ${wrapIfLocked(state.rptTab==='cdpo' ? awcCdpoHtml : awcSummaryHtml, MONTHS_FULL[state.calM] + ' ' + state.calY + ' રિપોર્ટ તૈયાર છે!')}
     <div class="card no-print"><div class="section-body" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
       <div>
         <button style="padding:8px 14px;border:none;border-radius:6px;font-family:inherit;color:#fff;font-weight:700;cursor:pointer;background:#d97706" id="btnPDF">📄 A3 PDF સેવ કરો</button>
@@ -4223,10 +4425,7 @@ document.addEventListener('click', e=>{
   if(t.id==='btnShareM'){ shareMonthly(); return; }
   if(t.id==='btnPDF'){
     if(!isCenterPaid(centerCode)){ openPayModal(); return; }
-    if(state.rptTab==='awc2') printAwcTwoPages();
-    else if(state.rptTab==='mprthr') printMprThrPage();
-    else if(state.rptTab==='newp4') printNewPatrak4();
-    else window.print();
+    printAwcTwoPages();
     return;
   }
   if(t.id==='btnExport'){ exportBackup(); return; }
