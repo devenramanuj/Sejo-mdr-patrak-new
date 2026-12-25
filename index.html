@@ -686,6 +686,45 @@ button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
   box-shadow: none !important;
 }
 
+
+/* === માત્ર AWC Stock અને CDPO પત્રક-૪ માં જ તારીખ અને વાર કોલમ લોક (સવાર/બપોર લોક નહીં થાય) === */
+@media screen {
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl tbody td:nth-child(1),
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl thead tr.hdr-l1 th:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: #fff;
+    min-width: 44px;
+    width: 44px;
+  }
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl tbody td:nth-child(2),
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl thead tr.hdr-l1 th:nth-child(2) {
+    position: sticky;
+    left: 44px;
+    z-index: 4;
+    background: #fff;
+    min-width: 40px;
+    width: 40px;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.15);
+  }
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl thead tr.hdr-l1 th:nth-child(1),
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl thead tr.hdr-l1 th:nth-child(2) {
+    z-index: 6;
+    background: #dbeafe;
+  }
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl tr.sun-row td:nth-child(1),
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl tr.sun-row td:nth-child(2) {
+    background: #fff0f0 !important;
+  }
+  .awc-page:not(.mpr-thr-page):not(.new-p4-page) .awc-tbl tr.total-row td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: #fef3c7 !important;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.15);
+  }
+}
 </style>
 </head>
 <body>
@@ -2551,7 +2590,13 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
         if(g.single) colsHtml += `<td class="${g.bold?'bold-col':''}">${g.fn(u,dow,runBal[cfg.id])}</td>`;
         else g.subs.forEach(sub=>{
           const val = sub.fn(u,dow,runBal[cfg.id]);
-          if(sub.lbl==="લાભાર્થી" && val) slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
+          if(val){
+  const tk = g.lbl + "_" + sub.lbl;
+  slabTotals[cfg.id][tk] = (slabTotals[cfg.id][tk]||0) + Number(val);
+  if(sub.lbl==="લાભાર્થી") slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
+}
+
+
           colsHtml += `<td>${val}</td>`;
         });
       });
@@ -2561,7 +2606,10 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
   let totalRowCols = "";
   cfgList.forEach(cfg=>cfg.groups.forEach(g=>{
     if(g.single) totalRowCols += `<td>${g.lbl==="કુલ વપરાશ"?fmt(totG[cfg.id]):(g.lbl==="બચત"?fmt(runBal[cfg.id],3):"")}</td>`;
-    else g.subs.forEach(sub=>{ totalRowCols += `<td>${sub.lbl==="લાભાર્થી"?(slabTotals[cfg.id][g.lbl]||""):""}</td>`; });
+    else g.subs.forEach(sub=>{
+  const tk = g.lbl + "_" + sub.lbl;
+  totalRowCols += `<td><b>${slabTotals[cfg.id][tk] || ""}</b></td>`;
+});
   }));
   rows += `<tr class="total-row"><td colspan="4"><b>કુલ</b></td><td><b>${totalBen}</b></td>${totalRowCols}</tr>`;
 
@@ -3253,7 +3301,7 @@ function renderInventoryPage(curMU){
   }).join("");
   return `<div class="container tab-content">
     <div class="card">
-      <div class="section-head">📦 સ્ટોક — પત્રક-૪ (${MONTHS_FULL[state.calM]} ${state.calY})
+      <div class="section-head">📦 ઈન્વેન્ટરી — પત્રક-૪ (${MONTHS_FULL[state.calM]} ${state.calY})
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button class="btn-carry-bal" id="btnCarryBal">🔄 ગયા મહિનાની બંધ સિલક લાવો</button>
           <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px">${currentCenterName ? currentCenterName + ' (' + centerCode + ')' : 'કોડ: ' + centerCode}</span>
@@ -3850,10 +3898,20 @@ function renderReportPage(){
 
   return `<div class="container tab-content">
     <div class="card no-print"><div class="report-tabs">
-      <button data-rpt="awc2" class="${state.rptTab==='awc2'?'active':''}">📄 પત્રક4 (સારાંશ સાથે)</button>
+      <button data-rpt="awc2" class="${state.rptTab==='awc2'?'active':''}">📄 AWC Stock (2 પેજ)</button>
       <button data-rpt="cdpo" class="${state.rptTab==='cdpo'?'active':''}">📋 પત્રક4 (CDPO)</button>
+      <button data-rpt="mpr" class="${state.rptTab==='mpr'?'active':''}">📝 MPR અને THR</button>
+      <button data-rpt="newp4" class="${state.rptTab==='newp4'?'active':''}">📊 પત્રક-૪ (નવું)</button>
+      <button data-rpt="daily" class="${state.rptTab==='daily'?'active':''}">📅 દૈનિક</button>
     </div></div>
-    ${wrapIfLocked(state.rptTab==='cdpo' ? awcCdpoHtml : awcSummaryHtml, MONTHS_FULL[state.calM] + ' ' + state.calY + ' રિપોર્ટ તૈયાર છે!')}
+    ${wrapIfLocked(
+      state.rptTab==='cdpo' ? awcCdpoHtml :
+      state.rptTab==='mpr' ? mprThrHtml :
+      state.rptTab==='newp4' ? newP4Html :
+      state.rptTab==='daily' ? dailyHtml :
+      awcSummaryHtml,
+      MONTHS_FULL[state.calM] + ' ' + state.calY + ' રિપોર્ટ તૈયાર છે!'
+    )}
     <div class="card no-print"><div class="section-body" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
       <div>
         <button style="padding:8px 14px;border:none;border-radius:6px;font-family:inherit;color:#fff;font-weight:700;cursor:pointer;background:#d97706" id="btnPDF">📄 A3 PDF સેવ કરો</button>
@@ -4201,15 +4259,20 @@ document.addEventListener('click', e=>{
   if(t.id === 'btnCopyUpi'){
     navigator.clipboard?.writeText(PAY_UPI_ID).then(()=>alert("✅ UPI ID Copy થઈ ગયું: " + PAY_UPI_ID)).catch(()=>alert("UPI ID: " + PAY_UPI_ID));
     return;
-  }
-  const paidToggleBtn = t.closest('[data-toggle-paid]');
+  }  const paidToggleBtn = t.closest('[data-toggle-paid]');
   if(paidToggleBtn){
     const pCode = paidToggleBtn.dataset.togglePaid;
     const pY = state.con.selY, pM = state.con.selM;
     const mk = getMonthKeyOnly(pY, pM);
     const isNow = paidToggleBtn.dataset.paidState === '1';
     const nextVal = !isNow;
+    const cName = getCenterNameMap()[pCode] || pCode;
+    const msg = nextVal
+      ? `🔓 શું તમારે "${cName}" ને ${MONTHS_FULL[pM]} ${pY} માટે UNLOCK (Paid) કરવું છે?`
+      : `🔒 શું તમારે "${cName}" ને ${MONTHS_FULL[pM]} ${pY} માટે LOCK (Unpaid) કરવું છે?`;
+    if(!confirm(msg)) return;
     setLocalPaid(pCode, nextVal, pY, pM);
+
     const targetC = (state.con.centers || []).find(c => c.centerCode === pCode);
     if(targetC){
       if(!targetC.paidMonths) targetC.paidMonths = {};
@@ -4507,7 +4570,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.9.8';
+const CURRENT_VERSION='4.0.0';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
@@ -4685,7 +4748,7 @@ function printNewPatrak4() { if(!isCenterPaid(centerCode)){ openPayModal(); retu
   setTimeout(() => { iframe.contentWindow.focus(); iframe.contentWindow.print(); }, 400);
 }
 </script>
-  <footer style="text-align: center; margin: 20px 0; clear: both; display: block; position: relative; z-index: 9999;">
+  <footer style="text-align: center; margin: 20px 0 95px 0; clear: both; display: block; position: relative; z-index: 1;">
     <a href="privacy.html" target="_blank" style="color: #666; text-decoration: none; font-size: 14px; font-weight: bold;">Privacy Policy</a>
 </footer>
 
