@@ -2281,10 +2281,10 @@ function calcUsage(dow, n){
     u.shakM  = 5*n;  u.shaknM  = n;
     u.talM   = 5*n;  u.talnM   = n;
 
-    u.ghauA = 50*n; u.ghaunA = n;
-    u.dalA  = 20*n; u.dalnA  = n;
-    u.shakA = 10*n; u.shaknA = n;
-    u.telA  = 7*n;  u.telnA  = n;
+    u.chokhaA = 50*n; u.chokhanA = n;
+    u.dalA    = 20*n; u.dalnA    = n;
+    u.shakA   = 10*n; u.shaknA   = n;
+    u.telA    = 7*n;  u.telnA    = n;
   }
   if(dow === 6){ // શનિવાર
     u.ghauM  = 30*n; u.ghaunM  = n;
@@ -2312,7 +2312,7 @@ function dayHint(d){
     "સ:ચદ30+તે5+તલ7 | બ:ઘઉ50+દા20+શાક10+તે5+ગોળ15",
     "સ:ઘઉ30+મગ10+તે5+તલ5+ગોળ10 | બ:ચો50+ચ20+શાક10+તે7",
     "સ:ચો30+ચદ10+તે5+તલ7 (+ફળ) | બ:ઘઉ50+મગ15+શાક20+તે7",
-    "સ:ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ:ઘઉ50+દા20+શાક10+તે7",
+    "સ:ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ:ચો50+દા20+શાક10+તે7",
     "સ:ઘઉ30+મગ10+તે5+તલ7+ગોળ10 | બ:ઘઉ50+ચ15+શાક15+તે8"
   ];
   return h[d] || "";
@@ -3270,7 +3270,7 @@ function renderInventoryPage(curMU){
         <span class="rule-chip">મં: સ.ચદ30+તે5+તલ7 | બ.ઘઉ50+દા20+શાક10+તે5+ગોળ15</span>
         <span class="rule-chip">બુ: સ.ઘઉ30+મગ10+તે5+તલ5+ગોળ10 | બ.ચો50+ચ20+શાક10+તે7</span>
         <span class="rule-chip">ગુ: સ.ચો30+ચદ10+તે5+તલ7 (+ફળ) | બ.ઘઉ50+મગ15+શાક20+તે7</span>
-        <span class="rule-chip">શુ: સ.ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ.ઘઉ50+દા20+શાક10+તે7</span>
+        <span class="rule-chip">શુ: સ.ઘઉ30+ચ10+તે5+શાક5+તલ5 | બ.ચો50+દા20+શાક10+તે7</span>
         <span class="rule-chip">શ: સ.ઘઉ30+મગ10+તે5+તલ7+ગોળ10 | બ.ઘઉ50+ચ15+શાક15+તે8</span>
       </div>
     </div>
@@ -4507,7 +4507,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='3.9.7';
+const CURRENT_VERSION='3.9.8';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
