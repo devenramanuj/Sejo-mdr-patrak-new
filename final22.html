@@ -2590,7 +2590,11 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
         if(g.single) colsHtml += `<td class="${g.bold?'bold-col':''}">${g.fn(u,dow,runBal[cfg.id])}</td>`;
         else g.subs.forEach(sub=>{
           const val = sub.fn(u,dow,runBal[cfg.id]);
-          if(sub.lbl==="લાભાર્થી" && val) slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
+          if(val){
+  const tk = g.lbl + "_" + sub.lbl;
+  slabTotals[cfg.id][tk] = (slabTotals[cfg.id][tk]||0) + Number(val);
+}
+
           colsHtml += `<td>${val}</td>`;
         });
       });
