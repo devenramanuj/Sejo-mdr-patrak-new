@@ -2604,7 +2604,10 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
   let totalRowCols = "";
   cfgList.forEach(cfg=>cfg.groups.forEach(g=>{
     if(g.single) totalRowCols += `<td>${g.lbl==="કુલ વપરાશ"?fmt(totG[cfg.id]):(g.lbl==="બચત"?fmt(runBal[cfg.id],3):"")}</td>`;
-    else g.subs.forEach(sub=>{ totalRowCols += `<td>${sub.lbl==="લાભાર્થી"?(slabTotals[cfg.id][g.lbl]||""):""}</td>`; });
+    else g.subs.forEach(sub=>{
+  const tk = g.lbl + "_" + sub.lbl;
+  totalRowCols += `<td><b>${slabTotals[cfg.id][tk] || ""}</b></td>`;
+});
   }));
   rows += `<tr class="total-row"><td colspan="4"><b>કુલ</b></td><td><b>${totalBen}</b></td>${totalRowCols}</tr>`;
 
