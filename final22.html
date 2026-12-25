@@ -4259,15 +4259,20 @@ document.addEventListener('click', e=>{
   if(t.id === 'btnCopyUpi'){
     navigator.clipboard?.writeText(PAY_UPI_ID).then(()=>alert("✅ UPI ID Copy થઈ ગયું: " + PAY_UPI_ID)).catch(()=>alert("UPI ID: " + PAY_UPI_ID));
     return;
-  }
-  const paidToggleBtn = t.closest('[data-toggle-paid]');
+  }  const paidToggleBtn = t.closest('[data-toggle-paid]');
   if(paidToggleBtn){
     const pCode = paidToggleBtn.dataset.togglePaid;
     const pY = state.con.selY, pM = state.con.selM;
     const mk = getMonthKeyOnly(pY, pM);
     const isNow = paidToggleBtn.dataset.paidState === '1';
     const nextVal = !isNow;
+    const cName = getCenterNameMap()[pCode] || pCode;
+    const msg = nextVal
+      ? `🔓 શું તમારે "${cName}" ને ${MONTHS_FULL[pM]} ${pY} માટે UNLOCK (Paid) કરવું છે?`
+      : `🔒 શું તમારે "${cName}" ને ${MONTHS_FULL[pM]} ${pY} માટે LOCK (Unpaid) કરવું છે?`;
+    if(!confirm(msg)) return;
     setLocalPaid(pCode, nextVal, pY, pM);
+
     const targetC = (state.con.centers || []).find(c => c.centerCode === pCode);
     if(targetC){
       if(!targetC.paidMonths) targetC.paidMonths = {};
