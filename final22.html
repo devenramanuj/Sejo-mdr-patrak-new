@@ -2593,7 +2593,9 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
           if(val){
   const tk = g.lbl + "_" + sub.lbl;
   slabTotals[cfg.id][tk] = (slabTotals[cfg.id][tk]||0) + Number(val);
+  if(sub.lbl==="લાભાર્થી") slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
 }
+
 
           colsHtml += `<td>${val}</td>`;
         });
