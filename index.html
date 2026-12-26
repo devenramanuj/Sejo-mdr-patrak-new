@@ -2390,9 +2390,10 @@ function invalidateCache(){ _muCache = null; _muCacheKey = ""; }
 const fmt = (n,d=0) => (n==null||isNaN(n)) ? "0" : Number(n).toFixed(d);
 
 const BILL1_PARTS = [
-  {n:"🚚 વાહતૂક", r:0.10}, {n:"⚙️ દળામણ", r:0.15}, {n:"🌶️ મસાલા", r:1.50},
-  {n:"🟫 ગોળ", r:0.22}, {n:"🥬 શાકભાજી", r:0.22}
+  {n:"🚚 વાહતૂક", r:0.10}, {n:"🌶️ મસાલા", r:1.50},
+  {n:"🟫 ગોળ", r:0.37}, {n:"🥬 શાકભાજી", r:0.22}
 ];
+
 function billParts(n){
   const total = Math.round(n * 2.19);
   let used = 0;
@@ -2430,7 +2431,7 @@ function calcMonthBills(y, m, ben, curMU){
   return [
     {
       group: "SNA",
-      name: "🥬 ૧. દળામણ, વાહતૂક, શાકભાજી, મસાલા અને ગોળ",
+      name: "🥬 ૧. વાહતૂક, શાકભાજી, મસાલા અને ગોળ",
       desc: "સ. ₹0.88 + બ. ₹1.31",
       qty: curMU.totalN,
       rate: 2.19,
