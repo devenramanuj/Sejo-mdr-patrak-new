@@ -421,8 +421,27 @@ tr.sun-row td.sticky-c1,tr.sun-row td.sticky-c2,tr.sun-row td.sticky-c3{backgrou
     print-color-adjust: exact;
   }
   tr.sun-row td, tr.total-row td {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+  /* === પ્રિન્ટમાં બધા ગ્રે/આછા કલર હટાવીને પ્લેન વ્હાઈટ બેકગ્રાઉન્ડ અને કાળા અક્ષરો === */
+  .awc-page, .awc-page *,
+  .awc-tbl th, .awc-tbl td,
+  .awc-tbl tr.hdr-l1 th, .awc-tbl tr.hdr-l2 th, .awc-tbl tr.hdr-l3 th,
+  .awc-tbl tr.sun-row td, .awc-tbl tr.total-row td, .awc-tbl td.bold-col,
+  .sum-box th, .sum-box td, .sum-box th.s-title, .sum-box th.s-sub, .sum-box td.s-lbl,
+  table th, table td, tr:nth-child(even) td, tr.sun-row td, tr.total-row td {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: economy !important;
+    print-color-adjust: economy !important;
+  }
+  .awc-tbl th, .awc-tbl td, .sum-box th, .sum-box td, table th, table td {
+    border: 1px solid #000 !important;
+  }
+  .awc-tbl tr.total-row td, .awc-tbl th, .sum-box th {
+    font-weight: 800 !important;
   }
 }
 
@@ -2393,7 +2412,6 @@ const BILL1_PARTS = [
   {n:"🚚 વાહતૂક", r:0.10}, {n:"🌶️ મસાલા", r:1.50},
   {n:"🟫 ગોળ", r:0.37}, {n:"🥬 શાકભાજી", r:0.22}
 ];
-
 function billParts(n){
   const total = Math.round(n * 2.19);
   let used = 0;
@@ -2592,12 +2610,10 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
         else g.subs.forEach(sub=>{
           const val = sub.fn(u,dow,runBal[cfg.id]);
           if(val){
-  const tk = g.lbl + "_" + sub.lbl;
-  slabTotals[cfg.id][tk] = (slabTotals[cfg.id][tk]||0) + Number(val);
-  if(sub.lbl==="લાભાર્થી") slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
-}
-
-
+            const tk = g.lbl + "_" + sub.lbl;
+            slabTotals[cfg.id][tk] = (slabTotals[cfg.id][tk]||0) + Number(val);
+            if(sub.lbl==="લાભાર્થી") slabTotals[cfg.id][g.lbl] = (slabTotals[cfg.id][g.lbl]||0) + Number(val);
+          }
           colsHtml += `<td>${val}</td>`;
         });
       });
@@ -2608,9 +2624,9 @@ function buildConfigTableHTML(cfgList, title, y, m, dim, cLabel, mLabel, pageNum
   cfgList.forEach(cfg=>cfg.groups.forEach(g=>{
     if(g.single) totalRowCols += `<td>${g.lbl==="કુલ વપરાશ"?fmt(totG[cfg.id]):(g.lbl==="બચત"?fmt(runBal[cfg.id],3):"")}</td>`;
     else g.subs.forEach(sub=>{
-  const tk = g.lbl + "_" + sub.lbl;
-  totalRowCols += `<td><b>${slabTotals[cfg.id][tk] || ""}</b></td>`;
-});
+      const tk = g.lbl + "_" + sub.lbl;
+      totalRowCols += `<td><b>${slabTotals[cfg.id][tk] || ""}</b></td>`;
+    });
   }));
   rows += `<tr class="total-row"><td colspan="4"><b>કુલ</b></td><td><b>${totalBen}</b></td>${totalRowCols}</tr>`;
 
@@ -3455,7 +3471,7 @@ function renderDashboardPage(curMU){
         <div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;font-size:10px">
           <div style="font-weight:700;margin-bottom:6px">📦 બિલ બ્રેકડાઉન (પરિપત્ર મુજબ)</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            <div style="padding:6px;background:#e8f5e9;border-radius:4px">🥬 દળામણ/શાક/ગોળ (₹2.19): <b>₹${fmt(bills[0].total,2)}</b></div>
+            <div style="padding:6px;background:#e8f5e9;border-radius:4px">🥬 વાહતૂક/શાક/ગોળ (₹2.19): <b>₹${fmt(bills[0].total,2)}</b></div>
             <div style="padding:6px;background:#fff3cd;border-radius:4px">🍎 ફળ - ૨ દિવસ (₹6.25/દિ.): <b>₹${fmt(bills[1].total,2)}</b></div>
             <div style="padding:6px;background:#e7f3ff;border-radius:4px">⚪ તલ (₹0.91): <b>₹${fmt(bills[2].total,2)}</b></div>
             <div style="padding:6px;background:#f0e7ff;border-radius:4px">🫘 દાળ/ચણા/મગ (₹3.40): <b>₹${fmt(bills[3].total,2)}</b></div>
@@ -4260,7 +4276,8 @@ document.addEventListener('click', e=>{
   if(t.id === 'btnCopyUpi'){
     navigator.clipboard?.writeText(PAY_UPI_ID).then(()=>alert("✅ UPI ID Copy થઈ ગયું: " + PAY_UPI_ID)).catch(()=>alert("UPI ID: " + PAY_UPI_ID));
     return;
-  }  const paidToggleBtn = t.closest('[data-toggle-paid]');
+  }
+  const paidToggleBtn = t.closest('[data-toggle-paid]');
   if(paidToggleBtn){
     const pCode = paidToggleBtn.dataset.togglePaid;
     const pY = state.con.selY, pM = state.con.selM;
@@ -4273,7 +4290,6 @@ document.addEventListener('click', e=>{
       : `🔒 શું તમારે "${cName}" ને ${MONTHS_FULL[pM]} ${pY} માટે LOCK (Unpaid) કરવું છે?`;
     if(!confirm(msg)) return;
     setLocalPaid(pCode, nextVal, pY, pM);
-
     const targetC = (state.con.centers || []).find(c => c.centerCode === pCode);
     if(targetC){
       if(!targetC.paidMonths) targetC.paidMonths = {};
@@ -4571,7 +4587,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='4.0.0';
+const CURRENT_VERSION='4.0.1';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
@@ -4675,6 +4691,8 @@ html, body {
   font-size: 12px !important;
   color: #000 !important;
 }
+th, td, tr, .awc-page, .awc-page * { background: #fff !important; background-color: #fff !important; color: #000 !important; }
+
 
       </style>
     </head>
@@ -4715,6 +4733,8 @@ function printMprThrPage() { if(!isCenterPaid(centerCode)){ openPayModal(); retu
       .awc-tbl th,.awc-tbl td{padding:3.5px 2px!important;font-size:9px!important;color:#000!important;border:1px solid #000!important;white-space:normal!important}
       .p3-inp{border:none!important;background:transparent!important;font-size:9.5px!important;font-weight:700!important;color:#000!important;padding:0!important;width:100%!important}
       .sum-grid{min-width:0!important;width:100%!important}
+th, td, tr, .awc-page, .awc-page * { background: #fff !important; background-color: #fff !important; color: #000 !important; }
+
     </style></head><body>${page.outerHTML}</body></html>`);
   doc.close();
   setTimeout(() => { iframe.contentWindow.focus(); iframe.contentWindow.print(); }, 400);
@@ -4744,6 +4764,8 @@ function printNewPatrak4() { if(!isCenterPaid(centerCode)){ openPayModal(); retu
       .awc-tbl th,.awc-tbl td{padding:3px 2px!important;font-size:8.6px!important;line-height:1.15!important;color:#000!important;border:1px solid #000!important;white-space:normal!important}
       .awc-hdr{padding-bottom:4px!important;margin-bottom:4px!important}
       .awc-sign{margin-top:8px!important;font-size:12px!important;color:#000!important}
+th, td, tr, .awc-page, .awc-page * { background: #fff !important; background-color: #fff !important; color: #000 !important; }
+
     </style></head><body>${page.outerHTML}</body></html>`);
   doc.close();
   setTimeout(() => { iframe.contentWindow.focus(); iframe.contentWindow.print(); }, 400);
