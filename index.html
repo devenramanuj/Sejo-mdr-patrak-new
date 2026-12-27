@@ -818,11 +818,9 @@ function getMonthKeyOnly(y, m){
 }
 function isCenterPaid(code, y, m){
   if(!code) return false;
-  if(state && state.adminUnlocked) return true;
   const mk = getMonthKeyOnly(y, m);
   if(state && state.paidMonths && state.paidMonths[mk]) return true;
   if(getLocalPaidMap()[getPaidMonthKey(code, y, m)]) return true;
-  if(state && state.isPaid) return true;
   return false;
 }
 function openPayModal(){
@@ -4587,7 +4585,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='4.0.1';
+const CURRENT_VERSION='4.0.2';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
