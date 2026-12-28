@@ -3868,6 +3868,32 @@ function renderReportPage(){
     <div class="actions"><button class="btn-print" id="btnPrint">🖨️ Print</button><button class="btn-share" id="btnShareM">📤 Share</button></div>
   </div>`;
 
+  const monthlySummaryCardHtml = `
+    <div class="card no-print" style="margin-top:12px">
+      <div class="section-head" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+        📦 માસિક સમરી — ${MONTHS_FULL[state.calM]} ${state.calY} (કુલ લાભાર્થી: ${curMU.totalN} | ${curMU.days} દિવસ)
+      </div>
+      <div class="section-body" style="padding:8px">
+        <div class="table-wrap">
+          <table style="min-width:720px">
+            <thead>
+              <tr>
+                <th style="text-align:left">ઇન્વેન્ટરી</th>
+                <th>સ. લાભ.</th>
+                <th>બ. લાભ.</th>
+                <th>ઊઘડતી (kg)</th>
+                <th>સ. વ. (g)</th>
+                <th>બ. વ. (g)</th>
+                <th>કુલ (g)</th>
+                <th>બંધ (kg)</th>
+              </tr>
+            </thead>
+            <tbody>${summaryRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+
   const awcSummaryHtml = `
     <div class="card no-print">
       <div class="cal-head"><button id="prevM">‹</button><h3>${MONTHS_FULL[state.calM]} ${state.calY} — પત્રક4 (સારાંશ સાથે)</h3><button id="nextM">›</button></div>
@@ -3877,6 +3903,7 @@ function renderReportPage(){
       </div>
     </div>
     ${buildAwcSummaryPagesHTML()}
+    ${monthlySummaryCardHtml}
   `;
 
   const awcCdpoHtml = `
@@ -4585,7 +4612,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='4.0.2';
+const CURRENT_VERSION='4.0.3';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
