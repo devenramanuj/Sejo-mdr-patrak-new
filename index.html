@@ -2187,7 +2187,7 @@ function buildConsolidationHTML(){
       : "";
     const mkCon = getMonthKeyOnly(con.selY, con.selM);
     const paidNow = !!(r.paidMonths && r.paidMonths[mkCon]) || !!getLocalPaidMap()[getPaidMonthKey(r.code, con.selY, con.selM)];
-    const paidBtn = `<button class="btn-paid-toggle ${paidNow ? 'btn-paid-yes' : 'btn-paid-no'}" data-toggle-paid="${r.code}" data-paid-state="${paidNow?'1':'0'}" title="${MONTHS_FULL[con.selM]} ${con.selY} માટે અનલોક/લોક કરો" style="margin-left:4px">${paidNow ? '🔓 Paid' : '🔒 Unpaid'}</button>`;
+    const paidBtn = `<button class="btn-paid-toggle ${paidNow ? 'btn-paid-yes' : 'btn-paid-no'}" data-toggle-paid="${r.code}" data-paid-state="${paidNow?'1':'0'}" title="${MONTHS_FULL[con.selM]} ${con.selY} માટે અનલોક/લોક કરો" style="margin-left:4px">${paidNow ? '🔓 Paid' : '🔒 Unpaid'}</button><button class="btn-paid-toggle" data-open-pdf="${r.code}" title="આ કેન્દ્રનો રિપોર્ટ અને A3 PDF ખોલો" style="margin-left:4px;background:#dbeafe;color:#1e40af;border-color:#93c5fd">📄 PDF</button>`;
     const pinCtrl = (r.hasPin
       ? `<span style="font-weight:800;color:#166534;background:#dcfce7;padding:2px 6px;border-radius:4px;margin-right:4px">🔑 ${r.pin || '****'}</span><button class="btn-reset-pin" data-reset-pin="${r.code}" data-reset-name="${nameMap[r.code] || r.code}" title="PIN રીસેટ કરો">🔄</button>`
       : `<span style="font-size:10px;color:#94a3b8">🔓 બાકી</span>`) + paidBtn;
@@ -4338,6 +4338,29 @@ document.addEventListener('click', e=>{
     navigator.clipboard?.writeText(PAY_UPI_ID).then(()=>alert("✅ UPI ID Copy થઈ ગયું: " + PAY_UPI_ID)).catch(()=>alert("UPI ID: " + PAY_UPI_ID));
     return;
   }
+  const openPdfBtn = t.closest('[data-open-pdf]');
+  if(openPdfBtn){
+    const targetCode = openPdfBtn.dataset.openPdf;
+    const targetC = (state.con.centers || []).find(c => c.centerCode === targetCode);
+    if(!targetC){ alert("કેન્દ્રનો ડેટા મળ્યો નથી."); return; }
+    const map = getCenterNameMap();
+    centerCode = targetCode;
+    currentCenterName = map[targetCode] || targetC.centerName || targetCode;
+    currentSajo = getCenterSajo(targetC);
+    state.inv = normalizeInv(targetC.inv || {});
+    state.ben = targetC.ben || {};
+    state.paidMonths = targetC.paidMonths || {};
+    state.calY = state.con.selY;
+    state.calM = state.con.selM;
+    state.tab = 3; // Report tab
+    state.rptTab = 'awc2'; // AWC Stock 2-page tab
+    invalidateCache();
+    showHeaderInfo();
+    setStatus(`📄 ${currentCenterName} (${centerCode}) — Admin Preview`, "#2563a8");
+    render();
+    return;
+  }
+
   const paidToggleBtn = t.closest('[data-toggle-paid]');
   if(paidToggleBtn){
     const pCode = paidToggleBtn.dataset.togglePaid;
@@ -4648,7 +4671,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='4.0.5';
+const CURRENT_VERSION='4.0.6';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
