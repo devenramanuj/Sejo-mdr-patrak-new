@@ -3730,7 +3730,28 @@ function renderReportPage(){
   const invHeads=ITEMS.map(it=>`<th colspan="4" style="background:${it.color}">${it.emoji} ${it.name}</th>`).join("");
   const subHeads=ITEMS.map(()=>`<th>સ. વ. (g)</th><th>બ. વ. (g)</th><th>કુલ (g)</th><th>સિલક (kg)</th>`).join("");
 
-  const summaryRows=ITEMS.map(it=>{
+  const summaryItems = [
+    ...ITEMS.filter(it => it.id !== 'chana' && it.id !== 'chanadal'),
+    { id: "chana_besan", name: "ચણા / બેસન", emoji: "🫘", bg: "#e8d5f5", color: "#5b21b6", merged: true }
+  ];
+  const summaryRows = summaryItems.map(it => {
+    if (it.merged) {
+      const ivC = state.inv.chana || {o:0,r:0,t:0};
+      const opening = (Number(ivC.o)||0) + (Number(ivC.r)||0) + (Number(ivC.t)||0);
+      const morN = (curMU.chananM||0) + (curMU.chanadalnM||0);
+      const aftN = (curMU.chananA||0) + (curMU.chanadalnA||0);
+      const mor  = (curMU.chanaM||0)  + (curMU.chanadalM||0);
+      const aft  = (curMU.chanaA||0)  + (curMU.chanadalA||0);
+      const tot  = (curMU.chana||0)   + (curMU.chanadal||0);
+      return `<tr>
+        <td style="text-align:left"><span class="badge" style="background:${it.bg};color:${it.color}">${it.emoji} ${it.name}</span></td>
+        <td><b style="color:#2563a8">${morN}</b></td><td><b style="color:#7c3aed">${aftN}</b></td>
+        <td style="color:#2980b9;font-weight:700">${fmt(opening,3)}</td>
+        <td>${fmt(mor)}</td><td>${fmt(aft)}</td>
+        <td style="color:#e67e22;font-weight:700">${fmt(tot)}</td>
+        <td style="color:#1b8f57;font-weight:700">${fmt(opening-tot/1000,3)}</td>
+      </tr>`;
+    }
     const iv=state.inv[it.id]||{o:0,r:0,t:0}, opening=iv.o+iv.r+iv.t;
     const morN=curMU[it.id+"nM"]||0, aftN=curMU[it.id+"nA"]||0;
     const mor=curMU[it.id+"M"]||0, aft=curMU[it.id+"A"]||0, tot=curMU[it.id]||0;
@@ -4612,7 +4633,7 @@ setInterval(() => {
   }
 }, 30000);
 
-const CURRENT_VERSION='4.0.3';
+const CURRENT_VERSION='4.0.4';
 const STORED_VERSION=localStorage.getItem('app_version');
 if(STORED_VERSION!==CURRENT_VERSION){
   localStorage.setItem('app_version',CURRENT_VERSION);
