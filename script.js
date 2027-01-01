@@ -3389,9 +3389,8 @@ function renderHomePage(){
     [1,'📅','હાજરી','રોજના લાભાર્થી લખો','#dcf5e7'],
     [3,'📋','રિપોર્ટ','જુઓ અને પ્રિન્ટ કરો','#dcecff'],
     [5,'🧾','બિલ','મહિનાનું બિલ','#ffe3e8'],
-    [2,'📊','ડેશબોર્ડ','મહિનાનો હિસાબ','#e2f4f4'],
-    [4,'🛡️','Admin','ફક્ત સંચાલક માટે','#ece6ff']
-  ];
+    [2,'📊','ડેશબોર્ડ','મહિનાનો હિસાબ','#e2f4f4']
+    ];
   return `<div class="container tab-content"><div class="home-hello">🙏 નમસ્તે બહેન, શું કામ કરવું છે?</div>
     ${todayButton()}${monthCheck()}<div class="home-grid">${tiles.map(([n,i,t,d,c])=>`<button class="home-tile" data-home="${n}" style="background:${c}"><span class="h-ico">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>`;
 }
