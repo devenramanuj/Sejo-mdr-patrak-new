@@ -3421,7 +3421,7 @@ function renderHomePage(){
     [2,'📊','ડેશબોર્ડ','મહિનાનો હિસાબ','#e2f4f4'],
     [6,'📝','MPR','માસિક વિગત ભરો','#ece6ff']
   ];
-  return `<div class="container tab-content"><div class="home-hello">🙏 નમસ્તે બહેન, શું કામ કરવું છે?</div>
+  return `<div class="container tab-content"><div class="home-hello">🙏 નમસ્તે બહેન, આપનો દિવસ શુભ રહે </div>
     ${todayButton()}${monthCheck()}<div class="home-grid">${tiles.map(([n,i,t,d,c])=>`<button class="home-tile" data-home="${n}" style="background:${c}"><span class="h-ico">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>`;
 }
 
